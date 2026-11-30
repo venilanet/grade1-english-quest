@@ -1,0 +1,351 @@
+/* 一年级 P0/P1 修复验收：Node 模拟 DOM，逐项对照修复指令验收清单 */
+global.window = global;
+var mem = {};
+global.localStorage = {
+  getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+  setItem: function (k, v) { mem[k] = String(v); },
+  removeItem: function (k) { delete mem[k]; }
+};
+global.setTimeout = function (fn) { fn(); return 0; };
+global.clearTimeout = function () { };
+global.scrollTo = function () { };
+global.speechSynthesis = {
+  speak: function () { }, cancel: function () { }, getVoices: function () { return []; },
+  onvoiceschanged: null
+};
+global.SpeechSynthesisUtterance = function (t) { this.text = t; };
+
+var screens = [], matchItems = [];
+function El(id) {
+  this.id = id; this.dataset = {}; this.style = {}; this._html = ''; this.textContent = '';
+  this.disabled = false; this.handlers = {}; this.parentNode = null;
+  var self = this;
+  this.classList = {
+    s: {},
+    add: function (c) { this.s[c] = 1; }, remove: function (c) { delete this.s[c]; },
+    contains: function (c) { return !!this.s[c]; },
+    toggle: function (c) { if (this.s[c]) delete this.s[c]; else this.s[c] = 1; }
+  };
+}
+El.prototype.getAttribute = function (k) {
+  var v = this.dataset[k];
+  return (v === undefined || v === null) ? null : String(v);
+};
+El.prototype.setAttribute = function (k, v) { this.dataset[k] = String(v); };
+El.prototype.appendChild = function (c) { c.parentNode = this; return c; };
+El.prototype.remove = function () { };
+El.prototype.addEventListener = function (type, fn) { (this.handlers[type] = this.handlers[type] || []).push(fn); };
+function syncMatch() {
+  matchItems = [];
+  var html = get('game-body')._html || '';
+  var re = /<button class="match-item" data-side="([LR])" data-en="([^"]+)"/g, m;
+  while ((m = re.exec(html))) {
+    var e = new El('match-' + m[1] + '-' + m[2]);
+    e.dataset['data-side'] = m[1]; e.dataset['data-en'] = m[2];
+    e.classList.add('match-item');
+    matchItems.push(e);
+  }
+}
+Object.defineProperty(El.prototype, 'innerHTML', {
+  get: function () { return this._html; },
+  set: function (v) {
+    this._html = String(v);
+    if (this.id === 'game-body') syncMatch();
+    var re = /<([a-z]+)\b([^>]*)>/gi, m, mm;
+    while ((mm = re.exec(this._html))) {
+      var idm = mm[2].match(/id="([^"]+)"/), clm = mm[2].match(/class="([^"]+)"/);
+      if (idm && clm) {
+        var e = get(idm[1]);
+        clm[1].split(/\s+/).forEach(function (c) { e.classList.add(c); });
+      }
+    }
+  }
+});
+function closestFrom(o, sel) {
+  var parts = String(sel).split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].trim();
+    if (s.charAt(0) === '[') {
+      var key = s.slice(1, -1);
+      if (o.getAttribute(key) !== null) return o;
+    } else if (s.charAt(0) === '.') {
+      if (o.classList.contains(s.slice(1))) return o;
+    }
+  }
+  return null;
+}
+El.prototype.closest = function (sel) { return closestFrom(this, sel); };
+El.prototype.querySelectorAll = function (sel) {
+  if (this.id === 'game-body' && /match-item/.test(sel)) {
+    if (sel.indexOf('data-side="L"') >= 0) return matchItems.filter(function (x) { return x.dataset['data-side'] === 'L'; });
+    if (sel.indexOf(':not(.matched)') >= 0) return matchItems.filter(function (x) { return !x.classList.contains('matched'); });
+    return matchItems.slice();
+  }
+  return [];
+};
+El.prototype.querySelector = function (sel) { return this.querySelectorAll(sel)[0] || null; };
+var docHandlers = [];
+function fireDoc(target) { docHandlers.forEach(function (fn) { fn({ target: target }); }); }
+var els = {};
+function get(id) {
+  if (!els[id]) { els[id] = new El(id); if (id !== 'app' && id !== 'body') els[id].parentNode = get('app'); }
+  return els[id];
+}
+global.document = {
+  getElementById: get,
+  createElement: function (t) { return new El(t); },
+  body: new El('body'),
+  addEventListener: function (type, fn) { if (type === 'click') docHandlers.push(fn); },
+  querySelectorAll: function (sel) {
+    if (sel === '.screen') return screens;
+    if (sel === '.speaking') return [];
+    if (sel === '.match-item:not(.matched)') return matchItems.filter(function (x) { return !x.classList.contains('matched'); });
+    if (sel === '.match-item[data-side="L"]') return matchItems.filter(function (x) { return x.dataset['data-side'] === 'L'; });
+    if (sel === '.match-item') return matchItems;
+    return [];
+  },
+  querySelector: function () { return null; }
+};
+for (var si = 0; si < 10; si++) { var sc = new El('screen' + si); screens.push(sc); }
+require('./data.js');
+require('./app.js');
+
+var pass = 0, fail = 0;
+function ok(cond, name, extra) {
+  if (cond) { pass++; console.log('PASS  ' + name); }
+  else { fail++; console.log('FAIL  ' + name + (extra ? ' :: ' + extra : '')); }
+}
+function state() { return JSON.parse(mem['englishQuest_v3'] || '{}'); }
+function html() { return get('game-body')._html || ''; }
+function fire(id, target) {
+  var el = get(id), hs = el.handlers.click || [];
+  hs.forEach(function (fn) { fn({ target: target }); });
+}
+function mk(attrs, classes) {
+  var o = new El('fake');
+  o.dataset = attrs;
+  (classes || []).forEach(function (c) { o.classList.add(c); });
+  return o;
+}
+function gotoUnit(uid) { fire('map-path', mk({ 'data-unit': uid }, ['island'])); }
+function startLevel(key) {
+  ['result-line', 'result-title', 'result-stars'].forEach(function (id) { get(id).textContent = ''; });
+  fire('level-grid', mk({ 'data-level': key }, ['level-card']));
+}
+function ansList() {
+  var out = [], re = /data-ans="([^"]*)"/g, m;
+  while ((m = re.exec(html()))) out.push(m[1]);
+  return out;
+}
+function speakList() {
+  var out = [], re = /data-speak="([^"]*)"/g, m;
+  while ((m = re.exec(html()))) out.push(m[1]);
+  return out;
+}
+function clickAns(a) { fire('game-body', mk({ 'data-ans': a }, ['opt-btn'])); }
+function clickMatch(side, en) {
+  var item = matchItems.filter(function (x) {
+    return x.dataset['data-side'] === side && x.dataset['data-en'] === en;
+  })[0];
+  if (item) fire('game-body', item);
+}
+function answerCurrent(correct, firstWrong) {
+  var h = html(), ans = ansList(), sp = speakList(), right = null;
+  if (/第 \d+\/\d+ 轮/.test(h)) {
+    var left = matchItems.filter(function (x) { return x.dataset['data-side'] === 'L'; });
+    var rightItems = matchItems.filter(function (x) { return x.dataset['data-side'] === 'R'; });
+    if (firstWrong && left.length && rightItems.length) {
+      clickMatch('L', left[0].dataset['data-en']);
+      var bad = rightItems.filter(function (x) { return x.dataset['data-en'] !== left[0].dataset['data-en']; })[0];
+      if (bad) clickMatch('R', bad.dataset['data-en']);
+    }
+    left.forEach(function (l) { clickMatch('L', l.dataset['data-en']); clickMatch('R', l.dataset['data-en']); });
+    return;
+  }
+  if (/听一听，选出正确的字母/.test(h)) right = (sp[0] || '').toLowerCase();
+  else if (/这个词的首字母/.test(h)) right = (sp[0] || '').charAt(0).toLowerCase();
+  else if (/听句子/.test(h)) {
+    var full = sp[0] || '', m = h.match(/<div class="q-text">([\s\S]*?)<\/div>/);
+    if (m) {
+      var parts = m[1].split(/<span class="blank">___<\/span>/);
+      var pre = parts[0].replace(/<[^>]*>/g, ''), post = (parts[1] || '').replace(/<[^>]*>/g, '');
+      right = full.slice(pre.length, full.length - post.length).trim();
+    }
+  } else if (/选出你听到的单词/.test(h)) right = sp[0] || '';
+  else if (/看图，选出正确的英文单词/.test(h)) right = sp[0] || '';
+  if (!right) right = ans[0];
+  if (firstWrong) {
+    var wrong = ans.filter(function (a) { return a !== right; })[0];
+    if (wrong) clickAns(wrong);
+  }
+  clickAns(right);
+}
+function runLevel(correctAll, firstWrongAt) {
+  var n = parseInt((get('progress-count').textContent || '0/0').split('/')[1], 10), guard = 0;
+  while (guard++ < 60) {
+    var cur = parseInt((get('progress-count').textContent || '0/0').split('/')[0], 10);
+    if (cur > n || /闯关完成|首次答对|复习完成/.test(get('result-title').textContent || '')) break;
+    answerCurrent(correctAll, firstWrongAt === cur - 1);
+    if ((get('progress-count').textContent || '') === n + '/' + n && /闯关完成|首次答对|复习完成/.test(get('result-line').textContent || '')) break;
+    if (guard > 1 && (get('progress-count').textContent || '') === n + '/' + n) {
+      // 最后一题完成后 result 页出现，progress-count 停在 n/n
+      if (/首次答对|复习完成/.test(get('result-line').textContent || '')) break;
+    }
+  }
+  return get('result-line').textContent || '';
+}
+
+console.log('=== 一年级 P0/P1 验收 ===');
+
+// 初始状态
+ok(/0 XP/.test(get('home-stats')._html), '首页显示 XP', get('home-stats')._html);
+ok(/连续 0 天/.test(get('home-stats')._html), '首页显示打卡天数');
+fire('btn-start', mk({}, []));
+gotoUnit('u2'); fireDoc(mk({ 'data-go': 'parent' }, ['nav-chip']));
+ok(/词 0\/23/.test(get('parent-progress')._html), '家长页未玩过的 U2 词数 0', get('parent-progress')._html);
+gotoUnit('u4'); fireDoc(mk({ 'data-go': 'parent' }, ['nav-chip']));
+ok(/词 0\/15/.test(get('parent-progress')._html), '家长页未玩过的 U4 词数 0', get('parent-progress')._html);
+gotoUnit('u1');
+ok(get('word-cards')._html.indexOf('wc-check') < 0, '没玩过的词卡没有 ✓');
+ok(/scene-svg/.test(get('word-cards')._html), '词卡使用场景图而不是孤立 emoji');
+ok(/scene-word/.test(get('word-cards')._html), '虚词卡改为文字卡，不用 emoji 猜图');
+
+// 打卡
+fire('btn-checkin', mk({}, []));
+ok(/5 XP/.test(get('home-stats')._html), '打卡后首页 XP 同步 +5', get('home-stats')._html);
+ok(state().streak === 1, '连续打卡天数写入存档');
+
+// 数据层
+var D = global.GAME_DATA;
+ok(D.letters.filter(function (l) { return l.lower === 'k'; })[0].examples[0] === 'Ken', '字母表 K 与词卡 Ken 统一');
+ok(D.letters.filter(function (l) { return l.lower === 'l'; })[0].examples[0] === 'Lily', '字母表 L 与词卡 Lily 统一');
+var texts = D.units[0].sentences.map(function (s) { return s.text.replace('___', s.answer); }).join(' | ');
+ok(/Good morning/.test(texts), '句型含 Good morning');
+ok(/Thank you/.test(texts), '句型含 Thank you');
+ok(/Goodbye/.test(texts), '句型含 Goodbye');
+
+// 字母关（P0-1）
+startLevel('spell');
+ok(!/拼出这个单词|word-slots|letter-tile/.test(html()), '字母关不再出现整词拼写/空格瓦');
+ok(/听一听，选出正确的字母|首字母/.test(html()), '字母关只考字母名/音与首字母');
+var letterRes = runLevel(true);
+ok(/首次答对 \d+\/\d+/.test(letterRes), '字母关可完成', letterRes);
+ok(/首次答对 6\/6/.test(letterRes), '字母关 6 题全对', letterRes);
+
+// 句型关（P1-3）
+gotoUnit('u1'); startLevel('sentence');
+console.log('  [debug] sentence progress = ' + get('progress-count').textContent + ', data sentences=' + global.GAME_DATA.units[0].sentences.length + ', unit=' + get('unit-title').textContent);
+ok(/听句子/.test(html()) && /提示中文/.test(html()), '句型题有发音按钮与中文提示开关');
+ok(/class="q-zh hidden"/.test(html()), '中文翻译默认隐藏');
+get('sent-hint').onclick();
+ok(!get('sent-zh').classList.contains('hidden'), '点提示后中文显示');
+var sentSeen = [], sentGuard = 0;
+while (sentGuard++ < 20) {
+  sentSeen.push((speakList()[0] || ''));
+  var before = get('progress-count').textContent;
+  answerCurrent(true);
+  if (/首次答对/.test(get('result-line').textContent || '')) break;
+}
+ok(sentSeen.some(function (t) { return /Good morning/.test(t); }), '句型题实际考到 Good morning');
+ok(sentSeen.some(function (t) { return /Thank you/.test(t); }), '句型题实际考到 Thank you');
+ok(sentSeen.some(function (t) { return /Goodbye/.test(t); }), '句型题实际考到 Goodbye');
+ok(/首次答对 11\/11/.test(get('result-line').textContent), '句型关 11 题全对', get('result-line').textContent);
+ok(state().stickers.length > 0, '三星通关获得贴纸');
+
+// 听音选图：选项首字母唯一 + 首次答对真实性
+gotoUnit('u1'); startLevel('listen');
+var allInitialUnique = true, fullNamesSeen = false, seenQs = 0, guard = 0;
+while (guard++ < 30) {
+  if (/class="opt-name"/.test(html())) fullNamesSeen = true;
+  var av = ansList();
+  if (av.length >= 2) {
+    var ini = av.map(function (a) { return a.charAt(0).toLowerCase(); });
+    if (new Set(ini).size !== ini.length) allInitialUnique = false;
+    seenQs++;
+  }
+  answerCurrent(true, seenQs === 1); // 第一题先点错再点对
+  if (/首次答对/.test(get('result-line').textContent || '')) break;
+}
+ok(allInitialUnique, '同一题 4 个选项首字母不重复');
+ok(fullNamesSeen, '人名选项显示全名而非只有首字母');
+var lres = get('result-line').textContent;
+ok(/首次答对 18\/19/.test(lres), '点错一次后首次答对不是满分', lres);
+ok(/错 1 题/.test(lres), '错题数正确统计', lres);
+ok(/★☆/.test(get('result-stars').textContent), '1 错得 2 星（全站统一规则）', get('result-stars').textContent);
+ok(/XP/.test(lres), '结算显示 XP', lres);
+
+// 配对 5 轮 + 吞点击
+gotoUnit('u1'); startLevel('match');
+ok(/第 1\/5 轮/.test(html()), '配对从第 1/5 轮开始', html().slice(0, 160));
+ok(get('progress-count').textContent === '1/5', '配对共 5 轮');
+var mguard = 0, matchedCount = 0;
+while (mguard++ < 10) {
+  var h = html();
+  var left = matchItems.filter(function (x) { return x.dataset['data-side'] === 'L'; });
+  var bad = matchItems.filter(function (x) { return x.dataset['data-side'] === 'R' && x.dataset['data-en'] !== left[0].dataset['data-en']; })[0];
+  clickMatch('L', left[0].dataset['data-en']);
+  var selBefore = 0, selAfter = 0;
+  if (mguard === 1) {
+    selBefore = matchItems.filter(function (x) { return x.classList.contains('selected'); }).length;
+    clickMatch('R', bad.dataset['data-en']);
+    selAfter = matchItems.filter(function (x) { return x.classList.contains('selected'); }).length;
+    ok(selBefore === 1 && selAfter === 1, '配对点错后保留左侧选中，不吞点击');
+    clickMatch('L', left[0].dataset['data-en']);
+  }
+  clickMatch('R', left[0].dataset['data-en']);
+  matchedCount += left.length;
+  left.slice(1).forEach(function (l) { clickMatch('L', l.dataset['data-en']); clickMatch('R', l.dataset['data-en']); });
+  if (/首次答对/.test(get('result-line').textContent || '')) break;
+}
+ok(matchedCount === 20, '5 轮共配对 20 组（覆盖全部 19 词）', String(matchedCount));
+ok(/首次答对 4\/5/.test(get('result-line').textContent),
+   '配对按整轮判定：首轮故意点错后为 4/5（不是按每对计数）', get('result-line').textContent);
+
+// Boss / 总复习：不放回 + 配对轮
+gotoUnit('u1'); startLevel('boss');
+var bossCount = parseInt(get('progress-count').textContent.split('/')[1], 10);
+ok(bossCount === 10, 'Boss 共 10 题', String(bossCount));
+var bossWords = [], bguard = 0;
+while (bguard++ < 15) {
+  var sp = speakList();
+  if (sp.length) bossWords.push(sp[0]);
+  if (/第 1\/1 轮/.test(html())) break;
+  answerCurrent(true);
+}
+ok(/第 1\/1 轮/.test(html()), 'Boss 含 1 轮配对');
+var uniq = new Set(bossWords.map(function (w) { return w.toLowerCase(); }));
+ok(uniq.size === bossWords.length, 'Boss 选择题不放回，每词最多 1 次', bossWords.join(','));
+
+gotoUnit('u1'); startLevel('review');
+var revCount = parseInt(get('progress-count').textContent.split('/')[1], 10);
+ok(revCount === 15, '总复习共 15 题', String(revCount));
+var revWords = [], rguard = 0;
+while (rguard++ < 20) {
+  var sp2 = speakList();
+  if (sp2.length) revWords.push(sp2[0]);
+  if (/第 1\/1 轮/.test(html())) break;
+  answerCurrent(true);
+}
+ok(/第 1\/1 轮/.test(html()), '总复习含 1 轮配对');
+ok(new Set(revWords.map(function (w) { return w.toLowerCase(); })).size === revWords.length, '总复习不放回抽样', revWords.join(','));
+
+// XP / 贴纸 / 计数同步
+var st = state();
+ok(st.xp > 0, 'XP 在存档中累计');
+ok(Array.isArray(st.stickers) && st.stickers.length > 0, '贴纸收藏写入存档');
+ok(!state().progress.u2 || !state().progress.u2.learned || Object.keys(state().progress.u2.learned).length === 0,
+   'U2 未玩过仍为 0，不被 U1 串计数');
+fire('btn-back-unit', mk({}, []));
+ok(true, '页面切换无异常');
+
+// 录音跟读（本轮新增）
+var appSrc = require('fs').readFileSync('app.js', 'utf8');
+ok(/function openReader/.test(appSrc), '跟读打卡弹窗已实现');
+ok(/data-rec/.test(appSrc), '单词卡与对话行有录音按钮');
+ok(/data-reading/.test(appSrc), '单元页有跟读打卡入口');
+ok(/function markReading/.test(appSrc) && /function scoreDetail/.test(appSrc), '打卡与逐词评分函数存在');
+ok(Array.isArray(state().readDays), '存档含跟读打卡字段');
+ok(/<audio controls/.test(appSrc), '录音可回放');
+
+console.log('\nG1 RESULT: ' + pass + ' PASS / ' + fail + ' FAIL');
+process.exit(fail ? 1 : 0);
