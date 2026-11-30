@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>英语闯关大冒险</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261130g">
 </head>
 <body>
 <div id="app">
@@ -41,6 +41,8 @@
         </svg>
       </div>
       <button class="btn btn-big" id="btn-start">开始闯关</button>
+      <div class="home-stats" id="home-stats"></div>
+      <button class="nav-chip checkin-chip" id="btn-checkin">📅 今日打卡</button>
       <div class="home-nav">
         <button class="nav-chip" data-go="badges">🏅 我的奖章墙</button>
         <button class="nav-chip" data-go="wrong">📕 错题本</button>
@@ -120,6 +122,7 @@
       <span></span>
     </header>
     <div class="badge-body" id="badge-body"></div>
+    <div class="sticker-sec"><h3>🎊 我的贴纸收藏 <span id="sticker-count"></span></h3><div class="sticker-wall" id="sticker-wall"></div></div>
   </section>
 
   <!-- 错题本 -->
@@ -144,6 +147,10 @@
       <span></span>
     </header>
     <div class="parent-body">
+      <div class="parent-card">
+        <h3>我的成长</h3>
+        <div id="parent-sum"></div>
+      </div>
       <div class="parent-card">
         <h3>学习进度</h3>
         <div id="parent-progress"></div>
@@ -186,7 +193,7 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=20261130g"></script>
+<script src="app.js?v=20261130g"></script>
 </body>
 </html>

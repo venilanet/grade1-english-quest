@@ -30,8 +30,8 @@ window.GAME_DATA = {
     { upper: "H", lower: "h", examples: ["hat", "hammer"], unit: "u4" },
     { upper: "I", lower: "i", examples: ["insect", "ice cream"], unit: "u5" },
     { upper: "J", lower: "j", examples: ["jacket", "jump"], unit: "u5" },
-    { upper: "K", lower: "k", examples: ["key", "kite"], unit: "u6" },
-    { upper: "L", lower: "l", examples: ["lock", "lollipop"], unit: "u6" },
+    { upper: "K", lower: "k", examples: ["Ken", "kite"], unit: "u6" },
+    { upper: "L", lower: "l", examples: ["Lily", "lollipop"], unit: "u6" },
     { upper: "M", lower: "m", examples: ["monkey"], unit: "", common: true },
     { upper: "N", lower: "n", examples: ["nose"], unit: "", common: true },
     { upper: "O", lower: "o", examples: ["orange"], unit: "", common: true },
@@ -130,7 +130,10 @@ window.GAME_DATA = {
         { text: "Stand up, ___.", answer: "please", options: ["please", "hello", "hi"], zh: "请起立。" },
         { text: "Sit down, ___.", answer: "please", options: ["please", "hi", "hello"], zh: "请坐下。" },
         { text: "How are you? I'm ___.", answer: "fine", options: ["fine", "hello", "Ken"], zh: "你好吗？我很好。" },
-        { text: "Hi, I'm ___.", answer: "Lily", options: ["Lily", "Ann", "Ken"], zh: "嗨，我是莉莉。" }
+        { text: "Hi, I'm ___.", answer: "Lily", options: ["Lily", "Ann", "Ken"], zh: "嗨，我是莉莉。" },
+        { text: "Good ___, Ken.", answer: "morning", options: ["morning", "bye", "hello"], zh: "早上好，肯。" },
+        { text: "___ you.", answer: "Thank", options: ["Thank", "Hello", "Stand"], zh: "谢谢你。" },
+        { text: "Goodbye, ___.", answer: "Ken", options: ["Ken", "Ann", "Lily"], zh: "再见，肯。" }
       ],
       spellWords: ["apple", "boy", "banana"],
       letters: { chars: ["a", "b"], examples: ["Ann", "apple", "boy", "banana"] },

@@ -143,6 +143,66 @@
     } catch (e) { finish({ supported: false }); }
   }
 
+  /* 逐词评分：返回每个目标词是否读对，供界面标红错词 */
+  function scoreDetail(target, said) {
+    var a = normWords(target), b = normWords(said);
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = []; d[i][0] = 0; }
+    for (j = 0; j <= n; j++) d[0][j] = 0;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = a[i - 1] === b[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]);
+    }
+    var ok = [], ii = m, jj = n;
+    while (ii > 0 && jj > 0) {
+      if (a[ii - 1] === b[jj - 1]) { ok[ii - 1] = true; ii--; jj--; }
+      else if (d[ii - 1][jj] >= d[ii][jj - 1]) ii--;
+      else jj--;
+    }
+    var raw = String(target || '').trim().split(/\s+/);
+    return {
+      score: m ? Math.round(d[m][n] / Math.max(m, n) * 100) : 0,
+      heard: said || '',
+      words: raw.map(function (w, k) {
+        return { w: w, ok: !!ok[k] || !/[a-z0-9]/i.test(w) };
+      }),
+    };
+  }
+
+  /* 录音 + 回放：MediaRecorder 保存本地 Blob，不上传、不联网 */
+  var rec = null, recChunks = [], recStream = null;
+  function canRecord() {
+    return !!(global.MediaRecorder && global.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+  function startRecord(cb) {
+    if (!canRecord()) { cb({ ok: false }); return; }
+    try {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        try {
+          recStream = stream; recChunks = [];
+          rec = new MediaRecorder(stream);
+          rec.ondataavailable = function (e) { if (e.data && e.data.size) recChunks.push(e.data); };
+          rec.start();
+          cb({ ok: true });
+        } catch (e) { cb({ ok: false }); }
+      }).catch(function () { cb({ ok: false }); });
+    } catch (e) { cb({ ok: false }); }
+  }
+  function stopRecord(cb) {
+    if (!rec) { cb({ ok: false }); return; }
+    try {
+      rec.onstop = function () {
+        try {
+          var blob = new Blob(recChunks, { type: rec.mimeType || recChunks[0].type || 'audio/webm' });
+          var url = (global.URL && URL.createObjectURL) ? URL.createObjectURL(blob) : '';
+          rec = null;
+          if (recStream) { recStream.getTracks().forEach(function (t) { t.stop(); }); recStream = null; }
+          cb({ ok: true, url: url, blob: blob });
+        } catch (e) { cb({ ok: false }); }
+      };
+      rec.stop();
+    } catch (e) { rec = null; cb({ ok: false }); }
+  }
+
   function checkMute() {
     if (mutedWarned) return;
     // 部分设备无法可靠检测静音，仅在明显低音量时给一次温柔提示
@@ -158,7 +218,8 @@
     unlock: unlock, speak: speak, stop: stop, loadVoices: loadVoices,
     getVoices: function () { return voices; },
     correct: correct, wrong: wrong, badge: badge, finish: finish,
-    recognize: recognize, similarity: similarity,
+    recognize: recognize, similarity: similarity, scoreDetail: scoreDetail,
+    canRecord: canRecord, startRecord: startRecord, stopRecord: stopRecord,
     checkMute: checkMute,
   };
 })(window);

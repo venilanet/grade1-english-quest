@@ -137,7 +137,9 @@
     h += '<div class="prog" style="background:rgba(255,255,255,.3);border-radius:5px;height:8px;margin-top:12px"><i style="display:block;height:100%;width:' + lp.pct + '%;background:#fff;border-radius:5px"></i></div></div>';
     h += '<div class="stat-grid"><div class="stat-box"><b>' + s.xp + '</b><span>累计经验值</span></div><div class="stat-box"><b>' + s.streak + '</b><span>当前连续天数</span></div>' +
       '<div class="stat-box"><b>' + Core.knownCount(global.App.data) + '</b><span>已掌握单词</span></div>' +
-      '<div class="stat-box"><b>' + Object.keys(s.best).length + '</b><span>通关记录</span></div></div>';
+      '<div class="stat-box"><b>' + Object.keys(s.best).length + '</b><span>通关记录</span></div>' +
+      '<div class="stat-box"><b>' + (s.readDays || []).length + '</b><span>跟读打卡天数</span></div>' +
+      '<div class="stat-box"><b>' + (s.readCount || 0) + '</b><span>累计朗读次数</span></div></div>';
     h += '<div class="section-title">成就徽章</div><div class="badge-grid">';
     Core.badges.forEach(function (b) {
       var got = !!s.badges[b.id];

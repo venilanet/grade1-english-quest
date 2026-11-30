@@ -60,8 +60,8 @@ for (var u2 = 1; u2 <= 6; u2++) {
 }
 
 // 5. 原有关卡未回归
-ok(Questions.revisionSet(data).length === 13, '总复习仍为 13 题');
-ok(Questions.finalSet(data).length === 24, '大Boss 仍为 24 题');
+ok(Questions.pointCount(Questions.revisionSet(data)) === 30, '总复习为 30 计分点');
+ok(Questions.pointCount(Questions.finalSet(data)) === 40, '大Boss 为 40 计分点');
 ok(Questions.daily(data, [], {}, 10).length === 10, '今日复习仍为 10 题');
 
 // 6. 记录体系：辨音关全局记录

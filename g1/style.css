@@ -358,3 +358,54 @@ body {
 @media (min-width: 560px) {
   #app { min-height: 100vh; }
 }
+
+/* ---------- 一年级修复：场景图 / XP 打卡 / 贴纸收藏 ---------- */
+.scene-svg { display: block; margin: 0 auto; max-width: 100%; }
+.scene-word {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 62px;
+  padding: 8px 12px; background: #FFF6E2; border-radius: 14px;
+  font-size: 23px; font-weight: 800; color: #8A5A16;
+}
+.opt-name { display: block; font-size: 12px; font-weight: 800; color: var(--purple); margin-top: 2px; }
+.pic-main {
+  display: flex; justify-content: center; margin: 6px auto; border: none; background: transparent;
+  cursor: pointer; font-family: inherit; padding: 0;
+}
+.q-tools { display: flex; gap: 10px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.q-speak, .q-hint-btn {
+  border: 2px solid #CFE0F5; background: #EAF4FF; color: var(--blue); font-family: inherit;
+  font-size: 14px; font-weight: 800; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+}
+.q-zh.hidden { display: none; }
+.opt-options.letters .opt-btn { font-size: 28px; font-weight: 900; }
+.home-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 14px; font-weight: 800; color: #5C6F82; }
+.home-stats span { background: #fff; border-radius: 10px; padding: 5px 10px; box-shadow: 0 2px 0 #E2ECF4; }
+.checkin-chip { margin-top: 12px; border-color: #F5C97B; background: #FFF6E2; }
+.checkin-chip:disabled { opacity: .7; cursor: default; }
+.sticker-sec { padding: 0 18px 28px; }
+.sticker-sec h3 { font-size: 17px; margin: 12px 0; }
+.sticker-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sticker {
+  background: #FFF6E2; border: 2px solid #F5D9A4; border-radius: 14px;
+  padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 4px;
+}
+.sticker span { font-size: 32px; }
+.sticker small { font-size: 11px; color: #8A5A16; line-height: 1.3; }
+#star-total { font-size: 11px; white-space: nowrap; }
+
+/* 录音跟读 / 打卡 */
+.rec-btn { width: 34px; height: 34px; border-radius: 10px; border: 2px solid #C9D8E6; background: #F3F8FF; font-size: 16px; cursor: pointer; }
+.rec-btn.sm { width: 28px; height: 28px; font-size: 13px; border-radius: 8px; }
+.word-card { display: flex; align-items: center; gap: 6px; }
+.word-card .wc-en, .word-card .wc-zh { flex: 1; }
+.speak-detail { background: #fff; border: 1px solid #DCE6F5; border-radius: 12px; padding: 10px 12px; margin-top: 10px; text-align: left; }
+.speak-detail[hidden] { display: none; }
+.sd-title { font-size: 12px; font-weight: 800; color: #5C6F82; margin-bottom: 6px; }
+.sd-words { font-size: 17px; line-height: 1.9; word-break: break-word; }
+.sd-words .ok { color: #0D7A43; }
+.sd-words .bad { color: #C62828; background: #FFE9E9; border-radius: 5px; padding: 1px 4px; font-weight: 800; }
+.sd-heard { font-size: 12px; color: #5C6F82; margin-top: 6px; }
+.reader-target { font-size: 22px; font-weight: 800; line-height: 1.5; margin-top: 8px; word-break: break-word; }
+.reader-inner { max-width: 480px; }
+.level-card.reading { border-color: #F0B6A6; background: #FFF5F1; }
+button:disabled { opacity: .45; cursor: not-allowed; }

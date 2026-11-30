@@ -6,6 +6,7 @@
   var DEFAULTS = {
     settings: { rate: 0.85, sfx: true, showCn: true, voice: 'auto' },
     xp: 0, streak: 0, lastDay: '', learnedDays: [],
+    readDays: [], readCount: 0,   // 跟读打卡：日期去重 + 累计朗读次数
     badges: {},
     wordKnown: {},          // "u1:team" -> true
     levels: {},             // "u1" -> {"basic":{}, "mid":{}, "challenge":{}, "boss":{}}
@@ -34,7 +35,29 @@
     if (!Array.isArray(S.wrongBook)) S.wrongBook = [];
     if (!Array.isArray(S.logs)) S.logs = [];
     if (!Array.isArray(S.learnedDays)) S.learnedDays = [];
+    if (!Array.isArray(S.readDays)) S.readDays = [];
+    if (typeof S.readCount !== 'number') S.readCount = 0;
+    migrateWrongBook();
     return S;
+  }
+
+  /* 历史错题快照清洗：旧版题库的错答案 / 双括号 / 缺问号，在这里一次性纠正 */
+  function migrateWrongBook() {
+    var fixed = false;
+    S.wrongBook.forEach(function (w) {
+      if (/What does Mum say is good for you/i.test(w.q || '')) {
+        if (w.answer !== 'Vegetables') { w.answer = 'Vegetables'; fixed = true; }
+        w.explain = '课本原句：Vegetables are good for you.（蔬菜对你有益，冰激凌只能吃一点）';
+      }
+      ['q', 'answer', 'explain', 'mine'].forEach(function (k) {
+        if (typeof w[k] !== 'string') return;
+        var v = w[k].replace(/（（/g, '（').replace(/））/g, '）');
+        v = v.replace(/What's the matter(?![\?,!。？])/g, "What's the matter?");
+        v = v.replace(/(\bthere a waterfall in the forest)(?![\?,!。？])/g, '$1?');
+        if (v !== w[k]) { w[k] = v; fixed = true; }
+      });
+    });
+    if (fixed) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
   }
 
   function save() {
@@ -46,6 +69,19 @@
   function today() {
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  /* 跟读打卡：每次完成一次朗读记录一次，日期去重 */
+  function markReading() {
+    var s = state(), t = today();
+    s.readCount = (s.readCount || 0) + 1;
+    if (s.readDays.indexOf(t) < 0) {
+      s.readDays.push(t);
+      if (s.readDays.length > 120) s.readDays = s.readDays.slice(-120);
+      s.xp = (s.xp || 0) + 5;
+    }
+    save();
+    return { days: s.readDays.length, count: s.readCount };
   }
 
   function touchDay() {
@@ -201,7 +237,11 @@
     return n;
   }
   function counts(u) {
-    return { words: u.words.length, phrases: u.phrases.length, sentences: u.sentences.length,
+    // 单词页按英文去重（如 U6 go hiking 同时出现在 words/phrases），卡片数字须与索引一致
+    var seen = {}, words = 0, phrases = 0;
+    u.words.forEach(function (w) { var k = w.en.toLowerCase(); if (!seen[k]) { seen[k] = 1; words++; } });
+    u.phrases.forEach(function (p) { var k = p.en.toLowerCase(); if (!seen[k]) { seen[k] = 1; phrases++; } });
+    return { words: words, phrases: phrases, sentences: u.sentences.length,
       discourses: u.discourses.length, chants: u.chants.length, grammar: u.grammar.length };
   }
   function bestOf(unit, levelKey) {
@@ -232,11 +272,14 @@
     if (!Array.isArray(S.wrongBook)) S.wrongBook = [];
     if (!Array.isArray(S.logs)) S.logs = [];
     if (!Array.isArray(S.learnedDays)) S.learnedDays = [];
+    if (!Array.isArray(S.readDays)) S.readDays = [];
+    if (typeof S.readCount !== 'number') S.readCount = 0;
+    migrateWrongBook();
     save(); checkBadges();
   }
 
   global.Core = {
-    load: load, save: save, state: state, today: today, touchDay: touchDay,
+    load: load, save: save, state: state, today: today, touchDay: touchDay, markReading: markReading,
     level: level, levelProgress: levelProgress, badges: BADGES,
     awardBadge: awardBadge, checkBadges: checkBadges, addXP: addXP,
     markWord: markWord, recordResult: recordResult,

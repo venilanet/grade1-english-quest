@@ -24,6 +24,70 @@
     });
   }
 
+  /* 跟读打卡弹窗：录音 → 回放 → 识别打分 → 错词标红，全程本地处理 */
+  function openReader(text, cn) {
+    var old = el('reader-modal'); if (old && old.parentNode) old.parentNode.removeChild(old);
+    var box = document.createElement('div');
+    box.className = 'modal'; box.id = 'reader-modal';
+    box.innerHTML = '<div class="modal-inner reader-inner">' +
+      '<h3>🎙 跟读打卡</h3>' +
+      '<div class="reader-target">' + esc(text) + '</div>' +
+      (cn ? '<div class="muted" style="margin-top:4px">' + esc(cn) + '</div>' : '') +
+      '<div class="tool-row" style="justify-content:center;margin-top:14px;flex-wrap:wrap">' +
+      '<button id="rd-say">🔊 听原句</button><button id="rd-rec" class="on">🎙 开始录音</button>' +
+      '<button id="rd-stop" disabled>⏹ 停止</button><button id="rd-score">🎤 打分</button></div>' +
+      '<div id="rd-status" class="q-hint" style="text-align:center;margin:8px 0">录音后可回放，再点打分；不支持录音时仍可打分或自评</div>' +
+      '<div id="rd-audio" style="text-align:center"></div>' +
+      '<div id="rd-detail" class="speak-detail" hidden></div>' +
+      '<div class="modal-actions"><button class="primary" id="rd-close">完成</button></div></div>';
+    document.body.appendChild(box);
+    var heard = '', recording = false;
+    function setStatus(t) { el('rd-status').textContent = t; }
+    function detail(d) {
+      el('rd-detail').hidden = false;
+      el('rd-detail').innerHTML = '<div class="sd-title">发音参考 ' + d.score + ' 分 · 红色为待练习的词</div>' +
+        '<div class="sd-words">' + d.words.map(function (x) {
+          return '<span class="' + (x.ok ? 'ok' : 'bad') + '">' + esc(x.w) + '</span>';
+        }).join(' ') + '</div><div class="sd-heard">识别到：' + esc(d.heard || '（未识别）') + '</div>';
+    }
+    function scoreIt() {
+      if (!heard) {
+        setStatus('还没听到朗读，请再录一次；若设备不支持可直接自评');
+        return;
+      }
+      detail(global.Speech.scoreDetail(text, heard));
+      try { var r = Core.markReading(); toast('🎙 跟读打卡 · 累计 ' + r.days + ' 天'); } catch (e) { }
+    }
+    el('rd-say').onclick = function () { global.Speech.speak(text); };
+    el('rd-rec').onclick = function () {
+      if (recording) return;
+      if (!global.Speech.canRecord()) { setStatus('此设备不支持录音，可直接点打分或自评'); return; }
+      setStatus('🔴 正在录音… 请大声朗读');
+      el('rd-rec').disabled = true; el('rd-stop').disabled = false;
+      heard = '';
+      global.Speech.startRecord(function (r) {
+        if (!r.ok) { setStatus('麦克风不可用或未授权'); el('rd-rec').disabled = false; el('rd-stop').disabled = true; return; }
+        recording = true;
+        global.Speech.recognize(text, function (res) {
+          if (res.supported && !res.error && res.transcript) heard = res.transcript;
+        });
+      });
+    };
+    el('rd-stop').onclick = function () {
+      if (!recording) return;
+      recording = false; el('rd-rec').disabled = false; el('rd-stop').disabled = true;
+      setStatus('录音完成，可回放或打分');
+      global.Speech.stopRecord(function (r) {
+        if (r.ok && r.url) el('rd-audio').innerHTML = '<audio controls src="' + r.url + '" style="max-width:100%;height:38px"></audio>';
+      });
+    };
+    el('rd-score').onclick = scoreIt;
+    el('rd-close').onclick = function () {
+      if (heard) { try { Core.markReading(); } catch (e) { } }
+      if (box.parentNode) box.parentNode.removeChild(box);
+    };
+  }
+
   function topbar(opts) {
     opts = opts || {};
     var lp = Core.levelProgress();
@@ -132,6 +196,7 @@
       { k: 'levels', ico: '🎮', n: '练习闯关', d: '基础 / 提高 / 挑战', cls: 'hl' },
       { k: 'sound', ico: '🎧', n: '语音辨音', d: '听相近音，选对单词', cls: '' },
       { k: 'writing', ico: '✍️', n: '写作练习', d: '按课本句型写 3 句', cls: '' },
+      { k: 'reading', ico: '🎙', n: '跟读打卡', d: '录音回放 · 打分 · 错词标红', cls: '' },
       { k: 'boss', ico: '👾', n: '单元挑战 Boss', d: '综合本单元全部内容 · 20 题', cls: '' },
     ];
     blocks.forEach(function (b) {
@@ -147,6 +212,10 @@
         if (k === 'words' || k === 'sentences' || k === 'texts' || k === 'chants' || k === 'grammar') global.App.go('study', { u: unitId, tab: k });
         else if (k === 'levels') global.App.go('pick', { u: unitId });
         else if (k === 'writing') global.App.go('writing', { u: unitId });
+        else if (k === 'reading') {
+          var sn = u.sentences[0];
+          if (sn) openReader(sn.en, sn.cn);
+        }
         else if (k === 'sound') global.App.go('level', { scope: 'sound', level: 'sound' });
         else global.App.go('level', { scope: 'unit', unit: unitId, level: 'boss' });
       };
@@ -177,12 +246,14 @@
           (it.ipa ? '<div class="wc-ipa">' + esc(it.ipa) + '</div>' : '') +
           '<div class="wc-cn">' + esc(it.cn) + '</div>' +
           '<button class="play-btn" id="word-play">🔊 点读</button>' +
+          '<button class="play-btn" id="word-rec">🎙 录音跟读</button>' +
           '<div class="mastery" id="mastery"></div>';
       },
       count: items.length,
       onRender: function (idx, root) {
         var it = items[idx];
         el('word-play').onclick = function () { Speech.speak(it.en); };
+        el('word-rec').onclick = function () { openReader(it.en, it.cn); };
         var m = el('mastery');
         if (m) {
           m.innerHTML = '<button class="mbtn" id="mk-no" style="border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;background:#fff;box-shadow:var(--shadow)">还没掌握</button>' +
@@ -203,7 +274,7 @@
       pagerLabel: '条（含课文对话）',
       html: function (idx) {
         var n = u.sentences.length;
-        var toolbar = '<div class="tool-row"><button id="sent-play">▶ 朗读本句</button><button id="sent-cn-toggle">显示/隐藏中文</button></div>';
+        var toolbar = '<div class="tool-row"><button id="sent-play">▶ 朗读本句</button><button id="sent-rec">🎙 录音跟读</button><button id="sent-cn-toggle">显示/隐藏中文</button></div>';
         if (idx < n) {
           var sn = u.sentences[idx];
           return '<div class="q-type">核心句型 ' + (idx + 1) + '/' + n + '</div>' + toolbar +
@@ -220,6 +291,10 @@
         var dLines = idx < n ? null : u.discourses[idx - n];
         var playText = idx < n ? u.sentences[idx].en : dLines.lines.map(function (l) { return l.en; }).join(' ');
         el('sent-play').onclick = function () { Speech.speak(playText); };
+        el('sent-rec').onclick = function () {
+          var cnText = idx < n ? u.sentences[idx].cn : dLines.lines.map(function (l) { return l.cn || ''; }).join(' ');
+          openReader(playText, cnText);
+        };
         var show = Core.state().settings.showCn;
         function applyCn() {
           root.querySelectorAll('.cn').forEach(function (c) { c.style.display = show ? '' : 'none'; });
@@ -466,6 +541,6 @@
   global.UI = {
     init: init, toast: toast, modal: modal, topbar: topbar, tabbar: tabbar,
     bindTabs: bindTabs, mapPage: mapPage, unitPage: unitPage, studyPage: studyPage,
-    pickPage: pickPage, esc: esc,
+    pickPage: pickPage, esc: esc, openReader: openReader,
   };
 })(window);

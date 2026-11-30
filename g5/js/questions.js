@@ -66,7 +66,7 @@
       type: 'listenWord', typeName: TYPES.listenWord, cat: CAT_OF.listenWord,
       prompt: '听一听，选出你听到的单词', hint: '点绿色按钮可以再听一遍',
       audio: w.en, options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
-      answerDisplay: w.en + '（' + w.cn + '）',
+      answerDisplay: w.en + '：' + w.cn + '）',
       explain: w.en + ' = ' + w.cn, key: 'listenWord:' + w.en,
     };
   };
@@ -80,7 +80,7 @@
       type: 'listenPic', typeName: TYPES.listenPic, cat: CAT_OF.listenPic,
       prompt: '听一听，选出正确的中文意思', hint: '注意听清单词的第一个音',
       audio: w.en, options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
-      answerDisplay: w.en + '（' + w.cn + '）',
+      answerDisplay: w.en + '：' + w.cn + '）',
       explain: w.en + ' = ' + w.cn, key: 'listenPic:' + w.en,
     };
   };
@@ -122,7 +122,7 @@
       type: 'matchPhrase', typeName: TYPES.matchPhrase, cat: CAT_OF.matchPhrase,
       prompt: '为短语选择正确意思', hint: p.en,
       options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
-      answerDisplay: p.en + '（' + p.cn + '）',
+      answerDisplay: p.en + '：' + p.cn + '）',
       explain: p.en + ' = ' + p.cn, key: 'matchPhrase:' + p.en,
     };
   };
@@ -146,7 +146,8 @@
 
   GEN.fillBlank = function (ctx) {
     var s = sample(ctx.unitData.sentences.filter(function (x) { return x.en.split(/\s+/).length >= 4; }));
-    var toks = s.en.replace(/[.?!]$/, '').split(/\s+/);
+    var tail = /[.?!]$/.test(s.en) ? s.en.charAt(s.en.length - 1) : '';
+    var toks = (tail ? s.en.slice(0, -1) : s.en).split(/\s+/);
     var idx = Math.floor(Math.random() * toks.length);
     var ans = toks[idx];
     var pool = allWordsUpTo(ctx.data, ctx.unit).map(function (w) { return w.en; });
@@ -155,7 +156,7 @@
     var opts = shuffle([{ t: ans, ok: true }].concat(ds.map(function (d) { return { t: d, ok: false }; })));
     return {
       type: 'fillBlank', typeName: TYPES.fillBlank, cat: CAT_OF.fillBlank,
-      prompt: '选择合适的单词补全句子', hint: shown.join(' '),
+      prompt: '选择合适的单词补全句子', hint: shown.join(' ') + tail,
       options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
       explain: s.en + ' = ' + s.cn, key: 'fillBlank:' + s.en + ':' + idx,
       audio: s.en,
@@ -202,7 +203,7 @@
       type: 'sentenceXform', typeName: TYPES.sentenceXform, cat: CAT_OF.sentenceXform,
       prompt: '选出与中文对应的正确问句/答句', hint: s.cn,
       options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
-      answerDisplay: en + '（' + s.cn + '）',
+      answerDisplay: en + '：' + s.cn + '）',
       explain: en + ' = ' + s.cn, key: 'sentenceXform:' + en,
       audio: en,
     };
@@ -252,7 +253,7 @@
       type: 'soundDiff', typeName: TYPES.soundDiff, cat: CAT_OF.soundDiff,
       prompt: '听一听，选出你听到的单词', hint: '注意听清每个音，别只看首字母',
       audio: w.en, options: opts, answer: opts.findIndex(function (o) { return o.ok; }),
-      answerDisplay: w.en + '（' + w.cn + '）',
+      answerDisplay: w.en + '：' + w.cn + '）',
       explain: w.en + ' = ' + w.cn, key: 'soundDiff:' + w.en,
     };
   };
@@ -358,34 +359,65 @@
     return shuffle(out);
   }
 
-  /* 单元总复习：听音4 + 拼写3 + 排序2 + 句型2 + 阅读T/F2 = 约15题，题型≥5 */
-  function revisionSet(data) {
-    var spec = [];
-    var listen = ['listenWord', 'listenPic', 'listenComp'];
-    for (var i = 0; i < 4; i++) spec.push({ type: listen[i % listen.length], unit: (i % 6) + 1, group: '听力' });
-    ['spellListen', 'spellCn', 'spellCn'].forEach(function (t, k) { spec.push({ type: t, unit: (4 + k) % 6 + 1, group: '拼写' }); });
-    spec.push({ type: 'orderSentence', unit: 2, group: '排序' });
-    spec.push({ type: 'orderSentence', unit: 5, group: '排序' });
-    spec.push({ type: 'sentenceXform', unit: 3, group: '句型' });
-    spec.push({ type: 'fillBlank', unit: 6, group: '句型' });
-    spec.push({ type: 'readComp', unit: 1, group: '阅读' });
-    spec.push({ type: 'readComp', unit: 4, group: '阅读' });
-    return buildMixed(data, spec);
+  /* 把题组按"计分点"精确裁剪/补足到目标题数（长阅读一组含 2-3 小题） */
+  function fitToPoints(data, qs, target) {
+    var guard = 0;
+    var fillTypes = ['listenWord', 'spellCn', 'matchPhrase', 'fillBlank', 'orderSentence', 'sentenceXform', 'readComp'];
+    while (pointCount(qs) < target && guard++ < 300) {
+      var unit = (guard % 6) + 1;
+      var t = fillTypes[guard % fillTypes.length];
+      var q = tag(GEN[t]({ data: data, unit: unit, unitData: data.units[unit - 1] }), unit, '综合');
+      if (q.subs) continue;
+      var key = 'fit:' + q.key;
+      if (qs.some(function (x) { return x.key === key; })) continue;
+      q.key = key; qs.push(q);
+    }
+    guard = 0;
+    while (pointCount(qs) > target && guard++ < 300) {
+      var i = -1;
+      for (var j = qs.length - 1; j >= 0; j--) { if (!qs[j].subs) { i = j; break; } }
+      if (i < 0) break;
+      qs.splice(i, 1);
+    }
+    return shuffle(qs);
   }
 
-  /* 全册大Boss：分三组，每组8题 = 24题，覆盖听力 / 词汇拼写句型 / 阅读排序语法 */
+  var GROUP_OF = {
+    listenWord: '听力', listenPic: '听力', listenComp: '听力', longListen: '听力', soundDiff: '辨音',
+    spellListen: '拼写', spellCn: '拼写',
+    matchPhrase: '词汇', fillBlank: '句型', sentenceXform: '句型', orderSentence: '排序',
+    readComp: '阅读', longRead: '阅读', speakScore: '口语', followRead: '口语',
+  };
+
+  /* 单元总复习：30 计分点，覆盖听/拼/选/排序/句型/阅读/辨音/跟读，跨 6 单元 */
+  function revisionSet(data) {
+    var spec = [];
+    var mix = [
+      'listenWord', 'listenPic', 'listenComp', 'soundDiff', 'listenWord', 'listenPic',
+      'longListen',
+      'spellListen', 'spellCn', 'spellCn', 'spellListen', 'spellCn',
+      'matchPhrase', 'fillBlank', 'fillBlank', 'matchPhrase',
+      'orderSentence', 'orderSentence', 'orderSentence', 'orderSentence',
+      'sentenceXform', 'sentenceXform', 'sentenceXform',
+      'readComp', 'readComp', 'readComp', 'longRead', 'speakScore'
+    ];
+    mix.forEach(function (t, i) { spec.push({ type: t, unit: (i % 6) + 1, group: GROUP_OF[t] || '综合' }); });
+    return fitToPoints(data, buildMixed(data, spec), 30);
+  }
+
+  /* 全册大Boss：40 计分点，四组覆盖听力/词汇句型/阅读语法/口语，跨 6 单元 */
   function finalSet(data) {
     var spec = [];
-    // 第一组 听力 8
-    var gl = ['listenWord', 'listenPic', 'listenComp', 'listenWord', 'spellListen', 'listenPic', 'listenComp', 'listenWord'];
-    gl.forEach(function (t, i) { spec.push({ type: t, unit: (i % 6) + 1, group: '听力' }); });
-    // 第二组 词汇拼写+句型 8
-    var gv = ['spellCn', 'matchPhrase', 'spellListen', 'sentenceXform', 'spellCn', 'fillBlank', 'matchPhrase', 'sentenceXform'];
-    gv.forEach(function (t, i) { spec.push({ type: t, unit: (i % 6) + 1, group: '词汇句型' }); });
-    // 第三组 阅读+排序+语法 8
-    var gr = ['readComp', 'orderSentence', 'readComp', 'sentenceXform', 'orderSentence', 'readComp', 'listenComp', 'fillBlank'];
-    gr.forEach(function (t, i) { spec.push({ type: t, unit: (i % 6) + 1, group: '阅读语法' }); });
-    return buildMixed(data, spec);
+    var groups = [
+      ['listenWord', 'listenPic', 'listenComp', 'soundDiff', 'listenWord', 'listenPic', 'listenComp', 'longListen', 'listenWord', 'soundDiff'],
+      ['spellListen', 'spellCn', 'matchPhrase', 'spellListen', 'spellCn', 'fillBlank', 'matchPhrase', 'spellCn', 'spellListen', 'fillBlank'],
+      ['orderSentence', 'sentenceXform', 'readComp', 'orderSentence', 'sentenceXform', 'readComp', 'longRead', 'orderSentence', 'sentenceXform', 'readComp'],
+      ['readComp', 'speakScore', 'listenComp', 'orderSentence', 'readComp', 'fillBlank', 'soundDiff', 'speakScore', 'matchPhrase', 'listenPic']
+    ];
+    groups.forEach(function (g, gi) {
+      g.forEach(function (t, i) { spec.push({ type: t, unit: ((gi * 10 + i) % 6) + 1, group: GROUP_OF[t] || '综合' }); });
+    });
+    return fitToPoints(data, buildMixed(data, spec), 40);
   }
 
   function snapshot(q) {
@@ -448,7 +480,7 @@
           q = { type: 'matchPhrase', typeName: TYPES.matchPhrase, cat: '选择',
             prompt: '重新选择正确意思', hint: w.q, options: opts,
             answer: opts.findIndex(function (o) { return o.ok; }),
-            answerDisplay: w.q + '（' + w.answer + '）', explain: w.q + ' = ' + w.answer };
+            answerDisplay: w.q + '：' + w.answer + '）', explain: w.q + ' = ' + w.answer };
         } else {
           q = readingQ(ctx, 'readComp');
         }

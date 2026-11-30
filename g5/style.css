@@ -215,3 +215,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 @media(min-width:600px){.opts{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.map-grid,.blocks{gap:8px}.map-node{padding:12px}}
+
+/* 跟读打卡 / 录音回放 / 错词标红 */
+.speak-detail{background:#fff;border:1px solid #dce6f5;border-radius:12px;padding:10px 12px;margin-top:10px;text-align:left}
+.sd-title{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.sd-words{font-size:17px;line-height:1.9;word-break:break-word}
+.sd-words .ok{color:#0d7a43}
+.sd-words .bad{color:#c62828;background:#ffe9e9;border-radius:5px;padding:1px 4px;font-weight:800}
+.sd-heard{font-size:12px;color:var(--sub);margin-top:6px}
+.reader-target{font-size:22px;font-weight:800;line-height:1.5;margin-top:8px}
+.reader-inner{max-width:480px}
+button.recording{background:#c62828!important;color:#fff!important}
+button:disabled{opacity:.45;cursor:not-allowed}

@@ -76,8 +76,13 @@
         vq.options.map(function (o, i) { return '<button class="opt" data-i="' + i + '">' + esc(o.t) + '</button>'; }).join('') + '</div>';
     }
     if (q.speak) {
-      h += '<div class="tool-row" style="justify-content:center;margin:12px 0"><button id="mic-btn" class="on">🎤 开始跟读</button></div>' +
-        '<div id="mic-status" class="q-hint" style="text-align:center">点麦克风后朗读整句话</div>';
+      h += '<div class="tool-row" style="justify-content:center;margin:12px 0;flex-wrap:wrap">' +
+        '<button id="rec-btn" class="on">🎙 录音</button>' +
+        '<button id="rec-stop" disabled>⏹ 停止</button>' +
+        '<button id="mic-btn">🎤 智能打分</button></div>' +
+        '<div id="mic-status" class="q-hint" style="text-align:center">先录音读一遍，可回放；再点智能打分。设备不支持时可自评</div>' +
+        '<div id="rec-play" style="text-align:center;margin:8px 0"></div>' +
+        '<div id="speak-detail" class="speak-detail" hidden></div>';
     }
     if (q.spell) {
       h += '<div class="spell-slots" id="slots">' + q.spell.target.split('').map(function () { return '<div class="slot">·</div>'; }).join('') + '</div>';
@@ -119,14 +124,57 @@
     }
   }
 
-  /* 真跟读：优先用浏览器语音识别评分；不支持时降级为自评，不扣分 */
+  /* 真跟读：录音回放 + 语音识别打分 + 错词标红 + 打卡；不支持时降级为自评 */
   function bindSpeak(q) {
     var btn = document.getElementById('mic-btn'), status = document.getElementById('mic-status');
-    var tries = 0, best = 0;
+    var recBtn = document.getElementById('rec-btn'), stopBtn = document.getElementById('rec-stop');
+    var playBox = document.getElementById('rec-play'), detailBox = document.getElementById('speak-detail');
+    var tries = 0, best = 0, recording = false;
+
+    function stamp() {
+      try {
+        var r = Core.markReading();
+        if (global.UI && UI.toast) UI.toast('🎙 跟读已打卡 · 累计 ' + r.days + ' 天');
+      } catch (e) { }
+    }
+    function showDetail(d) {
+      if (!detailBox || !d) return;
+      detailBox.hidden = false;
+      detailBox.innerHTML = '<div class="sd-title">发音参考 ' + d.score + ' 分 · 红色为待练习的词</div>' +
+        '<div class="sd-words">' + d.words.map(function (x) {
+          return '<span class="' + (x.ok ? 'ok' : 'bad') + '">' + esc(x.w) + '</span>';
+        }).join(' ') + '</div><div class="sd-heard">识别到：' + esc(d.heard || '（未识别）') + '</div>';
+    }
     function tryAgain(msg) {
-      btn.disabled = false; btn.textContent = '🎤 再读一次'; btn.classList.add('on');
+      btn.disabled = false; btn.textContent = '🎤 再打一次分';
       status.textContent = msg + '（最多 3 次，取最高分）';
     }
+
+    if (recBtn) recBtn.onclick = function () {
+      if (cur.answered || recording) return;
+      if (!Speech.canRecord()) { status.textContent = '此设备不支持录音，可直接点智能打分或自评'; return; }
+      status.textContent = '🔴 正在录音… 请大声朗读整句话';
+      recBtn.disabled = true; stopBtn.disabled = false;
+      Speech.startRecord(function (r) {
+        if (!r.ok) {
+          status.textContent = '麦克风不可用或未授权，可仍点智能打分';
+          recBtn.disabled = false; stopBtn.disabled = true; return;
+        }
+        recording = true;
+      });
+    };
+    if (stopBtn) stopBtn.onclick = function () {
+      if (!recording) return;
+      recording = false; recBtn.disabled = false; stopBtn.disabled = true;
+      status.textContent = '录音完成，可回放或点智能打分';
+      Speech.stopRecord(function (r) {
+        if (r.ok && r.url) {
+          playBox.innerHTML = '<audio controls src="' + r.url + '" style="max-width:100%;height:38px"></audio>';
+          stamp();
+        }
+      });
+    };
+
     btn.onclick = function () {
       if (cur.answered) return;
       btn.disabled = true; btn.textContent = '🎤 正在听…'; status.textContent = '请大声朗读整句话';
@@ -137,7 +185,7 @@
           btn.onclick = function () {
             if (cur.answered) return;
             cur.answered = true; cur.score++;
-            Speech.correct();
+            stamp(); Speech.correct();
             cur.results.push({ q: q, right: true, answer: q.speak.target, mine: '自评完成' });
             finishFeedback(q, true, q.speak.target, '自评完成', '设备不支持自动识别，已按跟读完成计分');
           };
@@ -152,7 +200,11 @@
           } else tryAgain('没听清，' + ({ 'no-speech': '请靠近麦克风再读一遍', 'not-allowed': '请允许使用麦克风', 'network': '网络异常' }[res.error] || '再试一次'));
           return;
         }
-        tries++; best = Math.max(best, res.score || 0);
+        tries++;
+        var d = Speech.scoreDetail(q.speak.target, res.transcript);
+        showDetail(d);
+        stamp();
+        best = Math.max(best, d.score || 0);
         if (best >= 60 || tries >= 3) {
           var right = best >= 60;
           cur.answered = true;
@@ -160,7 +212,7 @@
           cur.results.push({ q: q, right: right, answer: q.speak.target, mine: res.transcript || '（未识别）' });
           finishFeedback(q, right, q.speak.target, res.transcript || '（未识别）',
             '发音参考分 ' + best + ' 分' + (right ? '，很棒！' : '，再听一遍原句试试'));
-        } else tryAgain('这次 ' + (res.score || 0) + ' 分，再读一遍试试');
+        } else tryAgain('这次 ' + (d.score || 0) + ' 分，再读一遍试试');
       });
     };
   }
