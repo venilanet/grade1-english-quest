@@ -2,191 +2,63 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>英语闯关大冒险</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英语闯关 · 选择年级</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    min-height:100vh;background:linear-gradient(160deg,#eef6ff 0%,#f7fbff 45%,#fff6ef 100%);color:#1b2a44}
+  .wrap{max-width:720px;margin:0 auto;padding:38px 20px 60px}
+  .head{text-align:center;margin-bottom:34px}
+  .logo{display:inline-flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:20px;
+    background:linear-gradient(135deg,#5b8def,#7c6cf0);color:#fff;font-size:34px;box-shadow:0 10px 26px rgba(91,141,239,.32);margin-bottom:16px}
+  .head h1{font-size:26px;font-weight:800;letter-spacing:.5px}
+  .head p{margin-top:9px;color:#6c7a91;font-size:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:24px 22px 22px;
+    box-shadow:0 8px 24px rgba(31,58,100,.08);border:1px solid #eaf0fa;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .card:active{transform:scale(.98)}
+  .card .tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:14px}
+  .g1 .tag{background:#e8f2ff;color:#3b73d6}
+  .g5 .tag{background:#f0ebff;color:#7048d8}
+  .emoji{font-size:44px;line-height:1;margin-bottom:12px}
+  .card h2{font-size:19px;font-weight:800;margin-bottom:7px}
+  .card p{font-size:13px;color:#7a879c;line-height:1.6}
+  .card .go{margin-top:16px;font-size:13px;font-weight:700;color:#5b8def}
+  .g5 .go{color:#7048d8}
+  .card .deco{position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%;opacity:.5}
+  .g1 .deco{background:#dbeaff}
+  .g5 .deco{background:#e8ddff}
+  .foot{text-align:center;margin-top:30px;font-size:12px;color:#9aa6b8}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}.wrap{padding-top:26px}}
+</style>
 </head>
 <body>
-<div id="app">
-
-  <!-- 首页 -->
-  <section class="screen active" id="screen-home">
-    <div class="sky">
-      <div class="cloud cloud-a"></div>
-      <div class="cloud cloud-b"></div>
-      <div class="sun">☀️</div>
-    </div>
-    <div class="home-body">
-      <h1 class="game-title">英语闯关<br><span>大冒险</span></h1>
-      <p class="game-sub">小学英语活动课程 · 一年级上册 · 北师大版</p>
-      <div class="mascot" aria-label="小熊探险家">
-        <svg viewBox="0 0 200 200" width="100%" height="100%">
-          <circle cx="52" cy="58" r="24" fill="#B9743A"/>
-          <circle cx="52" cy="58" r="12" fill="#F0C08A"/>
-          <circle cx="148" cy="58" r="24" fill="#B9743A"/>
-          <circle cx="148" cy="58" r="12" fill="#F0C08A"/>
-          <ellipse cx="100" cy="112" rx="66" ry="62" fill="#D98C4A"/>
-          <ellipse cx="100" cy="130" rx="38" ry="28" fill="#F7DFB8"/>
-          <circle cx="76" cy="104" r="7" fill="#3B2A1A"/>
-          <circle cx="124" cy="104" r="7" fill="#3B2A1A"/>
-          <circle cx="78" cy="102" r="2.4" fill="#fff"/>
-          <circle cx="126" cy="102" r="2.4" fill="#fff"/>
-          <ellipse cx="100" cy="124" rx="10" ry="7" fill="#3B2A1A"/>
-          <path d="M86 138 Q100 152 114 138" stroke="#3B2A1A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <circle cx="62" cy="122" r="9" fill="#F08C8C" opacity="0.55"/>
-          <circle cx="138" cy="122" r="9" fill="#F08C8C" opacity="0.55"/>
-          <path d="M46 52 Q100 6 154 52 L150 58 Q100 26 50 58 Z" fill="#6BA8D8"/>
-          <ellipse cx="100" cy="54" rx="60" ry="11" fill="#4F8CC2"/>
-          <circle cx="100" cy="30" r="7" fill="#FFD166"/>
-        </svg>
-      </div>
-      <button class="btn btn-big" id="btn-start">开始闯关</button>
-      <div class="home-nav">
-        <button class="nav-chip" data-go="badges">🏅 我的奖章墙</button>
-        <button class="nav-chip" data-go="wrong">📕 错题本</button>
-        <button class="nav-chip" data-go="parent">👨‍👩‍👧 家长页</button>
-      </div>
-      <button class="sound-btn" id="btn-sound">🔊 音效开</button>
-      <p class="sound-tip">如果听不到声音，请检查手机侧面的静音开关</p>
-    </div>
-  </section>
-
-  <!-- 关卡地图 -->
-  <section class="screen" id="screen-map">
-    <header class="topbar">
-      <button class="back-btn" data-go="home">‹ 返回</button>
-      <h2>闯关地图</h2>
-      <span class="star-total" id="star-total">⭐ 0</span>
-    </header>
-    <div class="map-path" id="map-path"></div>
-    <div class="grand-wrap" id="grand-box"></div>
-  </section>
-
-  <!-- 单元关卡列表 -->
-  <section class="screen" id="screen-unit">
-    <header class="topbar">
-      <button class="back-btn" data-go="map">‹ 地图</button>
-      <h2 id="unit-title">Unit 1</h2>
-      <span class="unit-badge-icon" id="unit-badge-icon">🌟</span>
-    </header>
-    <div class="unit-body">
-      <div class="unit-question" id="unit-question"></div>
-      <div class="unit-learned" id="unit-learned"></div>
-      <div class="level-grid" id="level-grid"></div>
-      <div class="word-corner">
-        <h3>📖 本单元单词卡（点喇叭听）</h3>
-        <div class="part-tabs" id="part-tabs"></div>
-        <div class="word-cards" id="word-cards"></div>
-        <div id="sentence-box"></div>
-        <h3>🎵 听一听，读一读（逐句高亮）</h3>
-        <div class="chant-box" id="chant-box"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 游戏进行中 -->
-  <section class="screen" id="screen-game">
-    <header class="topbar">
-      <button class="back-btn" id="btn-quit">‹ 退出</button>
-      <h2 id="game-title">听音选图</h2>
-      <span class="progress-count" id="progress-count">1/5</span>
-    </header>
-    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-    <div class="game-body" id="game-body"></div>
-    <div class="feedback-bar" id="feedback-bar"></div>
-  </section>
-
-  <!-- 结算 -->
-  <section class="screen" id="screen-result">
-    <div class="result-body">
-      <div class="result-emoji" id="result-emoji">🎉</div>
-      <h2 id="result-title">太棒啦！</h2>
-      <div class="stars" id="result-stars"></div>
-      <p class="result-line" id="result-line"></p>
-      <div class="reward-card" id="reward-card"></div>
-      <div class="result-actions">
-        <button class="btn" id="btn-retry">再玩一次</button>
-        <button class="btn btn-primary" id="btn-back-unit">回到单元</button>
-      </div>
-      <button class="btn btn-next-btn" id="btn-next">下一关 ›</button>
-    </div>
-  </section>
-
-  <!-- 奖章墙 -->
-  <section class="screen" id="screen-badges">
-    <header class="topbar">
-      <button class="back-btn" data-go="home">‹ 返回</button>
-      <h2>我的奖章墙</h2>
-      <span></span>
-    </header>
-    <div class="badge-body" id="badge-body"></div>
-  </section>
-
-  <!-- 错题本 -->
-  <section class="screen" id="screen-wrong">
-    <header class="topbar">
-      <button class="back-btn" data-go="home">‹ 返回</button>
-      <h2>错题本</h2>
-      <span></span>
-    </header>
-    <div class="wrong-body">
-      <p class="hint-line">这些单词再多听几遍就记住啦 👂</p>
-      <div id="wrong-list"></div>
-      <button class="btn btn-primary btn-wide" id="btn-review-wrong">🔁 只复习错题</button>
-    </div>
-  </section>
-
-  <!-- 家长页 -->
-  <section class="screen" id="screen-parent">
-    <header class="topbar">
-      <button class="back-btn" data-go="home">‹ 返回</button>
-      <h2>家长页</h2>
-      <span></span>
-    </header>
-    <div class="parent-body">
-      <div class="parent-card">
-        <h3>学习进度</h3>
-        <div id="parent-progress"></div>
-      </div>
-      <div class="parent-card">
-        <h3>错题列表</h3>
-        <div id="parent-wrong"></div>
-      </div>
-      <div class="parent-card">
-        <h3>设置</h3>
-        <div class="setting-row">
-          <span>朗读语速</span>
-          <div class="seg" id="rate-seg">
-            <button data-rate="0.6">慢</button>
-            <button data-rate="0.75" class="on">中</button>
-            <button data-rate="0.9">快</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <span>音效</span>
-          <div class="seg" id="sound-seg">
-            <button data-sound="1" class="on">开</button>
-            <button data-sound="0">关</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <span>按顺序解锁模式<small>默认关闭，全部关卡开放</small></span>
-          <div class="seg" id="seq-seg">
-            <button data-seq="0" class="on">关</button>
-            <button data-seq="1">开</button>
-          </div>
-        </div>
-        <button class="btn btn-danger btn-wide" id="btn-reset">重置全部进度</button>
-      </div>
-      <p class="foot-note" id="foot-note"></p>
-    </div>
-  </section>
-
-  <!-- 语音不支持提示 -->
-  <div class="toast" id="toast"></div>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">🎯</div>
+    <h1>英语闯关</h1>
+    <p>选择年级，开始今天的闯关吧</p>
+  </div>
+  <div class="cards">
+    <a class="card g1" href="g1/">
+      <span class="deco"></span>
+      <span class="tag">一年级 · 上册</span>
+      <div class="emoji">🌱</div>
+      <h2>一年级英语闯关</h2>
+      <p>看图识词、听音选词，轻松打基础</p>
+      <div class="go">进入闯关 →</div>
+    </a>
+    <a class="card g5" href="g5/">
+      <span class="deco"></span>
+      <span class="tag">五年级 · 上册</span>
+      <div class="emoji">🚀</div>
+      <h2>五年级英语闯关</h2>
+      <p>听说读写并重，单词句型课文全通关</p>
+      <div class="go">进入闯关 →</div>
+    </a>
+  </div>
+  <div class="foot">进度自动保存在本机 · 无需登录</div>
 </div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

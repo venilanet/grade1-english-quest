@@ -1,0 +1,5088 @@
+{
+ "meta": {
+  "title": "五年级英语闯关",
+  "book": "人教版PEP（三年级起点）五年级上册 2026秋新版",
+  "source": "课本截图 P2-P88 逐页识别",
+  "totalPages": 87,
+  "writingPolicy": "拼写题只考星标词（课本词汇表只标星号，黑体/白体在截图无法分辨）"
+ },
+ "units": [
+  {
+   "id": 1,
+   "title": "Different friends",
+   "titleCn": "不同的朋友",
+   "question": "What makes us different?",
+   "partA": "How are your friends different?",
+   "partB": "What can you do?",
+   "pages": "P2-13",
+   "words": [
+    {
+     "en": "team",
+     "ipa": "/tiːm/",
+     "cn": "（游戏或运动的）队",
+     "page": 4,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "player",
+     "ipa": "/ˈpleɪə(r)/",
+     "cn": "运动员；参赛选手",
+     "page": 4,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "him",
+     "ipa": "/hɪm/",
+     "cn": "他",
+     "page": 4,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "lovely",
+     "ipa": "/ˈlʌvli/",
+     "cn": "美丽的；可爱的",
+     "page": 5,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "clever",
+     "ipa": "/ˈklevə(r)/",
+     "cn": "聪明的；聪颖的",
+     "page": 5,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "young",
+     "ipa": "/jʌŋ/",
+     "cn": "幼小的；年轻的",
+     "page": 5,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "hard-working",
+     "ipa": "/ˌhɑːd ˈwɜːkɪŋ/",
+     "cn": "工作努力的；辛勤的",
+     "page": 5,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "science",
+     "ipa": "/ˈsaɪəns/",
+     "cn": "科学",
+     "page": 7,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "robot",
+     "ipa": "/ˈrəʊbɒt/",
+     "cn": "机器人",
+     "page": 7,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "jump",
+     "ipa": "/dʒʌmp/",
+     "cn": "跳",
+     "page": 8,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "rope",
+     "ipa": "/rəʊp/",
+     "cn": "绳；绳索",
+     "page": 8,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "piano",
+     "ipa": "/piˈænəʊ/",
+     "cn": "钢琴",
+     "page": 8,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "chess",
+     "ipa": "/tʃes/",
+     "cn": "国际象棋",
+     "page": 8,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "front",
+     "ipa": "/frʌnt/",
+     "cn": "前面",
+     "page": 9,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "easy",
+     "ipa": "/ˈiːzi/",
+     "cn": "容易的；轻易的",
+     "page": 9,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "star",
+     "ipa": "/stɑː(r)/",
+     "cn": "歌唱（或表演）明星",
+     "page": 9,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "wonderful",
+     "ipa": "/ˈwʌndəfl/",
+     "cn": "令人赞叹的；精彩的",
+     "page": 9,
+     "unit": 1,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Australia",
+     "ipa": "/ɒˈstreɪliə/",
+     "cn": "澳大利亚",
+     "page": 4,
+     "unit": 1,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "be good at",
+     "cn": "擅长"
+    },
+    {
+     "en": "play the erhu",
+     "cn": "拉二胡"
+    },
+    {
+     "en": "play football",
+     "cn": "踢足球"
+    },
+    {
+     "en": "play the piano",
+     "cn": "弹钢琴"
+    },
+    {
+     "en": "jump rope",
+     "cn": "跳绳"
+    },
+    {
+     "en": "play Chinese chess",
+     "cn": "下中国象棋"
+    },
+    {
+     "en": "make robots",
+     "cn": "制作机器人"
+    },
+    {
+     "en": "come to life",
+     "cn": "变得栩栩如生"
+    },
+    {
+     "en": "school talent show",
+     "cn": "学校才艺秀"
+    },
+    {
+     "en": "make an album",
+     "cn": "制作相册"
+    },
+    {
+     "en": "self-check",
+     "cn": "自我检测"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "What's he like?",
+     "cn": "他什么样？"
+    },
+    {
+     "en": "He's tall and strong.",
+     "cn": "他又高又壮。"
+    },
+    {
+     "en": "He is good at football?",
+     "cn": "他擅长踢足球吗？"
+    },
+    {
+     "en": "Yes, I think so.",
+     "cn": "是的，我想是的。"
+    },
+    {
+     "en": "What can you do for the festival?",
+     "cn": "你能为艺术节做什么？"
+    },
+    {
+     "en": "I can make a robot.",
+     "cn": "我能制作机器人。"
+    },
+    {
+     "en": "Can you make robots, Sarah?",
+     "cn": "萨拉，你能制作机器人吗？"
+    },
+    {
+     "en": "No, I can't.",
+     "cn": "不，我不能。"
+    },
+    {
+     "en": "Why not do both?",
+     "cn": "为什么不两个都做呢？"
+    },
+    {
+     "en": "It's important to listen to each other.",
+     "cn": "听彼此的想法很重要。"
+    },
+    {
+     "en": "Yes, Miss White. I need to talk to Mike.",
+     "cn": "是的，怀特老师。我需要和迈克谈谈。"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P4 课堂对话",
+     "page": "p.4",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Miss White",
+       "en": "Hi, class. You'll have a new classmate. He's from Australia. His name is Oliver.",
+       "cn": "同学们，你们会有一位新同学。他来自澳大利亚。他的名字叫奥利弗。"
+      },
+      {
+       "speaker": "Mike",
+       "en": "What's he like?",
+       "cn": "他什么样？"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "He's tall and strong.",
+       "cn": "他又高又壮。"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "Is he good at football?",
+       "cn": "他擅长踢足球吗？"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Yes, I think so. He can run very fast.",
+       "cn": "是的，我想是的。他能跑得很快。"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "Great! Our football team needs more players.",
+       "cn": "太好了！我们的足球队需要更多队员。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Oliver can't speak Chinese. Would you like to help him, Zhang Peng?",
+       "cn": "奥利弗不会说中文。你愿意帮助他吗，张鹏？"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "Sure!",
+       "cn": "当然！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Where is Oliver from?",
+       "options": [
+        "Australia",
+        "China",
+        "Canada"
+       ],
+       "answer": 0,
+       "explain": "课本原句：He's from Australia."
+      },
+      {
+       "q": "What's Oliver like?",
+       "options": [
+        "Short and thin",
+        "Tall and strong",
+        "Quiet and small"
+       ],
+       "answer": 1,
+       "explain": "课本原句：He's tall and strong."
+      },
+      {
+       "q": "Can Oliver speak Chinese?",
+       "options": [
+        "Yes, he can.",
+        "No, he can't.",
+        "We don't know."
+       ],
+       "answer": 1,
+       "explain": "课本原句：Oliver can't speak Chinese."
+      }
+     ]
+    },
+    {
+     "title": "P5 陈杰的性格",
+     "page": "p.5",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Chen Jie is lovely. She is also clever.",
+       "cn": "陈杰很可爱。她也很聪明。"
+      },
+      {
+       "speaker": "",
+       "en": "She is young. She helps a lot at home.",
+       "cn": "她年纪小。她在家帮很多忙。"
+      },
+      {
+       "speaker": "",
+       "en": "She is hard-working. She loves going to school.",
+       "cn": "她很勤奋。她热爱上学。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "What's Chen Jie like?",
+       "cn": "奥利弗：陈杰什么样？"
+      },
+      {
+       "speaker": "Amy",
+       "en": "She's lovely.",
+       "cn": "艾米：她很可爱。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "Is she hard-working?",
+       "cn": "她勤奋吗？"
+      },
+      {
+       "speaker": "Amy",
+       "en": "Yes, she is.",
+       "cn": "是的，她很勤奋。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Which word does NOT describe Chen Jie?",
+       "options": [
+        "Lovely",
+        "Hard-working",
+        "Lazy"
+       ],
+       "answer": 2,
+       "explain": "课本用 lovely, clever, young, hard-working 描述陈杰，没有 lazy。"
+      },
+      {
+       "q": "Does Chen Jie help a lot at home?",
+       "options": [
+        "Yes, she does.",
+        "No, she doesn't.",
+        "We don't know."
+       ],
+       "answer": 0,
+       "explain": "课本原句：She helps a lot at home."
+      }
+     ]
+    },
+    {
+     "title": "P7 艺术节能做什么",
+     "page": "p.7",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Binbin",
+       "en": "The Science and Art Festival is in two weeks.",
+       "cn": "科学艺术节两周后举行。"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "Yes. What can you do for the festival?",
+       "cn": "是的。你能为艺术节做什么？"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "Oh! I can make a robot. We can work together.",
+       "cn": "哦！我能制作机器人。我们可以一起合作。"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Great! Can you make robots, Sarah?",
+       "cn": "太好了！你会制作机器人吗，萨拉？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "No, I can't.",
+       "cn": "不，我不会。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "What can you do?",
+       "cn": "你能做什么？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "I can dance.",
+       "cn": "我会跳舞。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "That's great!",
+       "cn": "那太棒了！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What can Oliver do?",
+       "options": [
+        "Make a robot",
+        "Dance",
+        "Play the piano"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I can make a robot."
+      },
+      {
+       "q": "Can Sarah make robots?",
+       "options": [
+        "Yes, she can.",
+        "No, she can't.",
+        "She can dance well."
+       ],
+       "answer": 1,
+       "explain": "课本原句：No, I can't."
+      }
+     ]
+    },
+    {
+     "title": "P8 罗宾机器人",
+     "page": "p.8",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Robin is Binbin's robot. He can jump rope.",
+       "cn": "罗宾是宾宾的机器人。他会跳绳。"
+      },
+      {
+       "speaker": "",
+       "en": "He can play the piano.",
+       "cn": "他会弹钢琴。"
+      },
+      {
+       "speaker": "",
+       "en": "He can play Chinese chess.",
+       "cn": "他会下中国象棋。"
+      },
+      {
+       "speaker": "",
+       "en": "And he can make robots too.",
+       "cn": "而且他也会制作机器人。"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "What can Robin do?",
+       "cn": "萨拉：罗宾会做什么？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "He can jump rope.",
+       "cn": "宾宾：他会跳绳。"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "Can he play the piano?",
+       "cn": "他会弹钢琴吗？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Yes, he can.",
+       "cn": "是的，他会。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What CAN'T Robin do according to the text?",
+       "options": [
+        "Jump rope",
+        "Play the piano",
+        "Swim"
+       ],
+       "answer": 2,
+       "explain": "课本列出 jump rope, play the piano, play Chinese chess, make robots，没有 swim。"
+      },
+      {
+       "q": "Whose robot is Robin?",
+       "options": [
+        "Sarah's",
+        "Binbin's",
+        "Mike's"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Robin is Binbin's robot."
+      }
+     ]
+    },
+    {
+     "title": "P9 才艺秀海报",
+     "page": "p.9",
+     "column": "Read and write",
+     "type": "poster",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Join us for the school talent show!",
+       "cn": "来参加学校才艺秀吧！"
+      },
+      {
+       "speaker": "",
+       "en": "Everyone can draw pictures. But can you make your pictures come to life?",
+       "cn": "人人都会画画。但你能让画变得栩栩如生吗？"
+      },
+      {
+       "speaker": "",
+       "en": "Mr Zhang will draw a lovely rabbit, and it will come to life in front of your eyes!",
+       "cn": "张老师会画一只可爱的兔子，它会在你眼前活过来！"
+      },
+      {
+       "speaker": "",
+       "en": "Jumping rope is easy and fun. Meet the jumping stars: John and Amy.",
+       "cn": "跳绳简单又有趣。认识跳绳明星：约翰和艾米。"
+      },
+      {
+       "speaker": "",
+       "en": "Binbin loves music. He can play the piano and the pipa!",
+       "cn": "宾宾热爱音乐。他会弹钢琴和琵琶！"
+      },
+      {
+       "speaker": "",
+       "en": "Robin is a clever robot. He is good at playing Chinese chess.",
+       "cn": "罗宾是个聪明的机器人。他擅长下中国象棋。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Who can make pictures come to life?",
+       "options": [
+        "Mr Zhang",
+        "John",
+        "Binbin"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Mr Zhang will draw a lovely rabbit, and it will come to life."
+      },
+      {
+       "q": "What can Binbin play?",
+       "options": [
+        "The piano and the pipa",
+        "Football",
+        "Chinese chess"
+       ],
+       "answer": 0,
+       "explain": "课本原句：He can play the piano and the pipa!"
+      }
+     ]
+    },
+    {
+     "title": "P10-11 我的朋友相册",
+     "page": "p.10",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "This is my friend Liu Jia. She is clever and often helps me.",
+       "cn": "这是我的朋友刘佳。她很聪明，经常帮助我。"
+      },
+      {
+       "speaker": "",
+       "en": "She can also jump rope.",
+       "cn": "她也会跳绳。"
+      },
+      {
+       "speaker": "",
+       "en": "She can play Chinese chess.",
+       "cn": "她会下中国象棋。"
+      },
+      {
+       "speaker": "",
+       "en": "What's Liu Jia like? — She's clever.",
+       "cn": "刘佳什么样？——她很聪明。"
+      },
+      {
+       "speaker": "",
+       "en": "What can she do? — She can play Chinese chess.",
+       "cn": "她会做什么？——她会下中国象棋。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What is Liu Jia like?",
+       "options": [
+        "Clever",
+        "Lazy",
+        "Angular"
+       ],
+       "answer": 0,
+       "explain": "课本范例：She is clever and often helps me."
+      },
+      {
+       "q": "What can Liu Jia do?",
+       "options": [
+        "Play Chinese chess and jump rope",
+        "Dance",
+        "Cook"
+       ],
+       "answer": 0,
+       "explain": "课本范例列出 play Chinese chess 和 jump rope。"
+      }
+     ]
+    },
+    {
+     "title": "P12-13 格蕾丝的故事",
+     "page": "p.12",
+     "column": "Reading time",
+     "type": "story",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "We have a new student in our class today. Her name's Grace.",
+       "cn": "今天我们班来了一位新同学。她的名字叫格蕾丝。"
+      },
+      {
+       "speaker": "",
+       "en": "Is she strong? Can she play football? I don't know.",
+       "cn": "她强壮吗？她会踢足球吗？我不知道。"
+      },
+      {
+       "speaker": "",
+       "en": "Class, this is Grace.",
+       "cn": "同学们，这是格蕾丝。"
+      },
+      {
+       "speaker": "",
+       "en": "Hi, everyone. Nice to meet you all!",
+       "cn": "大家好。很高兴认识你们！"
+      },
+      {
+       "speaker": "",
+       "en": "Grace is so lovely and friendly.",
+       "cn": "格蕾丝又可爱又友好。"
+      },
+      {
+       "speaker": "",
+       "en": "But she can't play football with us. What a pity!",
+       "cn": "但她不能和我们一起踢足球。真遗憾！"
+      },
+      {
+       "speaker": "",
+       "en": "Hey, everyone! Our football match is next week.",
+       "cn": "嘿，大家！我们的足球赛下周举行。"
+      },
+      {
+       "speaker": "",
+       "en": "Great! We need a poster for the match. Can you draw, Grace?",
+       "cn": "太好了！我们需要一张比赛海报。你会画画吗，格蕾丝？"
+      },
+      {
+       "speaker": "",
+       "en": "Yes, I can draw really well.",
+       "cn": "会，我画得很好。"
+      },
+      {
+       "speaker": "",
+       "en": "GO! GO! GO! Hooray! What a goal!",
+       "cn": "加油！加油！加油！万岁！好球！"
+      },
+      {
+       "speaker": "",
+       "en": "We won! Hooray!",
+       "cn": "我们赢了！万岁！"
+      },
+      {
+       "speaker": "",
+       "en": "Thank you for your help, Grace.",
+       "cn": "谢谢你的帮助，格蕾丝。"
+      },
+      {
+       "speaker": "",
+       "en": "You're welcome.",
+       "cn": "不客气。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What can Grace do well?",
+       "options": [
+        "Draw",
+        "Play football",
+        "Sing"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Yes, I can draw really well."
+      },
+      {
+       "q": "Why couldn't Grace play football?",
+       "options": [
+        "The story doesn't say she can",
+        "She was ill",
+        "She didn't like it"
+       ],
+       "answer": 0,
+       "explain": "课本只说 she can't play football with us，未说明原因，不能编造。"
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "My friends（P3 / P78）",
+     "lines": [
+      "My best friend is clever.",
+      "Let me say it out loud.",
+      "I think he's different.",
+      "There is no doubt.",
+      "He plays the pipa. He plays very loud.",
+      "He's so different. Yes, he is.",
+      "My good friend is so lovely.",
+      "Let me say it out loud.",
+      "There is no doubt.",
+      "She is so different. Yes, she is.",
+      "She helps many people. I'm so proud.",
+      "She's so different. Yes, she is."
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "ai / ay（P6）",
+     "lines": [
+      "The dog likes to play in the rain.",
+      "He waits for the boy to come and play.",
+      "The happy little dog wags his tail.",
+      "They play games on a happy wet day."
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "描述人物",
+     "explain": "He's / She's + 形容词。例如：He's tall and strong.",
+     "example": "What's he like? — He's tall and strong."
+    },
+    {
+     "title": "擅长什么",
+     "explain": "be good at + 名词 / 动词-ing。例如：He is good at football.",
+     "example": "Is he good at football? — Yes, I think so."
+    },
+    {
+     "title": "能力问答",
+     "explain": "Can you ...? — Yes, I can. / No, I can't.",
+     "example": "Can you make robots? — No, I can't."
+    },
+    {
+     "title": "形容词并列",
+     "explain": "用 and 连接两个形容词：lovely and clever, tall and strong.",
+     "example": "She's lovely and clever."
+    },
+    {
+     "title": "字母组合 ai / ay",
+     "explain": "ai 和 ay 常发 /eɪ/：rain, tail, day, play, wait, way.",
+     "example": "The dog likes to play in the rain."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "My feelings",
+   "titleCn": "我的情绪",
+   "question": "How do people get along?",
+   "partA": "How do we express our feelings?",
+   "partB": "How can we understand each other better?",
+   "pages": "P14-25",
+   "words": [
+    {
+     "en": "sad",
+     "ipa": "/sæd/",
+     "cn": "悲哀的；难过的",
+     "page": 16,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "matter",
+     "ipa": "/ˈmætə(r)/",
+     "cn": "事情；问题",
+     "page": 16,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "project",
+     "ipa": "/ˈprɒdʒekt/",
+     "cn": "项目；专题",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "centre",
+     "ipa": "/ˈsentə(r)/",
+     "cn": "中心",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "agree",
+     "ipa": "/əˈɡriː/",
+     "cn": "同意；赞成",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "finish",
+     "ipa": "/ˈfɪnɪʃ/",
+     "cn": "完成；做好",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "worried",
+     "ipa": "/ˈwʌrid/",
+     "cn": "担心的",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "both",
+     "ipa": "/bəʊθ/",
+     "cn": "两者",
+     "page": 16,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "excited",
+     "ipa": "/ɪkˈsaɪtɪd/",
+     "cn": "激动的；兴奋的",
+     "page": 17,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "wrong",
+     "ipa": "/rɒŋ/",
+     "cn": "错误的",
+     "page": 17,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "angry",
+     "ipa": "/ˈæŋɡri/",
+     "cn": "愤怒的；生气的",
+     "page": 17,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "afraid",
+     "ipa": "/əˈfreɪd/",
+     "cn": "担心；害怕",
+     "page": 19,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "parent",
+     "ipa": "/ˈpeərənt/",
+     "cn": "父亲；母亲",
+     "page": 20,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "ask",
+     "ipa": "/ɑːsk/",
+     "cn": "问；询问",
+     "page": 20,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "music",
+     "ipa": "/ˈmjuːzɪk/",
+     "cn": "音乐",
+     "page": 21,
+     "unit": 2,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "laugh",
+     "ipa": "/lɑːf/",
+     "cn": "笑；微笑",
+     "page": 21,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "move",
+     "ipa": "/muːv/",
+     "cn": "搬家；移动",
+     "page": 21,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "yours",
+     "ipa": "/jɔːz/",
+     "cn": "您的（用于书信结尾的签名前）",
+     "page": 21,
+     "unit": 2,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "look sad",
+     "cn": "看起来难过"
+    },
+    {
+     "en": "What's the matter",
+     "cn": "怎么了"
+    },
+    {
+     "en": "agree with each other",
+     "cn": "意见不一致"
+    },
+    {
+     "en": "finish the project",
+     "cn": "完成项目"
+    },
+    {
+     "en": "work together",
+     "cn": "一起合作"
+    },
+    {
+     "en": "be good at",
+     "cn": "擅长"
+    },
+    {
+     "en": "ask ... for help",
+     "cn": "向……求助"
+    },
+    {
+     "en": "listen to your friends",
+     "cn": "倾听朋友"
+    },
+    {
+     "en": "share ideas",
+     "cn": "分享想法"
+    },
+    {
+     "en": "help each other",
+     "cn": "互相帮助"
+    },
+    {
+     "en": "make a feelings book",
+     "cn": "制作情绪书"
+    },
+    {
+     "en": "count to ten",
+     "cn": "数到十"
+    },
+    {
+     "en": "talk to someone",
+     "cn": "和某人谈谈"
+    },
+    {
+     "en": "act them out",
+     "cn": "把它们表演出来"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "Hi, Mike. You look sad. What's the matter?",
+     "cn": "嗨，迈克。你看起来不开心。怎么啦？"
+    },
+    {
+     "en": "It's about our school project.",
+     "cn": "是关于我们学校的项目。"
+    },
+    {
+     "en": "And we have to finish our project by Monday.",
+     "cn": "我们得在周一前完成项目。"
+    },
+    {
+     "en": "So you don't agree with each other?",
+     "cn": "所以你们意见不一致？"
+    },
+    {
+     "en": "You can talk to your parents.",
+     "cn": "你可以和你的父母谈谈。"
+    },
+    {
+     "en": "You can ask your teacher for help.",
+     "cn": "你可以向老师求助。"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P16 校园项目分歧",
+     "page": "p.16",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Chen Jie",
+       "en": "Hi, Mike. You look sad. What's the matter?",
+       "cn": "嗨，迈克。你看起来不开心。怎么啦？"
+      },
+      {
+       "speaker": "John",
+       "en": "It's about our school project. I want to go to the children's centre, but I want to clean up the park.",
+       "cn": "是关于我们的学校项目。我想去儿童中心，但我也想打扫公园。"
+      },
+      {
+       "speaker": "Chen Jie",
+       "en": "I see. So you don't agree with each other?",
+       "cn": "我明白了。所以你们意见不一致？"
+      },
+      {
+       "speaker": "Mike",
+       "en": "That's right. And we have to finish our project by Monday.",
+       "cn": "没错。而且我们得在周一前完成项目。"
+      },
+      {
+       "speaker": "Chen Jie",
+       "en": "Why not do both? I can help. We can work together.",
+       "cn": "为什么不两个都做呢？我可以帮忙。我们可以一起合作。"
+      },
+      {
+       "speaker": "Mike",
+       "en": "That's a good idea!",
+       "cn": "好主意！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How does Mike look?",
+       "options": [
+        "Excited",
+        "Sad",
+        "Angry"
+       ],
+       "answer": 1,
+       "explain": "课本原句：You look sad."
+      },
+      {
+       "q": "What's the suggestion from Chen Jie?",
+       "options": [
+        "Do both projects",
+        "Give up the project",
+        "Only clean the park"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Why not do both?"
+      },
+      {
+       "q": "When do they have to finish the project?",
+       "options": [
+        "By Monday",
+        "By Friday",
+        "By Sunday"
+       ],
+       "answer": 0,
+       "explain": "课本原句：finish our project by Monday."
+      }
+     ]
+    },
+    {
+     "title": "P17 菲多的情绪书",
+     "page": "p.17",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Mike is back home. Fido is excited.",
+       "cn": "迈克回家了。菲多很兴奋。"
+      },
+      {
+       "speaker": "",
+       "en": "Fido is not feeling well. Mike is worried.",
+       "cn": "菲多不舒服。迈克很担心。"
+      },
+      {
+       "speaker": "",
+       "en": "Fido does the wrong thing. Mike is angry.",
+       "cn": "菲多做错了事。迈克很生气。"
+      },
+      {
+       "speaker": "",
+       "en": "Fido makes him happy again.",
+       "cn": "菲多又让他开心起来。"
+      },
+      {
+       "speaker": "John",
+       "en": "Mike is back home. How does Fido feel?",
+       "cn": "迈克回家了。菲多感觉怎么样？"
+      },
+      {
+       "speaker": "Chen Jie",
+       "en": "He's excited.",
+       "cn": "他很兴奋。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How does Fido feel when Mike is back home?",
+       "options": [
+        "Sad",
+        "Excited",
+        "Worried"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Fido is excited."
+      },
+      {
+       "q": "How does Mike feel when Fido is not feeling well?",
+       "options": [
+        "Angry",
+        "Worried",
+        "Happy"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Mike is worried."
+      }
+     ]
+    },
+    {
+     "title": "P19 和老师谈心",
+     "page": "p.19",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Miss White",
+       "en": "What's the matter, John? You look worried.",
+       "cn": "怎么了，约翰？你看起来很担心。"
+      },
+      {
+       "speaker": "John",
+       "en": "It's about our project. Mike and I want to do different things.",
+       "cn": "是关于我们的项目。迈克和我想做不同的事。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "I see. It's important to listen to each other.",
+       "cn": "我明白。倾听彼此很重要。"
+      },
+      {
+       "speaker": "John",
+       "en": "Yes, Miss White. I need to talk to Mike. But I'm afraid he's angry with me.",
+       "cn": "是的，怀特老师。我需要和迈克谈谈。但我怕他生我的气。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Look, here he comes. You can talk to him now.",
+       "cn": "看，他来了。你现在可以和他谈谈。"
+      },
+      {
+       "speaker": "Mike",
+       "en": "John, I'm sorry. Let's do both projects! Chen Jie can work with us.",
+       "cn": "约翰，对不起。我们两个项目都做吧！陈杰可以和我们合作。"
+      },
+      {
+       "speaker": "John",
+       "en": "That's great!",
+       "cn": "太好了！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Miss White say is important?",
+       "options": [
+        "Winning the game",
+        "Listening to each other",
+        "Being angry"
+       ],
+       "answer": 1,
+       "explain": "课本原句：It's important to listen to each other."
+      },
+      {
+       "q": "How does John feel at first?",
+       "options": [
+        "Worried",
+        "Excited",
+        "Happy"
+       ],
+       "answer": 0,
+       "explain": "课本原句：You look worried."
+      }
+     ]
+    },
+    {
+     "title": "P20 寻求建议",
+     "page": "p.20",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "You can talk to your parents.",
+       "cn": "你可以和你的父母谈谈。"
+      },
+      {
+       "speaker": "",
+       "en": "You can ask your teacher for help.",
+       "cn": "你可以向老师求助。"
+      },
+      {
+       "speaker": "",
+       "en": "You need to listen to your friends.",
+       "cn": "你需要倾听你的朋友。"
+      },
+      {
+       "speaker": "",
+       "en": "You can share ideas and help each other.",
+       "cn": "你们可以分享想法，互相帮助。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "Our project is so hard.",
+       "cn": "我们的项目太难了。"
+      },
+      {
+       "speaker": "Amy",
+       "en": "We can ask Miss White for help.",
+       "cn": "我们可以向怀特老师求助。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Who can Oliver ask for help?",
+       "options": [
+        "Miss White",
+        "A stranger",
+        "Nobody"
+       ],
+       "answer": 0,
+       "explain": "课本原句：We can ask Miss White for help."
+      },
+      {
+       "q": "What should you do when you have a problem?",
+       "options": [
+        "Keep quiet",
+        "Talk to your parents",
+        "Cry"
+       ],
+       "answer": 1,
+       "explain": "课本列出 You can talk to your parents."
+      }
+     ]
+    },
+    {
+     "title": "P21 吉姆的邮件",
+     "page": "p.21",
+     "column": "Read and write",
+     "type": "email",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Dear Mike,",
+       "cn": "亲爱的迈克："
+      },
+      {
+       "speaker": "",
+       "en": "I am happy at school. I have many friends. I play with them in the playground, and we share ideas in class.",
+       "cn": "我在学校很开心。我有很多朋友。我和他们在操场上玩，我们在课堂上分享想法。"
+      },
+      {
+       "speaker": "",
+       "en": "We laugh and study together all day. I enjoy school.",
+       "cn": "我们整天一起欢笑、学习。我喜欢学校。"
+      },
+      {
+       "speaker": "",
+       "en": "But my family just moved to a new home. I have no friends there. I feel sad.",
+       "cn": "但我家刚搬了新家。我在那里没有朋友。我感到难过。"
+      },
+      {
+       "speaker": "",
+       "en": "I don't want to tell my parents. What can I do? Can you help me?",
+       "cn": "我不想告诉父母。我能做什么？你能帮我吗？"
+      },
+      {
+       "speaker": "",
+       "en": "Yours, Jim",
+       "cn": "你的朋友，吉姆"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Where is Jim happy?",
+       "options": [
+        "At school",
+        "At home",
+        "In the park"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I am happy at school."
+      },
+      {
+       "q": "How does Jim feel at his new home?",
+       "options": [
+        "Excited",
+        "Sad",
+        "Angry"
+       ],
+       "answer": 1,
+       "explain": "课本原句：I feel sad."
+      },
+      {
+       "q": "Why doesn't Jim want to tell his parents?",
+       "options": [
+        "The text doesn't say",
+        "He is angry with them",
+        "They are busy"
+       ],
+       "answer": 0,
+       "explain": "课本只说 I don't want to tell my parents，未给原因，不能编造。"
+      }
+     ]
+    },
+    {
+     "title": "P22-23 情绪书项目",
+     "page": "p.22",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "What makes me angry?",
+       "cn": "什么让我生气？"
+      },
+      {
+       "speaker": "",
+       "en": "Someone says bad things about me.",
+       "cn": "有人说我的坏话。"
+      },
+      {
+       "speaker": "",
+       "en": "Someone doesn't use kind words.",
+       "cn": "有人说话不友善。"
+      },
+      {
+       "speaker": "",
+       "en": "How do I look? — I want to shout, cry or run away.",
+       "cn": "我看起来怎样？——我想大喊、哭泣或跑开。"
+      },
+      {
+       "speaker": "",
+       "en": "What can I do? — I can listen to music, count to ten or talk to someone.",
+       "cn": "我能做什么？——我可以听音乐、数到十或找人倾诉。"
+      },
+      {
+       "speaker": "",
+       "en": "This is my feelings book. When I feel angry, I want to ... I can ...",
+       "cn": "这是我的情绪书。当我生气时，我想……我可以……"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Which is a way to calm down in the book?",
+       "options": [
+        "Count to ten",
+        "Shout at others",
+        "Run away fast"
+       ],
+       "answer": 0,
+       "explain": "课本列出 count to ten 作为应对方法。"
+      },
+      {
+       "q": "What makes the writer angry?",
+       "options": [
+        "Kind words",
+        "Bad things about him",
+        "Good news"
+       ],
+       "answer": 1,
+       "explain": "课本列出 Someone says bad things about me."
+      }
+     ]
+    },
+    {
+     "title": "P24-25 初雪的故事",
+     "page": "p.24",
+     "column": "Reading time",
+     "type": "story",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "It's snowing. I'm so excited!",
+       "cn": "下雪了。我太兴奋了！"
+      },
+      {
+       "speaker": "",
+       "en": "Me too. Let's go out and play.",
+       "cn": "我也是。我们出去玩吧。"
+      },
+      {
+       "speaker": "",
+       "en": "Benjy looks worried. This is his first snow!",
+       "cn": "本吉看起来很担心。这是他第一次见到雪！"
+      },
+      {
+       "speaker": "",
+       "en": "Come on, Benjy! Don't be afraid. It's important to try new things!",
+       "cn": "来吧，本吉！别害怕。尝试新事物很重要！"
+      },
+      {
+       "speaker": "",
+       "en": "Benjy doesn't look happy. He's cold.",
+       "cn": "本吉看起来不开心。他很冷。"
+      },
+      {
+       "speaker": "",
+       "en": "He needs to exercise. Let's play with him.",
+       "cn": "他需要运动。我们和他一起玩吧。"
+      },
+      {
+       "speaker": "",
+       "en": "He's happy now. I think he likes the snow.",
+       "cn": "他现在开心了。我想他喜欢雪。"
+      },
+      {
+       "speaker": "",
+       "en": "He's not afraid now.",
+       "cn": "他现在不害怕了。"
+      },
+      {
+       "speaker": "",
+       "en": "Benjy, come inside.",
+       "cn": "本吉，进来吧。"
+      },
+      {
+       "speaker": "",
+       "en": "Don't worry, Benjy. We can play in the snow again tomorrow!",
+       "cn": "别担心，本吉。我们明天可以再来雪地里玩！"
+      },
+      {
+       "speaker": "",
+       "en": "He looks sad. He still wants to play outside.",
+       "cn": "他看起来很难过。他还想在外面玩。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How does Benjy feel at first?",
+       "options": [
+        "Excited",
+        "Worried",
+        "Angry"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Benjy looks worried."
+      },
+      {
+       "q": "What is important according to the story?",
+       "options": [
+        "Trying new things",
+        "Staying inside",
+        "Sleeping"
+       ],
+       "answer": 0,
+       "explain": "课本原句：It's important to try new things!"
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "My friend Sam is angry（P15 / P78）",
+     "lines": [
+      "My friend Sam is angry.",
+      "Yes, he is. Yes, he is.",
+      "My friend Sam is sad. Oh yes, he is.",
+      "My friend Sam's dog is sick.",
+      "His dad's away.",
+      "He's having a horrible day.",
+      "My friend Sam's so unhappy.",
+      "Yes, he is. Yes, he is.",
+      "My friend Sam is happy again.",
+      "Yes, he is. Yes, he is.",
+      "My friend Sam's excited. Oh yes, he is.",
+      "My friend Sam's dog is well.",
+      "His dad's come home to play.",
+      "He's having a great day.",
+      "Sam is very happy.",
+      "Yes, he is. Yes, he is."
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "ee / ea（P18）",
+     "lines": [
+      "A sheep meets a friendly bee.",
+      "It is so happy to see the bee.",
+      "The sheep and the bee speak over tea.",
+      "Oh! The summer season is so free!"
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "情绪表达",
+     "explain": "I'm / He's / She's + 情绪形容词：sad, excited, worried, angry, afraid.",
+     "example": "You look sad. What's the matter?"
+    },
+    {
+     "title": "提出建议",
+     "explain": "You should / shouldn't + 动词原形。",
+     "example": "You should talk to your parents."
+    },
+    {
+     "title": "询问状况",
+     "explain": "What's the matter? 用来问别人怎么了。",
+     "example": "What's the matter? — I'm worried."
+    },
+    {
+     "title": "征求意见",
+     "explain": "It's important to + 动词原形：It's important to listen to each other.",
+     "example": "It's important to listen to each other."
+    },
+    {
+     "title": "字母组合 ee / ea",
+     "explain": "ee 和 ea 常发 /iː/：see, sheep, tea, team, bee, free.",
+     "example": "A sheep meets a friendly bee."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Work and play",
+   "titleCn": "学习与玩耍",
+   "question": "How do we balance work and play?",
+   "partA": "What do you learn at school?",
+   "partB": "What do you do at the weekend?",
+   "pages": "P26-37",
+   "words": [
+    {
+     "en": "Wednesday",
+     "ipa": "/ˈwenzdeɪ/",
+     "cn": "星期三",
+     "page": 28,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "subject",
+     "ipa": "/ˈsʌbdʒɪkt/",
+     "cn": "科目；主题",
+     "page": 28,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Tuesday",
+     "ipa": "/ˈtjuːzdeɪ/",
+     "cn": "星期二",
+     "page": 28,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Friday",
+     "ipa": "/ˈfraɪdeɪ/",
+     "cn": "星期五",
+     "page": 28,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "because",
+     "ipa": "/bɪˈkɒz/",
+     "cn": "因为",
+     "page": 28,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Monday",
+     "ipa": "/ˈmʌndeɪ/",
+     "cn": "星期一",
+     "page": 29,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Thursday",
+     "ipa": "/ˈθɜːzdeɪ/",
+     "cn": "星期四",
+     "page": 29,
+     "unit": 3,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "start",
+     "ipa": "/stɑːt/",
+     "cn": "开始",
+     "page": 29,
+     "unit": 3,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "usually",
+     "ipa": "/ˈjuːʒuəli/",
+     "cn": "通常地；惯常地",
+     "page": 31,
+     "unit": 3,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "weekend",
+     "ipa": "/ˌwiːkˈend/",
+     "cn": "周末",
+     "page": 31,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "sometimes",
+     "ipa": "/ˈsʌmtaɪmz/",
+     "cn": "有时；偶尔",
+     "page": 31,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "Saturday",
+     "ipa": "/ˈsætədeɪ/",
+     "cn": "星期六",
+     "page": 31,
+     "unit": 3,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "Sunday",
+     "ipa": "/ˈsʌndeɪ/",
+     "cn": "星期日",
+     "page": 31,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "lesson",
+     "ipa": "/ˈlesn/",
+     "cn": "课；一节课",
+     "page": 32,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "evening",
+     "ipa": "/ˈiːvnɪŋ/",
+     "cn": "晚上；傍晚",
+     "page": 32,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "answer",
+     "ipa": "/ˈɑːnsə(r)/",
+     "cn": "答复；回答",
+     "page": 33,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "ping-pong",
+     "ipa": "/ˈpɪŋ pɒŋ/",
+     "cn": "乒乓球",
+     "page": 33,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "night",
+     "ipa": "/naɪt/",
+     "cn": "夜晚；夜",
+     "page": 33,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "visit",
+     "ipa": "/ˈvɪzɪt/",
+     "cn": "看望；参观",
+     "page": 33,
+     "unit": 3,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "grandparent",
+     "ipa": "/ˈɡrænpeərənt/",
+     "cn": "祖父；祖母；外祖父；外祖母",
+     "page": 33,
+     "unit": 3,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "favourite day",
+     "cn": "最喜欢的一天"
+    },
+    {
+     "en": "favourite subject",
+     "cn": "最喜欢的科目"
+    },
+    {
+     "en": "on Mondays",
+     "cn": "在星期一"
+    },
+    {
+     "en": "on Wednesday mornings",
+     "cn": "在星期三上午"
+    },
+    {
+     "en": "after school",
+     "cn": "放学后"
+    },
+    {
+     "en": "go to the Robot Club",
+     "cn": "去机器人俱乐部"
+    },
+    {
+     "en": "clean the classroom",
+     "cn": "打扫教室"
+    },
+    {
+     "en": "do homework",
+     "cn": "做作业"
+    },
+    {
+     "en": "play football",
+     "cn": "踢足球"
+    },
+    {
+     "en": "watch TV",
+     "cn": "看电视"
+    },
+    {
+     "en": "play ping-pong",
+     "cn": "打乒乓球"
+    },
+    {
+     "en": "cook dinner",
+     "cn": "做晚饭"
+    },
+    {
+     "en": "read books",
+     "cn": "读书"
+    },
+    {
+     "en": "visit grandparents",
+     "cn": "看望祖父母"
+    },
+    {
+     "en": "on time",
+     "cn": "按时"
+    },
+    {
+     "en": "take a walk",
+     "cn": "散步"
+    },
+    {
+     "en": "work-play balance",
+     "cn": "劳逸结合"
+    },
+    {
+     "en": "do chores",
+     "cn": "做家务"
+    },
+    {
+     "en": "look after",
+     "cn": "照顾"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "What's your favourite day at school, John?",
+     "cn": "约翰，你在学校最喜欢哪一天？"
+    },
+    {
+     "en": "What do you have on Wednesdays?",
+     "cn": "星期三你有什么课？"
+    },
+    {
+     "en": "I have Chinese, maths, music and PE.",
+     "cn": "我有语文、数学、音乐和体育课。"
+    },
+    {
+     "en": "What do you usually do at the weekend, children?",
+     "cn": "孩子们，周末你们通常做什么？"
+    },
+    {
+     "en": "I often play football.",
+     "cn": "我经常踢足球。"
+    },
+    {
+     "en": "Does your mother work on both Saturdays and Sundays?",
+     "cn": "你妈妈周六周日都上班吗？"
+    },
+    {
+     "en": "Yes, she does.",
+     "cn": "是的，她两天都上班。"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P28 周三的课程",
+     "page": "p.28",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Grandpa",
+       "en": "What's your favourite day at school, John?",
+       "cn": "爷爷：约翰，你在学校最喜欢哪一天？"
+      },
+      {
+       "speaker": "John",
+       "en": "Wednesday.",
+       "cn": "约翰：星期三。"
+      },
+      {
+       "speaker": "Grandpa",
+       "en": "What do you have on Wednesdays?",
+       "cn": "星期三你有什么课？"
+      },
+      {
+       "speaker": "John",
+       "en": "I have Chinese, maths, music and PE.",
+       "cn": "我有语文、数学、音乐和体育。"
+      },
+      {
+       "speaker": "Grandpa",
+       "en": "Maths is not easy.",
+       "cn": "数学不容易。"
+      },
+      {
+       "speaker": "John",
+       "en": "No, but I really like my maths teacher!",
+       "cn": "是的，但我真的很喜欢我的数学老师！"
+      },
+      {
+       "speaker": "Grandpa",
+       "en": "That's good. Is music your favourite subject?",
+       "cn": "那很好。音乐是你最喜欢的科目吗？"
+      },
+      {
+       "speaker": "John",
+       "en": "Yes. I really like singing. And I like PE too.",
+       "cn": "是的。我很喜欢唱歌。我也喜欢体育。"
+      },
+      {
+       "speaker": "Grandpa",
+       "en": "Great! Wednesday is your favourite day. But I like Tuesdays and Fridays.",
+       "cn": "太好了！星期三是你最喜欢的一天。但我喜欢星期二和星期五。"
+      },
+      {
+       "speaker": "John",
+       "en": "Why, Grandpa?",
+       "cn": "为什么，爷爷？"
+      },
+      {
+       "speaker": "Grandpa",
+       "en": "Because I have my taijiquan class!",
+       "cn": "因为我有太极拳课！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What's John's favourite day?",
+       "options": [
+        "Wednesday",
+        "Tuesday",
+        "Friday"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Wednesday."
+      },
+      {
+       "q": "What does John have on Wednesdays?",
+       "options": [
+        "Chinese, maths, music and PE",
+        "Chinese, maths, art and English",
+        "Maths, English and PE"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I have Chinese, maths, music and PE."
+      },
+      {
+       "q": "Why does Grandpa like Tuesdays and Fridays?",
+       "options": [
+        "Taijiquan class",
+        "Music class",
+        "Football game"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Because I have my taijiquan class!"
+      }
+     ]
+    },
+    {
+     "title": "P29 宾宾的一周",
+     "page": "p.29",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Binbin starts a new week of school on Mondays.",
+       "cn": "宾宾周一开始新的一周学校生活。"
+      },
+      {
+       "speaker": "",
+       "en": "Tuesday is his favourite day.",
+       "cn": "星期二是他最喜欢的一天。"
+      },
+      {
+       "speaker": "",
+       "en": "Binbin goes to the Robot Club on Wednesdays after school.",
+       "cn": "宾宾星期三放学后去机器人俱乐部。"
+      },
+      {
+       "speaker": "",
+       "en": "He has music class on Wednesday and Thursday mornings.",
+       "cn": "他星期三和星期四上午有音乐课。"
+      },
+      {
+       "speaker": "",
+       "en": "He cleans the classroom with his friends on Friday afternoons.",
+       "cn": "他星期五下午和朋友一起打扫教室。"
+      },
+      {
+       "speaker": "Robin",
+       "en": "What's your favourite day at school?",
+       "cn": "你最喜欢学校的哪一天？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "It's Tuesday.",
+       "cn": "是星期二。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "When does Binbin go to the Robot Club?",
+       "options": [
+        "On Wednesdays after school",
+        "On Mondays",
+        "On Friday afternoons"
+       ],
+       "answer": 0,
+       "explain": "课本原句：on Wednesdays after school."
+      },
+      {
+       "q": "What does Binbin do on Friday afternoons?",
+       "options": [
+        "Cleans the classroom",
+        "Has music class",
+        "Goes to the Robot Club"
+       ],
+       "answer": 0,
+       "explain": "课本原句：He cleans the classroom ... on Friday afternoons."
+      }
+     ]
+    },
+    {
+     "title": "P31 周末活动调查",
+     "page": "p.31",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Miss White",
+       "en": "What do you usually do at the weekend, children?",
+       "cn": "孩子们，周末你们通常做什么？"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "I often play football. Sometimes I play Chinese chess with my father.",
+       "cn": "我经常踢足球。有时我和爸爸下中国象棋。"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "My mother works at the weekend, so I often cook lunch for my family.",
+       "cn": "我妈妈周末工作，所以我经常给家人做午饭。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Good girl! Does your mother work on both Saturdays and Sundays?",
+       "cn": "好孩子！你妈妈周六周日都工作吗？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "Yes, she does.",
+       "cn": "是的。"
+      },
+      {
+       "speaker": "Chen Jie",
+       "en": "I do my homework on Saturdays. And I usually have pipa lessons on Sundays.",
+       "cn": "我星期六做作业。星期天我通常上琵琶课。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Great! Have a nice weekend, everyone!",
+       "cn": "太好了！祝大家周末愉快！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Zhang Peng often do at the weekend?",
+       "options": [
+        "Play football",
+        "Cook lunch",
+        "Watch TV"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I often play football."
+      },
+      {
+       "q": "Why does Sarah often cook lunch?",
+       "options": [
+        "Her mother works at the weekend",
+        "She likes cooking",
+        "She has no homework"
+       ],
+       "answer": 0,
+       "explain": "课本原句：My mother works at the weekend, so I often cook lunch."
+      },
+      {
+       "q": "When does Chen Jie have pipa lessons?",
+       "options": [
+        "On Sundays",
+        "On Saturdays",
+        "On Fridays"
+       ],
+       "answer": 0,
+       "explain": "课本原句：on Sundays."
+      }
+     ]
+    },
+    {
+     "title": "P32 陈杰的周末",
+     "page": "p.32",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Chen Jie does her homework on Saturday mornings.",
+       "cn": "陈杰星期六上午做作业。"
+      },
+      {
+       "speaker": "",
+       "en": "She tidies her room on Saturday afternoons.",
+       "cn": "她星期六下午整理房间。"
+      },
+      {
+       "speaker": "",
+       "en": "She has pipa lessons on Sunday mornings.",
+       "cn": "她星期天上午上琵琶课。"
+      },
+      {
+       "speaker": "",
+       "en": "She often washes her clothes on Sunday afternoons.",
+       "cn": "她经常在星期天下午洗衣服。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Does Chen Jie do her homework on Saturday evenings?",
+       "cn": "陈杰星期六晚上做作业吗？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "No, she doesn't. She does her homework on Saturday mornings.",
+       "cn": "不，她星期六上午做作业。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Chen Jie do on Saturday afternoons?",
+       "options": [
+        "Tidies her room",
+        "Does homework",
+        "Washes clothes"
+       ],
+       "answer": 0,
+       "explain": "课本原句：She tidies her room on Saturday afternoons."
+      },
+      {
+       "q": "Does Chen Jie do her homework on Saturday evenings?",
+       "options": [
+        "Yes, she does.",
+        "No, she doesn't.",
+        "We don't know."
+       ],
+       "answer": 1,
+       "explain": "课本原句：No, she doesn't."
+      }
+     ]
+    },
+    {
+     "title": "P33 课后活动回信",
+     "page": "p.33",
+     "column": "Read and write",
+     "type": "email",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Dear Miss White,",
+       "cn": "亲爱的怀特老师："
+      },
+      {
+       "speaker": "",
+       "en": "I play ping-pong with Binbin on Mondays and Thursdays. On Tuesdays, I cook dinner because my mother works on Tuesday nights.",
+       "cn": "我星期一和星期四和宾宾打乒乓球。星期二我做晚饭，因为我妈妈周二晚上工作。"
+      },
+      {
+       "speaker": "",
+       "en": "On Wednesdays and Fridays, I usually read books. At the weekend, I often play with my friends in the park or visit my grandparents.",
+       "cn": "星期三和星期五我通常读书。周末我经常和朋友在公园玩或去看望祖父母。"
+      },
+      {
+       "speaker": "",
+       "en": "I am busy, but I always do my homework on time!",
+       "cn": "我很忙，但我总是按时做作业！"
+      },
+      {
+       "speaker": "",
+       "en": "Li Xia",
+       "cn": "李霞"
+      },
+      {
+       "speaker": "",
+       "en": "Dear Miss White,",
+       "cn": "亲爱的怀特老师："
+      },
+      {
+       "speaker": "",
+       "en": "On Monday, Tuesday and Friday evenings, I play football. I often watch TV on Saturdays and Sundays.",
+       "cn": "星期一、二、五晚上我踢足球。星期六和星期天我经常看电视。"
+      },
+      {
+       "speaker": "",
+       "en": "On Sundays, I play basketball and go running. I am so busy. I don't have much time to study.",
+       "cn": "星期天我打篮球、跑步。我太忙了。我没有太多时间学习。"
+      },
+      {
+       "speaker": "",
+       "en": "Eric",
+       "cn": "埃里克"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Li Xia do on Tuesdays?",
+       "options": [
+        "Cook dinner",
+        "Play ping-pong",
+        "Read books"
+       ],
+       "answer": 0,
+       "explain": "课本原句：On Tuesdays, I cook dinner."
+      },
+      {
+       "q": "Which student needs better work-play balance?",
+       "options": [
+        "Li Xia",
+        "Eric",
+        "Both"
+       ],
+       "answer": 1,
+       "explain": "怀特老师评语：Please try to find good work-play balance 对应 Eric。"
+      },
+      {
+       "q": "What does Eric do on Sunday evenings?",
+       "options": [
+        "Plays basketball and goes running",
+        "Reads books",
+        "Cooks dinner"
+       ],
+       "answer": 0,
+       "explain": "课本原句：On Sundays, I play basketball and go running."
+      }
+     ]
+    },
+    {
+     "title": "P36-37 校长的五条建议",
+     "page": "p.36",
+     "column": "Reading time",
+     "type": "letter",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Dear parents,",
+       "cn": "尊敬的家长："
+      },
+      {
+       "speaker": "",
+       "en": "At our school we want our students to find a good work-play balance. Please read our school's top five tips.",
+       "cn": "我们学校希望学生能劳逸结合。请阅读我校五条重要建议。"
+      },
+      {
+       "speaker": "",
+       "en": "1. Make a good schedule. Remember to have both work and play.",
+       "cn": "1. 制定好计划。记住学习玩耍都要有。"
+      },
+      {
+       "speaker": "",
+       "en": "2. Put tasks in order and take breaks. Don't do everything at the same time.",
+       "cn": "2. 给任务排序并休息。不要同时做所有事。"
+      },
+      {
+       "speaker": "",
+       "en": "3. Balance is important. There is a time for work and a time for play.",
+       "cn": "3. 平衡很重要。学习有时，玩耍有时。"
+      },
+      {
+       "speaker": "",
+       "en": "4. Stay healthy. Exercise, eat well and get enough sleep.",
+       "cn": "4. 保持健康。锻炼、吃好、睡眠充足。"
+      },
+      {
+       "speaker": "",
+       "en": "5. Ask for help. Don't stay quiet. All of our teachers want to help.",
+       "cn": "5. 寻求帮助。不要沉默。我们所有老师都愿意帮忙。"
+      },
+      {
+       "speaker": "",
+       "en": "Parents, please help us. We want all children to have a good work-play balance.",
+       "cn": "家长们，请帮助我们。我们希望所有孩子都能劳逸结合。"
+      },
+      {
+       "speaker": "",
+       "en": "Sincerely, Liu Fang, School principal",
+       "cn": "谨启，刘芳，校长"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How many tips are there in the letter?",
+       "options": [
+        "Three",
+        "Five",
+        "Seven"
+       ],
+       "answer": 1,
+       "explain": "课本标题：top five tips."
+      },
+      {
+       "q": "What does tip 4 say?",
+       "options": [
+        "Stay healthy",
+        "Ask for help",
+        "Make a schedule"
+       ],
+       "answer": 0,
+       "explain": "课本第4条：Stay healthy."
+      }
+     ]
+    },
+    {
+     "title": "P34-35 罗恩的一周",
+     "page": "p.34",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Ron usually visits his grandparents on Sundays.",
+       "cn": "罗恩通常在星期天去看望祖父母。"
+      },
+      {
+       "speaker": "",
+       "en": "Ron does his homework on Sunday mornings.",
+       "cn": "罗恩星期天上午做作业。"
+      },
+      {
+       "speaker": "",
+       "en": "I love my family. I can look after my brother.",
+       "cn": "我爱我的家人。我能照顾我弟弟。"
+      },
+      {
+       "speaker": "",
+       "en": "I don't like sports.",
+       "cn": "我不喜欢运动。"
+      },
+      {
+       "speaker": "",
+       "en": "I usually eat a lot of meat. Sometimes I eat vegetables.",
+       "cn": "我通常吃很多肉。有时吃蔬菜。"
+      },
+      {
+       "speaker": "",
+       "en": "I work hard and can do my schoolwork well.",
+       "cn": "我学习努力，功课很好。"
+      },
+      {
+       "speaker": "",
+       "en": "I have friends. We often share ideas and help each other.",
+       "cn": "我有朋友。我们经常分享想法，互相帮助。"
+      },
+      {
+       "speaker": "",
+       "en": "Does Ron balance his work and play well? — Ron needs to exercise more.",
+       "cn": "罗恩劳逸结合得好吗？——罗恩需要多锻炼。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Ron do on Sunday mornings?",
+       "options": [
+        "Does his homework",
+        "Plays sports",
+        "Visits grandparents"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Ron does his homework on Sunday mornings."
+      },
+      {
+       "q": "What should Ron do more?",
+       "options": [
+        "Exercise",
+        "Watch TV",
+        "Eat meat"
+       ],
+       "answer": 0,
+       "explain": "课本图表显示 Ron doesn't like sports，需要多锻炼。"
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "Going to school（P27 / P79）",
+     "lines": [
+      "Go, go, go to school.",
+      "It's a place to learn.",
+      "Study English, read and write.",
+      "There's so much to learn.",
+      "Go, go, go to school.",
+      "It's a place to play.",
+      "See your friends, and do some sports.",
+      "We're happy every day."
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "ie / igh（P30）",
+     "lines": [
+      "One night, a baker makes some pies.",
+      "He doesn't light a light and works till night.",
+      "But he eats all his pies, and his belt is too tight.",
+      "It's not right to work and eat all night."
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "星期与课程",
+     "explain": "on + 星期复数：on Mondays, on Wednesdays。问课程用 What do you have on ...?",
+     "example": "What do you have on Wednesdays? — I have Chinese, maths, music and PE."
+    },
+    {
+     "title": "最喜欢",
+     "explain": "What's your favourite day / subject? — It's ...",
+     "example": "What's your favourite subject? — It's music."
+    },
+    {
+     "title": "频度副词",
+     "explain": "usually > often > sometimes，表示做某事的频率。",
+     "example": "I often play football. Sometimes I play Chinese chess."
+    },
+    {
+     "title": "第三人称单数",
+     "explain": "主语是 he/she 时，动词加 s 或 es：does, goes, has, starts, watches。",
+     "example": "Does your mother work on Saturdays? — Yes, she does."
+    },
+    {
+     "title": "字母组合 ie / igh",
+     "explain": "ie 和 igh 常发 /aɪ/：pie, tie, night, light, high.",
+     "example": "One night, a baker makes some pies."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Healthy habits",
+   "titleCn": "健康习惯",
+   "question": "How do habits shape us?",
+   "partA": "How can we stay healthy?",
+   "partB": "How can good habits help us?",
+   "pages": "P38-49",
+   "words": [
+    {
+     "en": "stay",
+     "ipa": "/steɪ/",
+     "cn": "停；保持；剩余是",
+     "page": 40,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "should",
+     "ipa": "/ʃʊd/",
+     "cn": "（提出建议或建议）应该；可以",
+     "page": 40,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "flu",
+     "ipa": "/fluː/",
+     "cn": "流行性感冒；流感",
+     "page": 40,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "else",
+     "ipa": "/els/",
+     "cn": "其他的；别的",
+     "page": 40,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "exercise",
+     "ipa": "/ˈeksəsaɪz/",
+     "cn": "训练；锻炼",
+     "page": 40,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "enough",
+     "ipa": "/ɪˈnʌf/",
+     "cn": "足够的；充足的",
+     "page": 40,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "if",
+     "ipa": "/ɪf/",
+     "cn": "如果；假若；倘若",
+     "page": 40,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "habit",
+     "ipa": "/ˈhæbɪt/",
+     "cn": "习惯",
+     "page": 41,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "house",
+     "ipa": "/haʊs/",
+     "cn": "房子",
+     "page": 43,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "show",
+     "ipa": "/ʃəʊ/",
+     "cn": "（电视或广播）节目",
+     "page": 43,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "phone",
+     "ipa": "/fəʊn/",
+     "cn": "电话；电话机",
+     "page": 43,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "then",
+     "ipa": "/ðen/",
+     "cn": "那么；因此；然后",
+     "page": 43,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "rest",
+     "ipa": "/rest/",
+     "cn": "休息；放松",
+     "page": 43,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "check",
+     "ipa": "/tʃek/",
+     "cn": "检查；查明",
+     "page": 44,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "brush",
+     "ipa": "/brʌʃ/",
+     "cn": "（用刷子）刷净，刷亮",
+     "page": 44,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "tooth",
+     "ipa": "/tuːθ/",
+     "cn": "（复数 teeth /tiːθ/）牙；齿",
+     "page": 44,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "twice",
+     "ipa": "/twaɪs/",
+     "cn": "两次；两遍",
+     "page": 44,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "hour",
+     "ipa": "/ˈaʊə(r)/",
+     "cn": "小时",
+     "page": 45,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "free",
+     "ipa": "/friː/",
+     "cn": "没有安排活动的；空闲的",
+     "page": 45,
+     "unit": 4,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "go hiking",
+     "ipa": "/ɡəʊ ˈhaɪkɪŋ/",
+     "cn": "徒步旅行",
+     "page": 69,
+     "unit": 4,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "stay healthy",
+     "cn": "保持健康"
+    },
+    {
+     "en": "eat healthy food",
+     "cn": "吃健康食品"
+    },
+    {
+     "en": "drink enough water",
+     "cn": "喝足够的水"
+    },
+    {
+     "en": "exercise every day",
+     "cn": "每天锻炼"
+    },
+    {
+     "en": "get enough sleep",
+     "cn": "睡眠充足"
+    },
+    {
+     "en": "see a doctor",
+     "cn": "看医生"
+    },
+    {
+     "en": "have a cold",
+     "cn": "感冒"
+    },
+    {
+     "en": "wash your hands",
+     "cn": "洗手"
+    },
+    {
+     "en": "take a walk",
+     "cn": "散步"
+    },
+    {
+     "en": "play computer games",
+     "cn": "玩电脑游戏"
+    },
+    {
+     "en": "tidy your room",
+     "cn": "整理房间"
+    },
+    {
+     "en": "rest your eyes",
+     "cn": "让眼睛休息"
+    },
+    {
+     "en": "take care of",
+     "cn": "照顾；爱护"
+    },
+    {
+     "en": "eat less candy",
+     "cn": "少吃糖果"
+    },
+    {
+     "en": "brush your teeth",
+     "cn": "刷牙"
+    },
+    {
+     "en": "twice a day",
+     "cn": "一天两次"
+    },
+    {
+     "en": "check your phone",
+     "cn": "看手机"
+    },
+    {
+     "en": "eat breakfast",
+     "cn": "吃早餐"
+    },
+    {
+     "en": "healthy habits checklist",
+     "cn": "健康习惯清单"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "How can we all stay healthy?",
+     "cn": "我们怎样才能保持健康？"
+    },
+    {
+     "en": "We should eat healthy food.",
+     "cn": "我们应该吃健康的食物。"
+    },
+    {
+     "en": "Can I play on Mum's phone?",
+     "cn": "我可以玩妈妈的手机吗？"
+    },
+    {
+     "en": "No. You shouldn't play on a phone so often.",
+     "cn": "不行，你不应该经常玩手机。"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P40 保持健康",
+     "page": "p.40",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Miss White",
+       "en": "Mike has a cold today, children. He has to stay at home.",
+       "cn": "孩子们，迈克今天感冒了。他得待在家里。"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Oh no! It's not flu season now.",
+       "cn": "哦不！现在不是流感季。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "That's right. How can we all stay healthy?",
+       "cn": "没错。我们怎样才能保持健康？"
+      },
+      {
+       "speaker": "Amy",
+       "en": "We should eat healthy food.",
+       "cn": "我们应该吃健康食品。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Good. And what else?",
+       "cn": "很好。还有什么？"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "We should exercise every day.",
+       "cn": "我们应该每天锻炼。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Yes, but please drink enough water.",
+       "cn": "是的，但要喝足够的水。"
+      },
+      {
+       "speaker": "Chen Jie",
+       "en": "We should also get enough sleep, Miss White.",
+       "cn": "怀特老师，我们还应该睡眠充足。"
+      },
+      {
+       "speaker": "Miss White",
+       "en": "Right. And if you don't feel well, you should see a doctor.",
+       "cn": "对。如果感觉不舒服，应该去看医生。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Why does Mike stay at home?",
+       "options": [
+        "He has a cold",
+        "He is happy",
+        "He wants to play"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Mike has a cold today."
+      },
+      {
+       "q": "Which is NOT a way to stay healthy in the text?",
+       "options": [
+        "Eat healthy food",
+        "Get enough sleep",
+        "Play computer games"
+       ],
+       "answer": 2,
+       "explain": "课本列出 eat healthy food, exercise, drink water, get enough sleep，没有玩电脑游戏。"
+      }
+     ]
+    },
+    {
+     "title": "P41 健康习惯卡",
+     "page": "p.41",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Stay healthy",
+       "cn": "保持健康"
+      },
+      {
+       "speaker": "",
+       "en": "Eat healthy food.",
+       "cn": "吃健康食品。"
+      },
+      {
+       "speaker": "",
+       "en": "Drink enough water.",
+       "cn": "喝足够的水。"
+      },
+      {
+       "speaker": "",
+       "en": "Exercise every day.",
+       "cn": "每天锻炼。"
+      },
+      {
+       "speaker": "",
+       "en": "Get enough sleep.",
+       "cn": "睡眠充足。"
+      },
+      {
+       "speaker": "",
+       "en": "How can I stay healthy?",
+       "cn": "我怎样才能保持健康？"
+      },
+      {
+       "speaker": "",
+       "en": "You should get enough sleep. It's a good habit.",
+       "cn": "你应该睡眠充足。这是个好习惯。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How many healthy habits are listed?",
+       "options": [
+        "Three",
+        "Four",
+        "Five"
+       ],
+       "answer": 1,
+       "explain": "课本列出四条：eat, drink, exercise, sleep."
+      },
+      {
+       "q": "What is a good habit according to the text?",
+       "options": [
+        "Getting enough sleep",
+        "Staying up late",
+        "Not eating breakfast"
+       ],
+       "answer": 0,
+       "explain": "课本原句：It's a good habit."
+      }
+     ]
+    },
+    {
+     "title": "P43 能看会儿电视吗",
+     "page": "p.43",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Sam",
+       "en": "Can I watch a TV show now, please?",
+       "cn": "我现在能看会儿电视吗？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "No, I'm afraid not.",
+       "cn": "恐怕不行。"
+      },
+      {
+       "speaker": "Sam",
+       "en": "Can I play on Mum's phone?",
+       "cn": "我能玩妈妈的手机吗？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "No. You shouldn't play on a phone so often.",
+       "cn": "不行。你不应该经常玩手机。"
+      },
+      {
+       "speaker": "Sam",
+       "en": "What should I do then?",
+       "cn": "那我该做什么？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "You should rest your eyes. Let's take a walk.",
+       "cn": "你应该让眼睛休息。我们去散步吧。"
+      },
+      {
+       "speaker": "Sam",
+       "en": "That's no fun.",
+       "cn": "那没意思。"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "OK. Let's play in the garden then. It's a nice day.",
+       "cn": "好吧。那我们去花园玩吧。今天天气很好。"
+      },
+      {
+       "speaker": "Sam",
+       "en": "Great!",
+       "cn": "太好了！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What does Sarah say Sam shouldn't do so often?",
+       "options": [
+        "Play on a phone",
+        "Read books",
+        "Exercise"
+       ],
+       "answer": 0,
+       "explain": "课本原句：You shouldn't play on a phone so often."
+      },
+      {
+       "q": "What do they do at last?",
+       "options": [
+        "Take a walk / play in the garden",
+        "Watch TV",
+        "Play computer games"
+       ],
+       "answer": 0,
+       "explain": "课本结尾：Let's play in the garden then."
+      }
+     ]
+    },
+    {
+     "title": "P44 保护眼睛牙齿",
+     "page": "p.44",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "How can you take care of your eyes and teeth?",
+       "cn": "你怎样保护眼睛和牙齿？"
+      },
+      {
+       "speaker": "",
+       "en": "Don't check your phone in bed.",
+       "cn": "不要在床上看手机。"
+      },
+      {
+       "speaker": "",
+       "en": "You should eat less candy.",
+       "cn": "你应该少吃糖果。"
+      },
+      {
+       "speaker": "",
+       "en": "You should rest your eyes.",
+       "cn": "你应该让眼睛休息。"
+      },
+      {
+       "speaker": "",
+       "en": "You should brush your teeth twice a day.",
+       "cn": "你应该一天刷两次牙。"
+      },
+      {
+       "speaker": "Sam",
+       "en": "How can I take care of my teeth?",
+       "cn": "我该怎样保护牙齿？"
+      },
+      {
+       "speaker": "Sarah",
+       "en": "You should eat less candy.",
+       "cn": "你应该少吃糖果。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "How often should you brush your teeth?",
+       "options": [
+        "Once a day",
+        "Twice a day",
+        "Three times a week"
+       ],
+       "answer": 1,
+       "explain": "课本原句：brush your teeth twice a day."
+      },
+      {
+       "q": "What should you NOT do in bed?",
+       "options": [
+        "Read a book",
+        "Check your phone",
+        "Sleep"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Don't check your phone in bed."
+      }
+     ]
+    },
+    {
+     "title": "P45 大卫的习惯问卷",
+     "page": "p.45",
+     "column": "Read and write",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Do you have healthy habits? Name: David",
+       "cn": "你有健康习惯吗？姓名：大卫"
+      },
+      {
+       "speaker": "",
+       "en": "I like hamburgers and ice cream. I eat them every day. I don't often eat green vegetables.",
+       "cn": "我喜欢汉堡和冰激凌。我每天都吃。我不常吃绿色蔬菜。"
+      },
+      {
+       "speaker": "",
+       "en": "Yes. I have PE every day from Monday to Friday, but I don't do sports at the weekend.",
+       "cn": "是的。我周一到周五每天有体育课，但周末不运动。"
+      },
+      {
+       "speaker": "",
+       "en": "I usually sleep about ten hours a day, but sometimes I only sleep six hours.",
+       "cn": "我通常一天睡大约十小时，但有时只睡六小时。"
+      },
+      {
+       "speaker": "",
+       "en": "I like watching TV, but I don't spend too much time on it.",
+       "cn": "我喜欢看电视，但不会花太多时间。"
+      },
+      {
+       "speaker": "",
+       "en": "Yes. I play with my friends every day. We often play football together.",
+       "cn": "是的。我每天和朋友玩。我们经常一起踢足球。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What is David's bad habit?",
+       "options": [
+        "Eating hamburgers and ice cream every day",
+        "Playing football",
+        "Sleeping ten hours"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I eat them every day."
+      },
+      {
+       "q": "What is David's good habit?",
+       "options": [
+        "Playing with friends and playing football",
+        "Watching TV all day",
+        "Never sleeping enough"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I play with my friends every day. We often play football together."
+      }
+     ]
+    },
+    {
+     "title": "P48-49 护眼护齿指南",
+     "page": "p.48",
+     "column": "Reading time",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Healthy life — How to look after your eyes",
+       "cn": "健康生活——如何保护眼睛"
+      },
+      {
+       "speaker": "",
+       "en": "You should eat healthy food, like green vegetables. Eating fish is good too.",
+       "cn": "你应该吃健康食品，比如绿色蔬菜。吃鱼也有好处。"
+      },
+      {
+       "speaker": "",
+       "en": "Give your eyes a break. You shouldn't watch TV or check your phone so often.",
+       "cn": "让眼睛休息。你不应该经常看电视或玩手机。"
+      },
+      {
+       "speaker": "",
+       "en": "You should exercise outside every day.",
+       "cn": "你应该每天到户外锻炼。"
+      },
+      {
+       "speaker": "",
+       "en": "You should get enough sleep. Sleep rests your eyes.",
+       "cn": "你应该睡眠充足。睡眠让眼睛休息。"
+      },
+      {
+       "speaker": "",
+       "en": "Healthy habits — How to look after your teeth",
+       "cn": "健康习惯——如何保护牙齿"
+      },
+      {
+       "speaker": "",
+       "en": "Brush your teeth at least twice a day.",
+       "cn": "每天至少刷两次牙。"
+      },
+      {
+       "speaker": "",
+       "en": "Brush your teeth for more than two minutes.",
+       "cn": "刷牙超过两分钟。"
+      },
+      {
+       "speaker": "",
+       "en": "Eat healthy snacks like nuts. Eat less candy.",
+       "cn": "吃坚果等健康零食。少吃糖果。"
+      },
+      {
+       "speaker": "",
+       "en": "Don't drink too many sweet drinks.",
+       "cn": "不要喝太多甜饮料。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What rests your eyes according to the text?",
+       "options": [
+        "Sleep",
+        "Watching TV",
+        "Checking the phone"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Sleep rests your eyes."
+      },
+      {
+       "q": "How long should you brush your teeth?",
+       "options": [
+        "More than two minutes",
+        "Only one minute",
+        "Ten seconds"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Brush your teeth for more than two minutes."
+      }
+     ]
+    },
+    {
+     "title": "P46-47 健康习惯清单",
+     "page": "p.46",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Here are my family's habits. My dad ... He should ...",
+       "cn": "这是我家的习惯。我爸爸……他应该……"
+      },
+      {
+       "speaker": "",
+       "en": "I check my phone too often.",
+       "cn": "我经常看手机。"
+      },
+      {
+       "speaker": "",
+       "en": "Sometimes I don't get enough sleep.",
+       "cn": "有时我睡眠不足。"
+      },
+      {
+       "speaker": "",
+       "en": "I don't exercise often.",
+       "cn": "我不经常锻炼。"
+      },
+      {
+       "speaker": "",
+       "en": "I eat too much candy.",
+       "cn": "我吃太多糖果。"
+      },
+      {
+       "speaker": "Good habit checklist",
+       "en": "eat three meals a day; eat healthy food; brush my teeth twice a day; drink enough water; get enough sleep; exercise; wash my hands before and after meals; rest my eyes between classes.",
+       "cn": "好习惯清单：一天三餐；吃健康食品；一天刷两次牙；喝足够的水；睡眠充足；锻炼；饭前饭后洗手；课间让眼睛休息。"
+      },
+      {
+       "speaker": "",
+       "en": "Hello. Here are my habits. I don't always eat three meals a day. I should ...",
+       "cn": "你好。这是我的习惯。我不总是一天吃三餐。我应该……"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Which is a good habit in the checklist?",
+       "options": [
+        "Resting your eyes between classes",
+        "Checking the phone in bed",
+        "Eating candy every day"
+       ],
+       "answer": 0,
+       "explain": "课本清单包含 rest my eyes between classes."
+      },
+      {
+       "q": "What should someone who eats too much candy do?",
+       "options": [
+        "Eat less candy",
+        "Drink more sweet drinks",
+        "Sleep less"
+       ],
+       "answer": 0,
+       "explain": "课本建议 Eat less candy."
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "Good habits（P39 / P79）",
+     "lines": [
+      "Brush your teeth.",
+      "Wash your face.",
+      "Do it every day.",
+      "Study hard and exercise.",
+      "And don't forget to play.",
+      "Hey!",
+      "Sleep enough.",
+      "Eat good food.",
+      "Do it every day.",
+      "Study hard and exercise.",
+      "And don't forget to play.",
+      "Hey!"
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "oa / ow（P42）",
+     "lines": [
+      "We put on our coats and play in the snow.",
+      "Then slowly walk to feed the goats.",
+      "We wash our hands with soap.",
+      "Good habits are our goal, you know."
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "给出建议",
+     "explain": "You should + 动词原形；You shouldn't + 动词原形。",
+     "example": "We should eat healthy food."
+    },
+    {
+     "title": "请求许可",
+     "explain": "Can I ...? — Yes, you can. / No, you can't.",
+     "example": "Can I play on Mum's phone? — No, you shouldn't play on a phone so often."
+    },
+    {
+     "title": "频率表达",
+     "explain": "twice a day 一天两次；every day 每天；so often 经常。",
+     "example": "You should brush your teeth twice a day."
+    },
+    {
+     "title": "祈使句",
+     "explain": "Don't + 动词原形，用来提醒不要做某事。",
+     "example": "Don't check your phone in bed."
+    },
+    {
+     "title": "字母组合 oa / ow",
+     "explain": "oa 和 ow 常发 /əʊ/：coat, goat, snow, slow, road.",
+     "example": "We put on our coats and play in the snow."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Food we eat",
+   "titleCn": "我们吃的食物",
+   "question": "How do we get food?",
+   "partA": "What do we eat?",
+   "partB": "Where does our food come from?",
+   "pages": "P50-61",
+   "words": [
+    {
+     "en": "hungry",
+     "ipa": "/ˈhʌŋɡri/",
+     "cn": "感到饿的",
+     "page": 52,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "beef",
+     "ipa": "/biːf/",
+     "cn": "牛肉",
+     "page": 52,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "ice cream",
+     "ipa": "/ˌaɪs ˈkriːm/",
+     "cn": "（一份）冰激凌",
+     "page": 52,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "little",
+     "ipa": "/ˈlɪtl/",
+     "cn": "少许；一点",
+     "page": 52,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "dumpling",
+     "ipa": "/ˈdʌmplɪŋ/",
+     "cn": "饺子；汤团",
+     "page": 53,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "tea",
+     "ipa": "/tiː/",
+     "cn": "茶叶；茶水",
+     "page": 53,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "hamburger",
+     "ipa": "/ˈhæmbɜːɡə(r)/",
+     "cn": "汉堡包；汉堡牛肉饼",
+     "page": 53,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "Mrs",
+     "ipa": "/ˈmɪsɪz/",
+     "cn": "（用于女子的姓氏或姓名前）太太；夫人",
+     "page": 55,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "coconut",
+     "ipa": "/ˈkəʊkənʌt/",
+     "cn": "椰子",
+     "page": 55,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "interesting",
+     "ipa": "/ˈɪntrəstɪŋ/",
+     "cn": "有趣的；有吸引力的",
+     "page": 55,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "seed",
+     "ipa": "/siːd/",
+     "cn": "种子；籽",
+     "page": 56,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "pull",
+     "ipa": "/pʊl/",
+     "cn": "拉；拽；拔出",
+     "page": 56,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "stem",
+     "ipa": "/stem/",
+     "cn": "（花草的茎、梗、柄）",
+     "page": 56,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "root",
+     "ipa": "/ruːt/",
+     "cn": "根；根源",
+     "page": 56,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "lake",
+     "ipa": "/leɪk/",
+     "cn": "湖；湖泊",
+     "page": 57,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "world",
+     "ipa": "/wɜːld/",
+     "cn": "世界；地球；天下",
+     "page": 57,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "round",
+     "ipa": "/raʊnd/",
+     "cn": "圆形的；环形的；球形的",
+     "page": 57,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "different",
+     "ipa": "/ˈdɪfrənt/",
+     "cn": "不同的；有区别的；有差异的",
+     "page": 57,
+     "unit": 5,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "way",
+     "ipa": "/weɪ/",
+     "cn": "方法；手段；途径；方式",
+     "page": 57,
+     "unit": 5,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "What would you like",
+     "cn": "你想要什么"
+    },
+    {
+     "en": "I'd like",
+     "cn": "我想要"
+    },
+    {
+     "en": "beef and rice",
+     "cn": "牛肉和米饭"
+    },
+    {
+     "en": "chicken soup",
+     "cn": "鸡汤"
+    },
+    {
+     "en": "green tea",
+     "cn": "绿茶"
+    },
+    {
+     "en": "apple juice",
+     "cn": "苹果汁"
+    },
+    {
+     "en": "come from",
+     "cn": "来自"
+    },
+    {
+     "en": "grow carrots from seeds",
+     "cn": "用种子种胡萝卜"
+    },
+    {
+     "en": "pull up",
+     "cn": "拔起"
+    },
+    {
+     "en": "take care of",
+     "cn": "照顾"
+    },
+    {
+     "en": "lotus plant",
+     "cn": "莲花"
+    },
+    {
+     "en": "tea leaves",
+     "cn": "茶叶"
+    },
+    {
+     "en": "a cup of tea",
+     "cn": "一杯茶"
+    },
+    {
+     "en": "make a presentation",
+     "cn": "做展示"
+    },
+    {
+     "en": "first ... then ... next ... finally",
+     "cn": "首先……然后……接着……最后……"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "What would you like to eat?",
+     "cn": "你想吃什么？"
+    },
+    {
+     "en": "I'd like beef and rice.",
+     "cn": "我想吃牛肉和米饭。"
+    },
+    {
+     "en": "Would you like some chicken soup too?",
+     "cn": "你还想要些鸡汤吗？"
+    },
+    {
+     "en": "Yes, please.",
+     "cn": "是的，请给我一些。"
+    },
+    {
+     "en": "Where does your coconut come from?",
+     "cn": "你的椰子来自哪里？"
+    },
+    {
+     "en": "Hainan!",
+     "cn": "海南！"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P52 点餐对话",
+     "page": "p.52",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Oliver",
+       "en": "Mum, I'm hungry.",
+       "cn": "妈妈，我饿了。"
+      },
+      {
+       "speaker": "Mum",
+       "en": "What would you like to eat?",
+       "cn": "你想吃什么？"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "I'd like beef and rice.",
+       "cn": "我想吃牛肉和米饭。"
+      },
+      {
+       "speaker": "Mum",
+       "en": "No problem. Would you like some chicken soup too?",
+       "cn": "没问题。你还想要些鸡汤吗？"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "Yes, please.",
+       "cn": "是的，请给我一些。"
+      },
+      {
+       "speaker": "Mum",
+       "en": "You should also have some salad. Vegetables are good for you.",
+       "cn": "你还应该吃点沙拉。蔬菜对你有好处。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "OK. Can I have some ice cream, please?",
+       "cn": "好的。我能吃点冰激凌吗？"
+      },
+      {
+       "speaker": "Mum",
+       "en": "Yes, but just a little.",
+       "cn": "可以，但只能一点。"
+      },
+      {
+       "speaker": "Oliver",
+       "en": "OK. Thanks, Mum.",
+       "cn": "好的。谢谢妈妈。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What would Oliver like to eat?",
+       "options": [
+        "Beef and rice",
+        "Chicken soup",
+        "Ice cream only"
+       ],
+       "answer": 0,
+       "explain": "课本原句：I'd like beef and rice."
+      },
+      {
+       "q": "What does Mum say is good for you?",
+       "options": [
+        "Vegetables",
+        "Ice cream",
+        "Candy"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Vegetables are good for you.（蔬菜对你有益，冰激凌只能吃一点）"
+      },
+      {
+       "q": "Can Oliver have a lot of ice cream?",
+       "options": [
+        "Yes",
+        "No, just a little",
+        "We don't know"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Yes, but just a little."
+      }
+     ]
+    },
+    {
+     "title": "P53 菜单",
+     "page": "p.53",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "Menu",
+       "en": "dumplings, milk, chicken, cake, noodles, soup, beef, salad, hamburger, tea, ice cream, juice",
+       "cn": "菜单：饺子、牛奶、鸡肉、蛋糕、面条、汤、牛肉、沙拉、汉堡、茶、冰激凌、果汁"
+      },
+      {
+       "speaker": "",
+       "en": "What would you like to eat?",
+       "cn": "你想吃什么？"
+      },
+      {
+       "speaker": "",
+       "en": "I'd like a hamburger and some ice cream.",
+       "cn": "我想要一个汉堡和一些冰激凌。"
+      },
+      {
+       "speaker": "",
+       "en": "Zhang Peng would like to eat dumplings and beef. He wants some green tea too.",
+       "cn": "张鹏想吃饺子和牛肉。他还想要些绿茶。"
+      },
+      {
+       "speaker": "",
+       "en": "Amy would like to eat a hamburger and some ice cream.",
+       "cn": "艾米想吃汉堡和冰激凌。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What would Zhang Peng like to drink?",
+       "options": [
+        "Green tea",
+        "Milk",
+        "Juice"
+       ],
+       "answer": 0,
+       "explain": "课本原句：He wants some green tea too."
+      },
+      {
+       "q": "Which food is NOT on the menu?",
+       "options": [
+        "Dumplings",
+        "Beef",
+        "Pizza"
+       ],
+       "answer": 2,
+       "explain": "课本菜单列出 dumplings 和 beef，没有 pizza。"
+      }
+     ]
+    },
+    {
+     "title": "P55 椰子的故事",
+     "page": "p.55",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Mrs Green",
+       "en": "What's your favourite fruit, Binbin?",
+       "cn": "宾宾，你最喜欢的水果是什么？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Coconuts are my favourite.",
+       "cn": "椰子是我的最爱。"
+      },
+      {
+       "speaker": "Mrs Green",
+       "en": "Why do you like coconuts?",
+       "cn": "你为什么喜欢椰子？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Because coconut water is nice. And it's healthy.",
+       "cn": "因为椰子水很好喝。而且很健康。"
+      },
+      {
+       "speaker": "Mrs Green",
+       "en": "We can also cook delicious meals with coconut.",
+       "cn": "我们也可以用椰子做美味的菜。"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Yes! And some people make houses with coconut tree leaves.",
+       "cn": "是的！有些人还用椰子树叶盖房子。"
+      },
+      {
+       "speaker": "Mrs Green",
+       "en": "That's interesting. Where does your coconut come from?",
+       "cn": "真有趣。你的椰子来自哪里？"
+      },
+      {
+       "speaker": "Binbin",
+       "en": "Hainan! There are many coconut trees there.",
+       "cn": "海南！那里有很多椰子树。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Why does Binbin like coconuts?",
+       "options": [
+        "Coconut water is nice and healthy",
+        "They are cheap",
+        "They are big"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Because coconut water is nice. And it's healthy."
+      },
+      {
+       "q": "Where do Binbin's coconuts come from?",
+       "options": [
+        "Hainan",
+        "Beijing",
+        "Shanghai"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Hainan!"
+      }
+     ]
+    },
+    {
+     "title": "P56 胡萝卜的生长",
+     "page": "p.56",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Amy grows carrots from seeds.",
+       "cn": "艾米用种子种胡萝卜。"
+      },
+      {
+       "speaker": "",
+       "en": "Amy pulls up the carrot by the stem and leaves.",
+       "cn": "艾米抓着茎和叶子把胡萝卜拔起来。"
+      },
+      {
+       "speaker": "",
+       "en": "Amy cooks the root. Her rabbit eats the leaves.",
+       "cn": "艾米煮根部。她的兔子吃叶子。"
+      },
+      {
+       "speaker": "Zhang Peng",
+       "en": "Does every plant have a seed?",
+       "cn": "每种植物都有种子吗？"
+      },
+      {
+       "speaker": "Amy",
+       "en": "No. Some plants don't have seeds at all!",
+       "cn": "不。有些植物根本没有种子！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What part does Amy cook?",
+       "options": [
+        "The root",
+        "The leaves",
+        "The stem"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Amy cooks the root."
+      },
+      {
+       "q": "Does every plant have a seed?",
+       "options": [
+        "Yes",
+        "No",
+        "We don't know"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Some plants don't have seeds at all!"
+      }
+     ]
+    },
+    {
+     "title": "P57 莲花",
+     "page": "p.57",
+     "column": "Read and write",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "The lotus plant",
+       "cn": "莲花"
+      },
+      {
+       "speaker": "",
+       "en": "Lotus flowers are very beautiful. They have many colours.",
+       "cn": "莲花非常美丽。它们有很多颜色。"
+      },
+      {
+       "speaker": "",
+       "en": "Lotus plants grow in lakes around the world.",
+       "cn": "莲花生长在世界各地的湖泊里。"
+      },
+      {
+       "speaker": "",
+       "en": "It is also a great plant to eat.",
+       "cn": "它也是一种很棒的食用植物。"
+      },
+      {
+       "speaker": "",
+       "en": "Lotus seeds are small and round. We can cook and eat them in different ways.",
+       "cn": "莲子又小又圆。我们可以用不同方法烹饪食用。"
+      },
+      {
+       "speaker": "",
+       "en": "We eat lotus roots. The big brown and yellow roots are delicious.",
+       "cn": "我们吃莲藕。又大又棕黄的藕很美味。"
+      },
+      {
+       "speaker": "",
+       "en": "Lotus leaves are big, round and green. We can eat the young leaves.",
+       "cn": "莲叶又大又圆又绿。我们可以吃嫩叶。"
+      },
+      {
+       "speaker": "",
+       "en": "We can also cook rice in the leaves.",
+       "cn": "我们还可以用叶子煮饭。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Where do lotus plants grow?",
+       "options": [
+        "In lakes around the world",
+        "In deserts",
+        "On mountains"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Lotus plants grow in lakes around the world."
+      },
+      {
+       "q": "What do lotus seeds look like?",
+       "options": [
+        "Big and green",
+        "Small and round",
+        "Long and thin"
+       ],
+       "answer": 1,
+       "explain": "课本原句：Lotus seeds are small and round."
+      }
+     ]
+    },
+    {
+     "title": "P60-61 茶的历史",
+     "page": "p.60",
+     "column": "Reading time",
+     "type": "story",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "The history of tea",
+       "cn": "茶的历史"
+      },
+      {
+       "speaker": "",
+       "en": "At first, people didn't drink tea. But they did eat tea leaves!",
+       "cn": "起初，人们不喝茶。但他们确实吃茶叶！"
+      },
+      {
+       "speaker": "",
+       "en": "Later, more people began to drink tea. There were many different kinds of tea.",
+       "cn": "后来，更多人开始喝茶。有很多种茶。"
+      },
+      {
+       "speaker": "",
+       "en": "People put tea leaves in hot water to make a drink.",
+       "cn": "人们把茶叶放进热水里泡成饮品。"
+      },
+      {
+       "speaker": "",
+       "en": "Tea was first popular in China. Then it travelled to Japan and other countries.",
+       "cn": "茶最早在中国流行。后来传到日本和其他国家。"
+      },
+      {
+       "speaker": "",
+       "en": "In the 1700s, tea became popular in the UK.",
+       "cn": "18世纪，茶在英国流行起来。"
+      },
+      {
+       "speaker": "",
+       "en": "In China, some people like to cook chicken and eggs with tea leaves.",
+       "cn": "在中国，有些人喜欢用茶叶炖鸡和蛋。"
+      },
+      {
+       "speaker": "",
+       "en": "They make cakes and ice cream with tea too!",
+       "cn": "他们也用茶做蛋糕和冰激凌！"
+      },
+      {
+       "speaker": "",
+       "en": "Now, tea is popular all over the world.",
+       "cn": "现在，茶在全世界都很受欢迎。"
+      },
+      {
+       "speaker": "",
+       "en": "There is green tea, black tea, flower tea ... There really is a tea for everyone!",
+       "cn": "有绿茶、红茶、花茶……真的每个人都有一款茶！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Where was tea first popular?",
+       "options": [
+        "China",
+        "Japan",
+        "The UK"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Tea was first popular in China."
+      },
+      {
+       "q": "What did people do with tea leaves at first?",
+       "options": [
+        "Ate them",
+        "Made cakes",
+        "Put them in hot water"
+       ],
+       "answer": 0,
+       "explain": "课本原句：At first, people didn't drink tea. But they did eat tea leaves!"
+      }
+     ]
+    },
+    {
+     "title": "P58-59 植物生长展示",
+     "page": "p.58",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "See how a carrot grows.",
+       "cn": "看看胡萝卜怎样生长。"
+      },
+      {
+       "speaker": "",
+       "en": "First, we plant the seed in spring or autumn.",
+       "cn": "首先，我们在春天或秋天种下种子。"
+      },
+      {
+       "speaker": "",
+       "en": "Then a sprout will grow from the seed.",
+       "cn": "然后嫩芽从种子里长出来。"
+      },
+      {
+       "speaker": "",
+       "en": "Next, the root will grow big and strong.",
+       "cn": "接着，根部长得又大又壮。"
+      },
+      {
+       "speaker": "",
+       "en": "Finally, we will pull up the carrot by the stem and leaves.",
+       "cn": "最后，我们抓着茎和叶把胡萝卜拔起来。"
+      },
+      {
+       "speaker": "",
+       "en": "This is my favourite vegetable. It comes from ...",
+       "cn": "这是我最喜欢的蔬菜。它来自……"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What do we do first to grow a carrot?",
+       "options": [
+        "Plant the seed",
+        "Pull it up",
+        "Cook it"
+       ],
+       "answer": 0,
+       "explain": "课本原句：First, we plant the seed."
+      },
+      {
+       "q": "When do we plant carrot seeds?",
+       "options": [
+        "In spring or autumn",
+        "In winter only",
+        "In summer only"
+       ],
+       "answer": 0,
+       "explain": "课本原句：in spring or autumn."
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "Eat and drink（P51 / P79）",
+     "lines": [
+      "Let's eat chicken and rice.",
+      "Let's eat ice cream and cake.",
+      "Let's eat noodles and beef.",
+      "Let's all eat now.",
+      "And we can drink some milk.",
+      "And we can drink some tea.",
+      "We can drink some water.",
+      "Let's all drink now."
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "oo（P54）",
+     "lines": [
+      "Look! Look! I can cook!",
+      "Look at my cool cookbook.",
+      "The cookbook has good food,",
+      "And it looks cool too."
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "点餐",
+     "explain": "What would you like to eat / drink? — I'd like ...",
+     "example": "What would you like to eat? — I'd like beef and rice."
+    },
+    {
+     "title": "礼貌询问",
+     "explain": "Would you like some ...? — Yes, please. / No, thanks.",
+     "example": "Would you like some chicken soup too? — Yes, please."
+    },
+    {
+     "title": "来源",
+     "explain": "Where does ... come from? — It comes from ...",
+     "example": "Where does your coconut come from? — It comes from Hainan."
+    },
+    {
+     "title": "顺序表达",
+     "explain": "First ... Then ... Next ... Finally ... 用来讲步骤。",
+     "example": "First, we plant the seed. Then, a sprout will grow."
+    },
+    {
+     "title": "字母组合 oo",
+     "explain": "oo 可以发 /ʊ/（book, cook, good）或 /uː/（cool, food, zoo）。",
+     "example": "Look at my cool cookbook."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Nature and us",
+   "titleCn": "自然与我们",
+   "question": "Why should we respect nature?",
+   "partA": "What is exciting about nature?",
+   "partB": "What happens in bad weather?",
+   "pages": "P62-73",
+   "words": [
+    {
+     "en": "river",
+     "ipa": "/ˈrɪvə(r)/",
+     "cn": "河；江",
+     "page": 64,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "nature",
+     "ipa": "/ˈneɪtʃə(r)/",
+     "cn": "自然界；大自然",
+     "page": 64,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "waterfall",
+     "ipa": "/ˈwɔːtəfɔːl/",
+     "cn": "瀑布",
+     "page": 64,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "forest",
+     "ipa": "/ˈfɒrɪst/",
+     "cn": "森林；林区",
+     "page": 64,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "famous",
+     "ipa": "/ˈfeɪməs/",
+     "cn": "著名的；出名的",
+     "page": 64,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "mountain",
+     "ipa": "/ˈmaʊntən/",
+     "cn": "高山；山岳",
+     "page": 64,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "wind",
+     "ipa": "/wɪnd/",
+     "cn": "风；气流",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "trip",
+     "ipa": "/trɪp/",
+     "cn": "（短程）旅行；出行",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "dangerous",
+     "ipa": "/ˈdeɪndʒərəs/",
+     "cn": "有危险的；不安全的",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "worry",
+     "ipa": "/ˈwʌri/",
+     "cn": "担心；担忧；忧虑",
+     "page": 67,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "heavy",
+     "ipa": "/ˈhevi/",
+     "cn": "重的；巨大的；严重的",
+     "page": 67,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "hotel",
+     "ipa": "/həʊˈtel/",
+     "cn": "旅馆；旅社",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "close",
+     "ipa": "/kləʊz/",
+     "cn": "关闭；闭上；附近",
+     "page": 67,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "umbrella",
+     "ipa": "/ʌmˈbrelə/",
+     "cn": "伞；雨伞",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "raincoat",
+     "ipa": "/ˈreɪnkəʊt/",
+     "cn": "雨衣",
+     "page": 67,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "fog",
+     "ipa": "/fɒɡ/",
+     "cn": "雾",
+     "page": 68,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "fine",
+     "ipa": "/faɪn/",
+     "cn": "晴朗的",
+     "page": 68,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "flood",
+     "ipa": "/flʌd/",
+     "cn": "洪水；水灾",
+     "page": 68,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "fire",
+     "ipa": "/ˈfaɪə(r)/",
+     "cn": "火；火灾",
+     "page": 68,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "know",
+     "ipa": "/nəʊ/",
+     "cn": "知道；了解",
+     "page": 69,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "before",
+     "ipa": "/bɪˈfɔː(r)/",
+     "cn": "在……之前",
+     "page": 69,
+     "unit": 6,
+     "star": true,
+     "writing": true,
+     "verify": ""
+    },
+    {
+     "en": "go hiking",
+     "ipa": "/ɡəʊ ˈhaɪkɪŋ/",
+     "cn": "徒步旅行",
+     "page": 69,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    },
+    {
+     "en": "bring",
+     "ipa": "/brɪŋ/",
+     "cn": "带来；取来",
+     "page": 69,
+     "unit": 6,
+     "star": false,
+     "writing": false,
+     "verify": ""
+    }
+   ],
+   "phrases": [
+    {
+     "en": "nature park",
+     "cn": "自然公园"
+    },
+    {
+     "en": "tour guide",
+     "cn": "导游"
+    },
+    {
+     "en": "a big forest",
+     "cn": "一片大森林"
+    },
+    {
+     "en": "a long river",
+     "cn": "一条长河"
+    },
+    {
+     "en": "beautiful waterfalls",
+     "cn": "美丽的瀑布"
+    },
+    {
+     "en": "famous mountains",
+     "cn": "名山"
+    },
+    {
+     "en": "strong winds",
+     "cn": "大风"
+    },
+    {
+     "en": "heavy rain",
+     "cn": "大雨"
+    },
+    {
+     "en": "heavy snow",
+     "cn": "大雪"
+    },
+    {
+     "en": "be careful of",
+     "cn": "小心；注意"
+    },
+    {
+     "en": "go hiking",
+     "cn": "徒步旅行"
+    },
+    {
+     "en": "stay safe",
+     "cn": "保持安全"
+    },
+    {
+     "en": "weather report",
+     "cn": "天气预报"
+    },
+    {
+     "en": "take pictures",
+     "cn": "拍照"
+    },
+    {
+     "en": "welcome letter",
+     "cn": "欢迎信"
+    },
+    {
+     "en": "in the future",
+     "cn": "在将来"
+    },
+    {
+     "en": "all over the world",
+     "cn": "全世界"
+    },
+    {
+     "en": "take a walk",
+     "cn": "散步"
+    }
+   ],
+   "sentences": [
+    {
+     "en": "There are also many rivers in the nature park.",
+     "cn": "这个自然公园还有许多河流。"
+    },
+    {
+     "en": "Is there a waterfall in the forest?",
+     "cn": "森林里有瀑布吗？"
+    },
+    {
+     "en": "Yes, there is.",
+     "cn": "是的，有。"
+    },
+    {
+     "en": "Are there any famous mountains in the nature park?",
+     "cn": "自然公园有名山吗？"
+    },
+    {
+     "en": "Yes, there are.",
+     "cn": "是的，有。"
+    },
+    {
+     "en": "There will be heavy rain in the afternoon too.",
+     "cn": "今天下午还将有大雨。"
+    }
+   ],
+   "discourses": [
+    {
+     "title": "P64 自然公园",
+     "page": "p.64",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Mike's dad",
+       "en": "Wow! That lake is really lovely!",
+       "cn": "哇！那个湖真美！"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Yes. There are also many rivers in the nature park.",
+       "cn": "是的。自然公园里还有许多河流。"
+      },
+      {
+       "speaker": "Mike's dad",
+       "en": "Is there a waterfall in the forest?",
+       "cn": "森林里有瀑布吗？"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Yes. There is. You'll see a beautiful one today!",
+       "cn": "是的，有。今天你会看到一条美丽的瀑布！"
+      },
+      {
+       "speaker": "Mike",
+       "en": "Great! Are there any famous mountains in the nature park?",
+       "cn": "太好了！自然公园里有名山吗？"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Yes, there are. We'll visit one tomorrow. There are many flowers too. And there are rabbits!",
+       "cn": "是的，有。我们明天去参观一座。还有很多花。还有兔子！"
+      },
+      {
+       "speaker": "Mike",
+       "en": "That's great!",
+       "cn": "太好了！"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Is there a waterfall in the forest?",
+       "options": [
+        "Yes, there is.",
+        "No, there isn't.",
+        "We don't know."
+       ],
+       "answer": 0,
+       "explain": "课本原句：Yes. There is."
+      },
+      {
+       "q": "What will they visit tomorrow?",
+       "options": [
+        "A famous mountain",
+        "A zoo",
+        "A lake"
+       ],
+       "answer": 0,
+       "explain": "课本原句：We'll visit one tomorrow."
+      }
+     ]
+    },
+    {
+     "title": "P65 公园景物",
+     "page": "p.65",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "There is a big forest in the park.",
+       "cn": "公园里有一片大森林。"
+      },
+      {
+       "speaker": "",
+       "en": "There is a long river in the park.",
+       "cn": "公园里有一条长河。"
+      },
+      {
+       "speaker": "",
+       "en": "There is a lake in the mountains.",
+       "cn": "山里有一个湖。"
+      },
+      {
+       "speaker": "",
+       "en": "There are some beautiful waterfalls.",
+       "cn": "有一些美丽的瀑布。"
+      },
+      {
+       "speaker": "Mike",
+       "en": "Are there any waterfalls in the park?",
+       "cn": "公园里有瀑布吗？"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Yes. There are some beautiful waterfalls.",
+       "cn": "是的。有一些美丽的瀑布。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What's in the mountains?",
+       "options": [
+        "A lake",
+        "A forest",
+        "A waterfall"
+       ],
+       "answer": 0,
+       "explain": "课本原句：There is a lake in the mountains."
+      },
+      {
+       "q": "Are there any waterfalls in the park?",
+       "options": [
+        "Yes, there are.",
+        "No, there aren't.",
+        "Only one"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Yes. There are some beautiful waterfalls."
+      }
+     ]
+    },
+    {
+     "title": "P67 坏天气",
+     "page": "p.67",
+     "column": "Let's talk",
+     "type": "dialogue",
+     "lines": [
+      {
+       "speaker": "Mr Liu",
+       "en": "I'm sorry. The wind is very strong outside. We can't go on our trip this morning.",
+       "cn": "很抱歉。外面风很大。今天上午我们不能去旅行了。"
+      },
+      {
+       "speaker": "Mike's mum",
+       "en": "I agree. Strong winds are often dangerous.",
+       "cn": "我同意。大风通常很危险。"
+      },
+      {
+       "speaker": "Mike's dad",
+       "en": "There will be heavy rain in the afternoon too. Mike, stay in the hotel with Mum and close the windows.",
+       "cn": "下午还会有大雨。迈克，和妈妈待在宾馆里，关好窗户。"
+      },
+      {
+       "speaker": "",
+       "en": "I'll go to buy some umbrellas and raincoats.",
+       "cn": "我去买些雨伞和雨衣。"
+      },
+      {
+       "speaker": "Mike's mum",
+       "en": "There is a small shop in the hotel. You can buy them there.",
+       "cn": "宾馆里有一家小商店。你可以在那里买到。"
+      },
+      {
+       "speaker": "Mike's dad",
+       "en": "OK.",
+       "cn": "好的。"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Please don't worry! It'll be a fine day tomorrow.",
+       "cn": "请别担心！明天会是晴天。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Why can't they go on the trip this morning?",
+       "options": [
+        "Strong winds",
+        "Heavy snow",
+        "Too hot"
+       ],
+       "answer": 0,
+       "explain": "课本原句：The wind is very strong outside."
+      },
+      {
+       "q": "What will the weather be like tomorrow?",
+       "options": [
+        "Fine",
+        "Rainy",
+        "Snowy"
+       ],
+       "answer": 0,
+       "explain": "课本原句：It'll be a fine day tomorrow."
+      }
+     ]
+    },
+    {
+     "title": "P68 四季天气",
+     "page": "p.68",
+     "column": "Let's learn",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "There is often fog on the sea in spring.",
+       "cn": "春天海上常有雾。"
+      },
+      {
+       "speaker": "",
+       "en": "There is heavy rain in summer. Sometimes there are floods.",
+       "cn": "夏天有大雨。有时有洪水。"
+      },
+      {
+       "speaker": "",
+       "en": "Autumn is windy. Be careful of fires.",
+       "cn": "秋天多风。小心火灾。"
+      },
+      {
+       "speaker": "",
+       "en": "Sometimes there is heavy snow in winter. It is very cold.",
+       "cn": "冬天有时下大雪。天气很冷。"
+      },
+      {
+       "speaker": "Mike",
+       "en": "Is there any bad weather here in summer?",
+       "cn": "夏天这里有坏天气吗？"
+      },
+      {
+       "speaker": "Mr Liu",
+       "en": "Yes. There is heavy rain. Sometimes there are floods.",
+       "cn": "有的。有大雨。有时有洪水。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What weather does autumn have?",
+       "options": [
+        "Windy",
+        "Foggy",
+        "Snowy"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Autumn is windy."
+      },
+      {
+       "q": "What should you be careful of in autumn?",
+       "options": [
+        "Fires",
+        "Floods",
+        "Fog"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Be careful of fires."
+      }
+     ]
+    },
+    {
+     "title": "P69 徒步须知",
+     "page": "p.69",
+     "column": "Read and write",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Things you should know before mountain hiking",
+       "cn": "登山前应该知道的事"
+      },
+      {
+       "speaker": "",
+       "en": "Hiking in the mountains can be a lot of fun, but there are some things you should know:",
+       "cn": "在山里徒步很有趣，但有些事你应该知道："
+      },
+      {
+       "speaker": "",
+       "en": "Be careful of bad weather. Don't go hiking in bad weather.",
+       "cn": "小心坏天气。不要在坏天气徒步。"
+      },
+      {
+       "speaker": "",
+       "en": "Bring enough water. In the mountains there is often little clean water.",
+       "cn": "带足够的水。山里常常缺少干净的水。"
+      },
+      {
+       "speaker": "",
+       "en": "Wear good hiking shoes and the right clothes.",
+       "cn": "穿好的登山鞋和合适的衣服。"
+      },
+      {
+       "speaker": "",
+       "en": "Tell people about your trip. Tell your parents and friends before you go.",
+       "cn": "告诉别人你的行程。出发前告诉父母和朋友。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What should you bring for hiking?",
+       "options": [
+        "Enough water",
+        "A phone",
+        "Nothing"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Bring enough water."
+      },
+      {
+       "q": "What should you do before you go?",
+       "options": [
+        "Tell people about your trip",
+        "Go alone",
+        "Check nothing"
+       ],
+       "answer": 0,
+       "explain": "课本原句：Tell your parents and friends before you go."
+      }
+     ]
+    },
+    {
+     "title": "P70-71 自然公园欢迎信",
+     "page": "p.70",
+     "column": "Project",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Welcome to River Nature Park",
+       "cn": "欢迎来到河流自然公园"
+      },
+      {
+       "speaker": "",
+       "en": "There are many rivers and big trees here.",
+       "cn": "这里有许多河流和大树。"
+      },
+      {
+       "speaker": "",
+       "en": "There are a lot of fish in the rivers.",
+       "cn": "河里有很多鱼。"
+      },
+      {
+       "speaker": "",
+       "en": "You can go boating on the river with your friends.",
+       "cn": "你可以和朋友在河上划船。"
+      },
+      {
+       "speaker": "",
+       "en": "There is heavy rain in summer. Sometimes there are floods too.",
+       "cn": "夏天有大雨。有时还有洪水。"
+      },
+      {
+       "speaker": "",
+       "en": "Welcome to Waterfall Nature Park",
+       "cn": "欢迎来到瀑布自然公园"
+      },
+      {
+       "speaker": "",
+       "en": "There is a big waterfall here.",
+       "cn": "这里有一条大瀑布。"
+      },
+      {
+       "speaker": "",
+       "en": "It is very cold in winter. Sometimes there is heavy snow.",
+       "cn": "冬天很冷。有时下大雪。"
+      },
+      {
+       "speaker": "",
+       "en": "Please check the weather report before you go.",
+       "cn": "出发前请查看天气预报。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "What can you do in River Nature Park?",
+       "options": [
+        "Go boating",
+        "Go hiking",
+        "Swim"
+       ],
+       "answer": 0,
+       "explain": "课本原句：You can go boating on the river."
+      },
+      {
+       "q": "What should you check before you go?",
+       "options": [
+        "The weather report",
+        "Your bag",
+        "The map only"
+       ],
+       "answer": 0,
+       "explain": "课本原句：check the weather report before you go."
+      }
+     ]
+    },
+    {
+     "title": "P72-73 三江源国家公园",
+     "page": "p.72",
+     "column": "Reading time",
+     "type": "passage",
+     "lines": [
+      {
+       "speaker": "",
+       "en": "Sanjiangyuan National Park",
+       "cn": "三江源国家公园"
+      },
+      {
+       "speaker": "",
+       "en": "Sanjiangyuan National Park is in Qinghai. It is the largest national park in China.",
+       "cn": "三江源国家公园在青海。它是中国最大的国家公园。"
+      },
+      {
+       "speaker": "",
+       "en": "Some people say you need a month to see it all!",
+       "cn": "有些人说你需要一个月才能看完全部！"
+      },
+      {
+       "speaker": "",
+       "en": "You can see snowy mountains, lakes, rivers, forests, grasslands and much more.",
+       "cn": "你可以看到雪山、湖泊、河流、森林、草原等等。"
+      },
+      {
+       "speaker": "",
+       "en": "There are also three great rivers. The Yangtze River, the Yellow River and the Lancang River all start here.",
+       "cn": "还有三条大河。长江、黄河和澜沧江都发源于此。"
+      },
+      {
+       "speaker": "",
+       "en": "This place gives fresh water to millions of people in China.",
+       "cn": "这里为中国数百万人提供淡水。"
+      },
+      {
+       "speaker": "",
+       "en": "It is sometimes called the \"Water Tower of China\"!",
+       "cn": "它有时被称为\"中国水塔\"！"
+      },
+      {
+       "speaker": "",
+       "en": "The park is a gift from nature. There are many birds, fish and other animals.",
+       "cn": "这个公园是大自然的礼物。有许多鸟、鱼和其他动物。"
+      }
+     ],
+     "questions": [
+      {
+       "q": "Where is Sanjiangyuan National Park?",
+       "options": [
+        "In Qinghai",
+        "In Sichuan",
+        "In Yunnan"
+       ],
+       "answer": 0,
+       "explain": "课本原句：is in Qinghai."
+      },
+      {
+       "q": "How many great rivers start there?",
+       "options": [
+        "Three",
+        "Two",
+        "Five"
+       ],
+       "answer": 1,
+       "explain": "课本原句：three great rivers."
+      },
+      {
+       "q": "What is it sometimes called?",
+       "options": [
+        "The Water Tower of China",
+        "The Green City",
+        "The Snow Mountain"
+       ],
+       "answer": 0,
+       "explain": "课本原句：the \"Water Tower of China\"."
+      }
+     ]
+    }
+   ],
+   "chants": [
+    {
+     "title": "Beautiful nature（P63 / P79）",
+     "lines": [
+      "Up in the mountain,",
+      "The mountain so high.",
+      "There is a waterfall,",
+      "Touching the sky.",
+      "Deep in the forest,",
+      "The trees so low,",
+      "There are flowers,",
+      "Starting to grow.",
+      "Nature has many things to see.",
+      "There are high mountains, waterfalls and trees!"
+     ],
+     "kind": "song"
+    },
+    {
+     "title": "al / au / aw（P66）",
+     "lines": [
+      "Paul is an author. He draws too.",
+      "In autumn, he takes a walk in the forest.",
+      "There are tall trees there, and he loves them all.",
+      "He draws many autumn pictures, big and small."
+     ],
+     "kind": "chant"
+    }
+   ],
+   "grammar": [
+    {
+     "title": "There be 句型",
+     "explain": "There is + 单数；There are + 复数。表示某处有某物。",
+     "example": "There is a big forest in the park."
+    },
+    {
+     "title": "There be 疑问",
+     "explain": "Is there ...? — Yes, there is. / Are there any ...? — Yes, there are.",
+     "example": "Are there any famous mountains in the nature park? — Yes, there are."
+    },
+    {
+     "title": "some 与 any",
+     "explain": "肯定句用 some，疑问句和否定句常用 any。",
+     "example": "There are some beautiful waterfalls. / Are there any waterfalls?"
+    },
+    {
+     "title": "将来时",
+     "explain": "There will be ... 表示将会有；will + 动词原形。",
+     "example": "There will be heavy rain in the afternoon."
+    },
+    {
+     "title": "字母组合 al / au / aw",
+     "explain": "常发 /ɔː/：all, walk, autumn, draw, saw, tall.",
+     "example": "In autumn, he takes a walk in the forest."
+    }
+   ]
+  }
+ ]
+}
