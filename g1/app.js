@@ -807,14 +807,48 @@
       '<text x="60" y="72" text-anchor="middle" font-size="52">' + w.emoji + '</text>' +
       '<text x="96" y="80" text-anchor="middle" font-size="24">' + partner + '</text>', size);
   }
-  /* 课本原图映射（北师大版《小学英语活动课程》一上 U1，取自课本 P2-P8 逐页图） */
+  /* 课本原图映射（北师大版《小学英语活动课程》一上 U1-U6，全部取自教材逐页原图） */
   var BOOK_PICS = {
+    /* U1 My friends */
     'hello': 'hello_scene.png', 'hi': 'beibei_scene.png', "I'm": 'hello_scene.png',
     'stand up': 'standup.png', 'sit down': 'sitdown.png', 'please': 'please.png',
     'my': 'my.png', 'friends': 'friends.png',
     'Ken': 'ken.png', 'Ann': 'ann.png', 'Li Ran': 'liran.png', 'Beibei': 'beibei.png',
     'Li Wei': 'liwei.png', 'Lily': 'lily.png', 'Mum': 'mum2.png', 'Dad': 'dad2.png',
-    'apple': 'apple.png', 'boy': 'boy.png', 'banana': 'banana.png'
+    'apple': 'apple.png', 'boy': 'boy.png', 'banana': 'banana.png',
+    /* U2 About me */
+    'a': 'u2_boy.png',
+    'girl': 'u2_girl.png', 'robot': 'u2_robot.png', 'teacher': 'u2_teacher.png',
+    'cat': 'cat.png', 'cow': 'cow.png', 'duck': 'duck.png', 'dog': 'dog.png',
+    'Chen Zhe': 'chen_zhe.png', 'Mr Wang': 'mr_wang.png', 'Cindy': 'cindy.png',
+    'Coco': 'coco.png', 'Jack': 'jack.png', 'Lin Li': 'lin_li.png',
+    'Mike': 'mike.png', 'Lisa': 'lisa.png', 'Li Mei': 'li_mei.png', 'Jay': 'jay.png',
+    'Lulu': 'lulu.png', 'Ms Chen': 'ms_chen.png', 'Andy': 'andy.png', 'Liu Miao': 'liu_miao.png',
+    /* U3 At school */
+    'what': 'school_scene.png', 'this': 'school_scene.png', "It's": 'school_scene.png',
+    'bag': 'bag_cartoon.png', 'book': 'book_cartoon.png', 'pencil': 'pencil_cartoon.png',
+    'ruler': 'ruler_cartoon.png', 'no': 'no_scene.png', 'school': 'school_scene.png',
+    'egg': 'egg_pic.png', 'elephant': 'elephant_pic.png', 'fish': 'fish_pic.png', 'frog': 'frog_pic.png',
+    /* U4 A colourful world */
+    'colour': 'colour_swatches.png',
+    'red': 'red_sun.png', 'yellow': 'yellow_trees.png', 'blue': 'blue_sea.png',
+    'green': 'green_field.png', 'brown': 'brown_horses.png', 'world': 'world_scene.png',
+    'gift': 'gift.png', 'hat': 'hat.png', 'hammer': 'hammer.png',
+    'sun': 'sun_cartoon.png', 'sea': 'sea_cartoon.png', 'tree': 'yellow_trees.png',
+    /* U5 Teams */
+    'team': 'team_cartoon.png', 'how many': 'team_photo.png', 'child': 'team_cartoon.png',
+    'one': 'one_card.png', 'two': 'two_card.png', 'three': 'three_card.png',
+    'four': 'four_card.png', 'five': 'five_card.png', 'number': 'number_cards.png',
+    'jeep': 'jeep.png', 'insect': 'insect.png', 'ice cream': 'ice_cream.png',
+    'jacket': 'jacket.png', 'jump': 'jump.png',
+    /* U6 Happy Birthday */
+    'happy birthday': 'birthday_song.png', 'how old': 'birthday_scene.png',
+    'you': 'birthday_scene.png',
+    'six': 'six_card.png', 'seven': 'seven_card.png', 'eight': 'eight_card.png',
+    'nine': 'nine_card.png', 'ten': 'ten_card.png', 'December': 'december.png',
+    'key': 'key.png', 'kite': 'kite.png', 'lock': 'lock.png', 'lollipop': 'lollipop.png',
+    'zoo': 'zoo_scene.png', 'door': 'zoo_scene.png',
+    'family': 'family_pic.png', 'friend': 'friends_pic.png'
   };
   function bookPic(w, size) {
     var f = BOOK_PICS[w.en];

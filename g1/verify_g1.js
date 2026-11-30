@@ -347,5 +347,26 @@ ok(/function markReading/.test(appSrc) && /function scoreDetail/.test(appSrc), '
 ok(Array.isArray(state().readDays), '存档含跟读打卡字段');
 ok(/<audio controls/.test(appSrc), '录音可回放');
 
+// 课本原图覆盖：U1-U6 全部单词（本轮新增）
+var bpMatch = appSrc.match(/var BOOK_PICS = \{[\s\S]*?\n  \};/);
+ok(!!bpMatch, '存在课本原图映射表');
+var bookMap = bpMatch ? eval('(' + bpMatch[0].replace(/^var BOOK_PICS = /, '').replace(/;$/, '') + ')') : {};
+ok(Object.keys(bookMap).length >= 95, '课本图映射覆盖 95 个以上词条', Object.keys(bookMap).length);
+var unmapped = [], missingFile = [];
+D.units.forEach(function (u) {
+  u.words.forEach(function (w) {
+    if (!bookMap[w.en]) unmapped.push(u.id + ':' + w.en);
+    else if (!require('fs').existsSync('pics/' + bookMap[w.en])) missingFile.push(w.en + '->' + bookMap[w.en]);
+  });
+});
+ok(unmapped.length === 0, '六个单元全部词条都有课本原图', unmapped.join(' | '));
+ok(missingFile.length === 0, '所有课本图文件均存在', missingFile.join(' | '));
+D.units.forEach(function (u) {
+  gotoUnit(u.id);
+  var h = get('word-cards')._html || '';
+  ok(/book-pic/.test(h) && /pics\//.test(h), u.id + ' 词卡页显示课本原图');
+});
+ok(/var bp = bookPic\(w, size\);[\s\S]{0,80}if \(bp\) return bp;/.test(appSrc), '配图查找优先课本原图，emoji 只是兜底');
+
 console.log('\nG1 RESULT: ' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);
