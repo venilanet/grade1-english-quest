@@ -207,8 +207,8 @@ gotoUnit('u4'); fireDoc(mk({ 'data-go': 'parent' }, ['nav-chip']));
 ok(/词 0\/15/.test(get('parent-progress')._html), '家长页未玩过的 U4 词数 0', get('parent-progress')._html);
 gotoUnit('u1');
 ok(get('word-cards')._html.indexOf('wc-check') < 0, '没玩过的词卡没有 ✓');
-ok(/scene-svg/.test(get('word-cards')._html), '词卡使用场景图而不是孤立 emoji');
-ok(/scene-word/.test(get('word-cards')._html), '虚词卡改为文字卡，不用 emoji 猜图');
+ok(/book-pic/.test(get('word-cards')._html) && /pics\//.test(get('word-cards')._html), '词卡使用课本原图而不是孤立 emoji');
+ok(/pics\/hello_scene\.png|pics\/sing_scene\.png|scene-word/.test(get('word-cards')._html), '虚词卡用课本场景图/文字卡，不用 emoji 猜图');
 
 // 打卡
 fire('btn-checkin', mk({}, []));

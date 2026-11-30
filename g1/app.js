@@ -807,8 +807,26 @@
       '<text x="60" y="72" text-anchor="middle" font-size="52">' + w.emoji + '</text>' +
       '<text x="96" y="80" text-anchor="middle" font-size="24">' + partner + '</text>', size);
   }
+  /* 课本原图映射（北师大版《小学英语活动课程》一上 U1，取自课本 P2-P8 逐页图） */
+  var BOOK_PICS = {
+    'hello': 'hello_scene.png', 'hi': 'beibei_scene.png', "I'm": 'hello_scene.png',
+    'stand up': 'standup.png', 'sit down': 'sitdown.png', 'please': 'please.png',
+    'my': 'my.png', 'friends': 'friends.png',
+    'Ken': 'ken.png', 'Ann': 'ann.png', 'Li Ran': 'liran.png', 'Beibei': 'beibei.png',
+    'Li Wei': 'liwei.png', 'Lily': 'lily.png', 'Mum': 'mum2.png', 'Dad': 'dad2.png',
+    'apple': 'apple.png', 'boy': 'boy.png', 'banana': 'banana.png'
+  };
+  function bookPic(w, size) {
+    var f = BOOK_PICS[w.en];
+    if (!f) return null;
+    var s = size || 80;
+    return '<span class="book-pic" style="width:' + s + 'px;height:' + s + 'px">' +
+      '<img src="pics/' + f + '" alt="' + escHtml(w.en) + '"></span>';
+  }
   function sceneSvg(w, size) {
     if (!w) return svgWrap('<text x="60" y="72" text-anchor="middle" font-size="52">❓</text>', size);
+    var bp = bookPic(w, size);
+    if (bp) return bp;
     if (noPic(w)) return '<span class="scene-word">' + w.zh + '</span>';
     if (w.tag === 'name') return personSvg(w, size);
     if (w.en === 'hello' || w.en === 'hi') return greetSvg(size);
@@ -913,7 +931,10 @@
       '<button class="rec-btn sm" data-rec="' + escHtml(en) + '" data-rec-zh="' + escHtml(zh || '') + '">🎙</button></div>';
   }
   function renderSentences(u) {
-    var html = '<div class="sent-block"><div class="block-head"><div class="block-title">💬 对话与句型</div><button class="readall" data-readall="dialogue-box">▶ 全部朗读</button></div><div class="dlg-box" id="dialogue-box">' +
+    var scene = u.id === 'u1'
+      ? '<div class="dialogue-scene"><img src="pics/hello_scene.png" alt="课本对话场景：Hello Ken"><span>课本原图 · Hello, I am Ken</span></div>'
+      : '';
+    var html = '<div class="sent-block"><div class="block-head"><div class="block-title">💬 对话与句型</div><button class="readall" data-readall="dialogue-box">▶ 全部朗读</button></div>' + scene + '<div class="dlg-box" id="dialogue-box">' +
       u.dialogue.map(function (d) {
         return '<div class="dlg-line" data-line="' + d.en.replace(/"/g, '&quot;') + '">' +
           '<span class="dlg-sp">' + d.speaker + '</span>' +
@@ -996,7 +1017,9 @@
     var box = $('wrong-list');
     if (!S.wrong.length) { box.innerHTML = '<div class="empty-state">还没有错题，继续闯关吧 🎉</div>'; return; }
     box.innerHTML = S.wrong.map(function (w) {
-      return '<div class="wrong-word"><span class="ww-emoji">' + w.emoji + '</span>' +
+      var fw = findWord(w.en);
+      var pic = fw ? bookPic(fw, 46) : null;
+      return '<div class="wrong-word"><span class="ww-emoji">' + (pic || w.emoji) + '</span>' +
         '<span class="ww-en">' + w.en + '</span><span class="ww-zh">' + w.zh + '</span>' +
         '<button class="speaker-btn" data-speak="' + w.en + '">🔊</button>' +
       '<button class="rec-btn" data-rec="' + escHtml(w.en) + '" data-rec-zh="' + escHtml(w.zh) + '">🎙</button></div>';
@@ -1016,7 +1039,9 @@
     }).join('') + '<div class="prow"><span>全册大Boss</span><span>' + (getLevelStar('grand', 'boss') ? '已挑战 ⭐' + getLevelStar('grand', 'boss') : '未挑战') + '</span></div>';
     $('parent-wrong').innerHTML = S.wrong.length
       ? S.wrong.map(function (w) {
-          return '<div class="prow"><span>' + w.en + ' ' + w.emoji + '</span>' +
+          var fw = findWord(w.en);
+          var pic = fw ? bookPic(fw, 28) : null;
+          return '<div class="prow"><span>' + w.en + ' ' + (pic || w.emoji) + '</span>' +
             '<span>' + w.zh + ' ×' + (w.count || 1) + '</span></div>';
         }).join('')
       : '<div class="hint-line">暂无错题</div>';
