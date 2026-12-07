@@ -389,6 +389,14 @@ ok(/data-kind="sound"/.test(appSrc) && /kind === 'sound'/.test(appSrc), '字母�
 ok(/letter-tip/.test(appSrc) && /自然拼读/.test(appSrc), '字母表含自然拼读操作提示');
 ok(/function makeSentenceNext\(/.test(appSrc) && /type: 'sentenceNext'/.test(appSrc), '含给上句选下句题型生成');
 ok(/q\.type === 'sentenceNext'/.test(appSrc) && /听上句，选出正确的下句/.test(appSrc), '含新题型渲染分发');
+/* ---- 课堂用语：只保留真课堂动作指令，剔除板块活动指令 ---- */
+var badPhrases = ["Let's listen and act.", "Let's touch and say.", "Let's listen and say.", "Let's look and say.", "Let's draw and say.", "Let's act.", "Let's sing.", "Let's match and say.", "Let's guess.", "Let's choose and say.", "Let's colour and say.", "Let's listen and write.", "Let's count and say.", "Game time."];
+var classroomAll = (D.classroom || []).map(function (c) { return c.en; });
+var instrAll = [];
+D.units.forEach(function (u) { instrAll = instrAll.concat(u.instructions || []); });
+ok(badPhrases.every(function (p) { return classroomAll.indexOf(p) < 0; }), '全册课堂用语已剔除选一选/说一说/听一听等板块指令');
+ok(badPhrases.every(function (p) { return instrAll.indexOf(p) < 0; }), '各单元课堂用语已剔除板块指令');
+ok(classroomAll.indexOf('Stand up, please.') >= 0 && classroomAll.indexOf('Open your book.') >= 0, '保留真正的课堂动作指令');
 
 console.log('\nG1 RESULT: ' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);

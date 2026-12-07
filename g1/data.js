@@ -74,20 +74,6 @@ window.GAME_DATA = {
 
   /* ===== 课堂用语（课本出现的板块指令与动作指令）===== */
   classroom: [
-    { en: "Let's listen and act.", zh: "听一听，演一演。" },
-    { en: "Let's touch and say.", zh: "碰一碰，说一说。" },
-    { en: "Let's listen and say.", zh: "听一听，说一说。" },
-    { en: "Let's look and say.", zh: "看一看，说一说。" },
-    { en: "Let's draw and say.", zh: "画一画，说一说。" },
-    { en: "Let's act.", zh: "一起演一演。" },
-    { en: "Let's sing.", zh: "一起唱一唱。" },
-    { en: "Let's match and say.", zh: "连一连，说一说。" },
-    { en: "Let's guess.", zh: "一起猜一猜。" },
-    { en: "Let's choose and say.", zh: "选一选，说一说。" },
-    { en: "Let's colour and say.", zh: "涂一涂，说一说。" },
-    { en: "Let's listen and write.", zh: "听一听，写一写。" },
-    { en: "Let's count and say.", zh: "数一数，说一说。" },
-    { en: "Game time.", zh: "游戏时间。" },
     { en: "Stand up, please.", zh: "请起立。" },
     { en: "Sit down, please.", zh: "请坐下。" },
     { en: "Hands up, please.", zh: "请举起手。" },
@@ -180,8 +166,6 @@ window.GAME_DATA = {
         { speaker: "Lily", en: "Hi, I'm Lily.", zh: "你好，我是莉莉。" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's touch and say.", "Let's listen and say.",
-        "Let's act.", "Let's sing.", "Let's match and say.",
         "Stand up, please.", "Sit down, please."
       ],
       chants: [
@@ -281,8 +265,6 @@ window.GAME_DATA = {
         { speaker: "Ms Chen", en: "Ms Chen is a teacher.", zh: "陈老师是一名老师。" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's look and say.", "Let's draw and say.",
-        "Let's act.", "Let's sing.", "Let's match and say.",
         "Hands up, please.", "Hands down, please."
       ],
       chants: [
@@ -362,8 +344,6 @@ window.GAME_DATA = {
         { speaker: "老师", en: "Close your book.", zh: "合上你的书。" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's look and say.", "Let's guess.",
-        "Let's act.", "Let's sing.", "Let's match and say.",
         "Take out your book.", "Open your book.", "Close your book."
       ],
       chants: [
@@ -448,8 +428,6 @@ window.GAME_DATA = {
         { speaker: "大家", en: "What colours are they?", zh: "它们是什么颜色？" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's look and say.", "Let's guess.",
-        "Let's act.", "Let's sing.", "Let's colour and say.",
         "Draw an apple.", "Colour it red, please."
       ],
       chants: [
@@ -530,8 +508,6 @@ window.GAME_DATA = {
         { speaker: "大家", en: "One boy, two girls, three books...", zh: "一个男孩、两个女孩、三本书……" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's touch and say.", "Let's choose and say.",
-        "Game time.", "Let's sing.", "Let's match and say.",
         "Find the numbers in your group."
       ],
       chants: [
@@ -618,8 +594,7 @@ window.GAME_DATA = {
         { speaker: "老师", en: "Let's go to the zoo.", zh: "我们去动物园吧。" }
       ],
       instructions: [
-        "Let's listen and act.", "Let's touch and say.", "Let's listen and write.",
-        "Let's look and say.", "Let's sing.", "Let's count and say."
+        
       ],
       chants: [
         {

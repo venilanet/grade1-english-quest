@@ -1061,11 +1061,13 @@
           '<button class="speaker-btn sm" data-speak="' + d.en.replace(/"/g, '&quot;') + '">🔊</button>' +
           '<button class="rec-btn sm" data-rec="' + escHtml(d.en) + '" data-rec-zh="' + escHtml(d.zh) + '">🎙</button></div>';
       }).join('') + '</div></div>';
-    html += '<div class="sent-block"><div class="block-head"><div class="block-title">📢 课堂用语</div><button class="readall" data-readall="instruction-box">▶ 全部朗读</button></div><div class="dlg-box" id="instruction-box">' +
-      u.instructions.map(function (en) {
-        var z = D.classroom.filter(function (c) { return c.en === en; })[0];
-        return lineHtml(en, z ? z.zh : '', '');
-      }).join('') + '</div></div>';
+    if (u.instructions && u.instructions.length) {
+      html += '<div class="sent-block"><div class="block-head"><div class="block-title">📢 课堂用语</div><button class="readall" data-readall="instruction-box">▶ 全部朗读</button></div><div class="dlg-box" id="instruction-box">' +
+        u.instructions.map(function (en) {
+          var z = D.classroom.filter(function (c) { return c.en === en; })[0];
+          return lineHtml(en, z ? z.zh : '', '');
+        }).join('') + '</div></div>';
+    }
     var extra = u.project.concat(u.selfAssessment);
     if (extra.length) {
       html += '<div class="sent-block"><div class="block-head"><div class="block-title">🎯 项目与自我评价</div><button class="readall" data-readall="extra-box">▶ 全部朗读</button></div><div class="dlg-box" id="extra-box">' +
