@@ -51,6 +51,27 @@ window.GAME_DATA = {
     "A B C D E F G", "H I J K L M N O P", "Q R S", "T U V", "W X", "Y and Z"
   ],
 
+  /* ===== 对话问答对（给上句选下句，全部取自课本原句）=====
+     q = 上句，a = 课本下句，opts = 干扰项（也取自课本其他原句），zh = 中文 */
+  dialogPairs: [
+    { unit: "u1", q: "Hi, Ken. How are you?", a: "Hi, Ann. I'm fine. Thank you.",
+      opts: ["Hello, I'm Ken.", "Thank you."], zh: "你好，肯。你好吗？→ Hi, Ann. I'm fine. Thank you.（你好，安。我很好，谢谢你。）" },
+    { unit: "u3", q: "What's this?", a: "It's a bag.",
+      opts: ["It's red.", "I'm seven."], zh: "这是什么？→ It's a bag.（是个书包。）" },
+    { unit: "u3", q: "Is it a ruler?", a: "No. Look, it's a pencil.",
+      opts: ["It's a bag.", "Two boys."], zh: "它是一把尺子吗？→ No. Look, it's a pencil.（不是。看，是支铅笔。）" },
+    { unit: "u4", q: "What colour is it?", a: "It's red.",
+      opts: ["It's a bag.", "I'm six."], zh: "它是什么颜色？→ It's red.（是红色。）" },
+    { unit: "u4", q: "Is it a gift?", a: "No, it's for you.",
+      opts: ["It's blue!", "Five!"], zh: "这是一份礼物吗？→ No, it's for you.（不，它是给你的。）" },
+    { unit: "u5", q: "How many boys?", a: "Two boys.",
+      opts: ["I'm seven.", "It's a book."], zh: "有多少个男孩？→ Two boys.（两个男孩。）" },
+    { unit: "u5", q: "What's your number?", a: "Five!",
+      opts: ["Three.", "It's a ruler."], zh: "你的号码是多少？→ Five!（五号！）" },
+    { unit: "u6", q: "How old are you?", a: "I'm seven.",
+      opts: ["Two boys.", "It's a bag."], zh: "你几岁？→ I'm seven.（我七岁。）" }
+  ],
+
   /* ===== 课堂用语（课本出现的板块指令与动作指令）===== */
   classroom: [
     { en: "Let's listen and act.", zh: "听一听，演一演。" },

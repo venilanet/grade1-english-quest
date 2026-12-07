@@ -164,6 +164,15 @@ function answerCurrent(correct, firstWrong) {
   }
   if (/听一听，选出正确的字母/.test(h)) right = (sp[0] || '').toLowerCase();
   else if (/这个词的首字母/.test(h)) right = (sp[0] || '').charAt(0).toLowerCase();
+  else if (/听上句，选出正确的下句/.test(h)) {
+    // 提示中文里含「→ 英文下句（中文）」，从箭头后取英文下句作为正确答案
+    var zhm = h.match(/id="next-zh"[^>]*>([^<]*→[^<]*)<\/div>/);
+    if (zhm) {
+      var seg = zhm[1].split('→')[1] || '';
+      var enm = seg.match(/[A-Za-z][A-Za-z',.!? ]*/);
+      if (enm) right = enm[0].trim();
+    }
+  }
   else if (/听句子/.test(h)) {
     var full = sp[0] || '', m = h.match(/<div class="q-text">([\s\S]*?)<\/div>/);
     if (m) {
@@ -249,7 +258,9 @@ while (sentGuard++ < 20) {
 ok(sentSeen.some(function (t) { return /Good morning/.test(t); }), '句型题实际考到 Good morning');
 ok(sentSeen.some(function (t) { return /Thank you/.test(t); }), '句型题实际考到 Thank you');
 ok(sentSeen.some(function (t) { return /Goodbye/.test(t); }), '句型题实际考到 Goodbye');
-ok(/首次答对 11\/11/.test(get('result-line').textContent), '句型关 11 题全对', get('result-line').textContent);
+ok(/首次答对 (\d+)\/\1/.test(get('result-line').textContent), '句型关全部题首次答对全过', get('result-line').textContent);
+// 给上句选下句题型
+ok((global.GAME_DATA.dialogPairs || []).length >= 6, '课本对话问答对数据齐全');
 ok(state().stickers.length > 0, '三星通关获得贴纸');
 
 // 听音选图：选项首字母唯一 + 首次答对真实性
@@ -374,6 +385,8 @@ ok(/function letterSound\(/.test(appSrc) && /function spellWord\(/.test(appSrc),
 ok(/data-lsound="' \+/.test(appSrc) && /data-lspell="'/.test(appSrc), '字母卡片含音标与单词拼读入口');
 ok(/data-kind="sound"/.test(appSrc) && /kind === 'sound'/.test(appSrc), '字母音连读按钮可用');
 ok(/letter-tip/.test(appSrc) && /自然拼读/.test(appSrc), '字母表含自然拼读操作提示');
+ok(/function makeSentenceNext\(/.test(appSrc) && /type: 'sentenceNext'/.test(appSrc), '含给上句选下句题型生成');
+ok(/q\.type === 'sentenceNext'/.test(appSrc) && /听上句，选出正确的下句/.test(appSrc), '含新题型渲染分发');
 
 console.log('\nG1 RESULT: ' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);

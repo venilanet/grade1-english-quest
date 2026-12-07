@@ -437,3 +437,12 @@ body {
 .reader-inner { max-width: 480px; }
 .level-card.reading { border-color: #F0B6A6; background: #FFF5F1; }
 button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 句型选择：给上句选下句 ---------- */
+.next-dialogue { margin: 4px 0 2px; }
+.next-dialogue .dlg-sp { font-size: 12px; color: var(--muted); }
+.next-options { grid-template-columns: 1fr; gap: 9px; margin-top: 14px; }
+.opt-btn.next-opt {
+  min-height: 52px; font-size: 17px; font-weight: 700; text-align: left;
+  padding: 10px 14px; line-height: 1.35; color: var(--ink);
+}

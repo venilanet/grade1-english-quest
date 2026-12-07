@@ -672,6 +672,22 @@
     }
     return out;
   }
+  // 给上句选下句：课本对话问答对，干扰项也是课本原句
+  var pairUsedGlobal = {};
+  function makeSentenceNext(u, n) {
+    var pool = (D.dialogPairs || []).filter(function (p) {
+      return !u || !p.unit || p.unit === u.id;
+    });
+    if (!pool.length) pool = (D.dialogPairs || []).slice();
+    var out = [];
+    shuffle(pool).forEach(function (p) {
+      if (out.length >= n) return;
+      if (pairUsedGlobal[p.q]) return;
+      pairUsedGlobal[p.q] = true;
+      out.push({ type: 'sentenceNext', pair: p, options: shuffle([p.a].concat(p.opts)) });
+    });
+    return out;
+  }
   function unitLetters(u) {
     var chars = (u.letters && u.letters.chars) || [], out = [];
     chars.forEach(function (c) {
@@ -717,7 +733,8 @@
     if (level === 'listen') return makeListen(pool, u, pool.length, used);
     if (level === 'picture') return makePicture(pool, u, pool.length, used);
     if (level === 'match') return makeMatchRounds(pool, u, 5);
-    if (level === 'sentence') return makeSentence(u, u.sentences.length, sentUsed);
+    if (level === 'sentence') return shuffle(
+      makeSentence(u, u.sentences.length, sentUsed).concat(makeSentenceNext(u, 4)));
     if (level === 'spell') {
       var a = makeLetterName(u, 3, letterUsed);
       var b = makeLetterInitial(pool, u, 3, used);
@@ -728,6 +745,7 @@
         function () { return makeListen(pool, u, 1, used)[0]; },
         function () { return makePicture(pool, u, 1, used)[0]; },
         function () { return makeSentence(u, 1, sentUsed)[0]; },
+        function () { return makeSentenceNext(u, 1)[0]; },
         function () { return makeLetterInitial(pool, u, 1, used)[0]; },
         function () { return makeLetterName(u, 1, letterUsed)[0]; }
       ];
@@ -744,6 +762,7 @@
       all = all.concat(makeListen(pool, u, 4, used));
       all = all.concat(makePicture(pool, u, 4, used));
       all = all.concat(makeSentence(u, 4, sentUsed));
+      all = all.concat(makeSentenceNext(u, 2));
       all = all.concat(makeLetterInitial(pool, u, 2, used));
       all = all.concat(makeLetterName(u, 2, letterUsed));
       return shuffle(all).slice(0, 14).concat(makeMatchRounds(pool, u, 1));
@@ -755,6 +774,7 @@
     qs = qs.concat(makeListen(all, null, 6, used));
     qs = qs.concat(makePicture(all, null, 6, used));
     D.units.forEach(function (u) { qs = qs.concat(makeSentence(u, 1, sentUsed)); });
+    qs = qs.concat(makeSentenceNext(null, 4));
     qs = qs.concat(makeLetterInitial(all, null, 5, used));
     return shuffle(qs).slice(0, 19).concat(makeMatchRounds(all, null, 1));
   }
@@ -1203,6 +1223,7 @@
     else if (q.type === 'picture') renderPicture(body, q);
     else if (q.type === 'match') renderMatch(body, q);
     else if (q.type === 'sentence') renderSentence(body, q);
+    else if (q.type === 'sentenceNext') renderSentenceNext(body, q);
     else if (q.type === 'letterName') renderLetterName(body, q);
     else if (q.type === 'letterInitial') renderLetterInitial(body, q);
     else renderPicture(body, q);
@@ -1243,6 +1264,29 @@
       if (zh) zh.classList.toggle('hidden');
     };
     setTimeout(function () { if (G) speak(full); }, 250);
+  }
+  // 句型关②：给上句选下句（课本对话问答）
+  function renderSentenceNext(box, q) {
+    var p = q.pair;
+    box.innerHTML = '<div class="q-card">' +
+      '<div class="q-instruction">💬 听上句，选出正确的下句</div>' +
+      '<div class="dlg-box next-dialogue">' +
+        '<div class="dlg-line"><span class="dlg-sp">上句</span>' +
+          '<span class="dlg-en">' + p.q + '</span>' +
+          '<button class="speaker-btn sm" data-speak="' + p.q.replace(/"/g, '&quot;') + '">🔊</button></div>' +
+      '</div>' +
+      '<div class="q-tools"><button class="q-speak" data-speak="' + p.q.replace(/"/g, '&quot;') + '">🔊 听上句</button>' +
+      '<button class="q-hint-btn" id="next-hint">💡 提示中文</button></div>' +
+      '<div class="q-zh hidden" id="next-zh">' + p.zh + '</div>' +
+      '<div class="opt-options next-options">' + q.options.map(function (o) {
+        return '<button class="opt-btn next-opt" data-ans="' + o.replace(/"/g, '&quot;') + '">' + o + '</button>';
+      }).join('') + '</div></div>';
+    var hint = document.getElementById('next-hint');
+    if (hint) hint.onclick = function () {
+      var zh = document.getElementById('next-zh');
+      if (zh) zh.classList.toggle('hidden');
+    };
+    setTimeout(function () { if (G) speak(p.q); }, 250);
   }
   // 字母关①：听音选字母（只考小写）
   function renderLetterName(box, q) {
@@ -1300,12 +1344,18 @@
     save();
   }
   function isLetterQ(q) { return q.type === 'letterName' || q.type === 'letterInitial'; }
+  function isSentenceQ(q) { return q.type === 'sentence' || q.type === 'sentenceNext'; }
+  function answerOf(q) {
+    if (q.type === 'sentence') return q.sentence.answer;
+    if (q.type === 'sentenceNext') return q.pair.a;
+    if (isLetterQ(q)) return q.answer;
+    return q.target ? q.target.en : '';
+  }
   function handleChoice(btn) {
     if (G.locked) return;
     var q = G.qs[G.idx];
     var ans = btn.getAttribute('data-ans');
-    var correct = (q.type === 'sentence') ? (ans === q.sentence.answer)
-                : isLetterQ(q) ? (ans === q.answer) : (ans === q.target.en);
+    var correct = (ans === answerOf(q));
     if (correct) {
       G.locked = true; G.correct++;
       if (!G.wrongIdx[G.idx]) { G.wrongIdx[G.idx] = true; G.cleanPass++; }
@@ -1313,16 +1363,18 @@
       beep(true); feedback(true, pick(PRAISE));
       if (q.type === 'sentence') {
         (function (txt) { setTimeout(function () { speak(txt); }, 180); })(q.sentence.text.replace('___', q.sentence.answer));
+      } else if (q.type === 'sentenceNext') {
+        (function (txt) { setTimeout(function () { speak(txt); }, 180); })(q.pair.q + ' ' + q.pair.a);
       }
-      if (!isLetterQ(q) && q.type !== 'sentence') markAsked(q.target.en, true, G.uid);
-      if (G.level === 'wrongReview' && !isLetterQ(q)) addReviewHit(q.type === 'sentence' ? q.sentence.answer : q.target.en);
+      if (!isLetterQ(q) && !isSentenceQ(q)) markAsked(q.target.en, true, G.uid);
+      if (G.level === 'wrongReview' && !isLetterQ(q)) addReviewHit(answerOf(q));
       setTimeout(nextQuestion, 1000);
     } else {
       G.mistakes++;
       // 点错一次，这题就再也不算「首次答对」
       G.wrongIdx[G.idx] = 'retried';
-      if (!isLetterQ(q) && q.type !== 'sentence') markAsked(q.target.en, false, G.uid);
-      if (!isLetterQ(q)) recordWrong(q.type === 'sentence' ? q.sentence.answer : q.target.en);
+      if (!isLetterQ(q) && !isSentenceQ(q)) markAsked(q.target.en, false, G.uid);
+      if (!isLetterQ(q)) recordWrong(answerOf(q));
       beep(false); btn.classList.add('wrong'); feedback(false, '再试一次吧！');
       (function (b) { setTimeout(function () { b.classList.remove('wrong'); }, 650); })(btn);
     }
