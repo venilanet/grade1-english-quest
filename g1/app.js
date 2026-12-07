@@ -409,28 +409,32 @@
     if (el) { el.classList.add('speaking'); setTimeout(function () { el.classList.remove('speaking'); }, 1000); }
     speak(p.say);
   }
-  // 逐字母拼读：a - p - p - l - e，再读整词
+  // 点单词：先读整词（正确读音），再用自然拼读音逐音素拼读，最后再读一遍整词
   function spellWord(word, el) {
     if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
     stopSpeech();
     if (el) el.classList.add('speaking');
     var token = speechToken, i = 0;
     var letters = word.split('').filter(function (c) { return /[a-z]/i.test(c); });
-    var seq = letters.concat([word]);
+    // 拼读用自然拼读音（buh / ah / kuh…），不是字母名（bee / ay / see）
+    var sounds = letters.map(function (c) {
+      return (PHONICS_SOUND[c.toLowerCase()] || {}).say || c;
+    });
+    var seq = [word].concat(sounds).concat([word]); // 整词 → 拼读 → 整词
     function next() {
       if (token !== speechToken || i >= seq.length) {
         if (el) el.classList.remove('speaking');
         return;
       }
-      var item = seq[i++], isWord = i > letters.length;
+      var item = seq[i++], isWord = (i === 1 || i === seq.length);
       var u = new SpeechSynthesisUtterance(item);
-      u.lang = 'en-US'; u.rate = isWord ? S.rate : Math.max(0.75, S.rate * 0.82); u.pitch = 1.15;
+      u.lang = 'en-US'; u.rate = isWord ? S.rate : Math.max(0.75, S.rate * 0.85); u.pitch = 1.15;
       var v = pickVoice(); if (v) u.voice = v;
       var done = false, timer;
       function adv() {
         if (done || token !== speechToken) return;
         done = true; if (timer) clearTimeout(timer);
-        setTimeout(next, isWord ? 60 : 90);
+        setTimeout(next, isWord ? 120 : 90);
       }
       u.onend = adv; u.onerror = adv;
       timer = setTimeout(adv, Math.max(650, item.length * 200 / Math.max(S.rate, 0.5)));
@@ -1095,7 +1099,7 @@
       '<div class="chant-head"><span>🔤 字母表（本册 a-l / 附 26 字母）</span>' +
       '<button class="chant-play" data-kind="abc">▶ 字母歌</button>' +
       '<button class="chant-play" data-kind="sound">▶ 字母音</button></div>' +
-      '<div class="letter-tip">点字母读名字 · 点红色音标读自然拼读 · 点单词听逐字母拼读</div>' +
+      '<div class="letter-tip">点字母读名字 · 点红色音标读自然拼读 · 点单词先听读音再听拼读</div>' +
       '<div class="letter-grid">' + D.letters.map(function (l) {
         var ph = PHONICS_SOUND[l.lower] || { ipa: '' };
         return '<div class="letter-item' + (l.common ? ' common' : '') + '">' +

@@ -382,6 +382,8 @@ ok(/var bp = bookPic\(w, size\);[\s\S]{0,80}if \(bp\) return bp;/.test(appSrc), 
 /* ---- 字母表自然拼读 ---- */
 ok(/var PHONICS_SOUND = \{/.test(appSrc) && /a: \{ ipa: '\/æ\/', say: 'ah' \}/.test(appSrc), '字母表含自然拼读音映射');
 ok(/function letterSound\(/.test(appSrc) && /function spellWord\(/.test(appSrc), '含字母音朗读与逐字母拼读函数');
+ok(/var seq = \[word\]\.concat\(sounds\)\.concat\(\[word\]\)/.test(appSrc), '点单词先读整词再拼读再读整词（读音优先）');
+ok(/PHONICS_SOUND\[c\.toLowerCase\(\)\]/.test(appSrc), '拼读使用自然拼读音而非字母名');
 ok(/data-lsound="' \+/.test(appSrc) && /data-lspell="'/.test(appSrc), '字母卡片含音标与单词拼读入口');
 ok(/data-kind="sound"/.test(appSrc) && /kind === 'sound'/.test(appSrc), '字母音连读按钮可用');
 ok(/letter-tip/.test(appSrc) && /自然拼读/.test(appSrc), '字母表含自然拼读操作提示');
