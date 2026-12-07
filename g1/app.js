@@ -386,6 +386,67 @@
     next();
   }
 
+  /* ===== 自然拼读：字母音 + 单词拼读 ===== */
+  // 字母音用美式短音；say 为 TTS 近似发音文本，ipa 为屏幕显示音标
+  var PHONICS_SOUND = {
+    a: { ipa: '/æ/', say: 'ah' }, b: { ipa: '/b/', say: 'buh' },
+    c: { ipa: '/k/', say: 'kuh' }, d: { ipa: '/d/', say: 'duh' },
+    e: { ipa: '/e/', say: 'eh' }, f: { ipa: '/f/', say: 'fuh' },
+    g: { ipa: '/g/', say: 'guh' }, h: { ipa: '/h/', say: 'huh' },
+    i: { ipa: '/ɪ/', say: 'ih' }, j: { ipa: '/dʒ/', say: 'juh' },
+    k: { ipa: '/k/', say: 'kuh' }, l: { ipa: '/l/', say: 'luh' },
+    m: { ipa: '/m/', say: 'mm' }, n: { ipa: '/n/', say: 'nn' },
+    o: { ipa: '/ɑː/', say: 'ah' }, p: { ipa: '/p/', say: 'puh' },
+    q: { ipa: '/kw/', say: 'kwuh' }, r: { ipa: '/r/', say: 'ruh' },
+    s: { ipa: '/s/', say: 'sss' }, t: { ipa: '/t/', say: 'tuh' },
+    u: { ipa: '/ʌ/', say: 'uh' }, v: { ipa: '/v/', say: 'vuh' },
+    w: { ipa: '/w/', say: 'wuh' }, x: { ipa: '/ks/', say: 'ks' },
+    y: { ipa: '/j/', say: 'yuh' }, z: { ipa: '/z/', say: 'zzz' }
+  };
+  function letterSound(lower, el) {
+    var p = PHONICS_SOUND[lower];
+    if (!p) return;
+    if (el) { el.classList.add('speaking'); setTimeout(function () { el.classList.remove('speaking'); }, 1000); }
+    speak(p.say);
+  }
+  // 逐字母拼读：a - p - p - l - e，再读整词
+  function spellWord(word, el) {
+    if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
+    stopSpeech();
+    if (el) el.classList.add('speaking');
+    var token = speechToken, i = 0;
+    var letters = word.split('').filter(function (c) { return /[a-z]/i.test(c); });
+    var seq = letters.concat([word]);
+    function next() {
+      if (token !== speechToken || i >= seq.length) {
+        if (el) el.classList.remove('speaking');
+        return;
+      }
+      var item = seq[i++], isWord = i > letters.length;
+      var u = new SpeechSynthesisUtterance(item);
+      u.lang = 'en-US'; u.rate = isWord ? S.rate : Math.max(0.75, S.rate * 0.82); u.pitch = 1.15;
+      var v = pickVoice(); if (v) u.voice = v;
+      var done = false, timer;
+      function adv() {
+        if (done || token !== speechToken) return;
+        done = true; if (timer) clearTimeout(timer);
+        setTimeout(next, isWord ? 60 : 90);
+      }
+      u.onend = adv; u.onerror = adv;
+      timer = setTimeout(adv, Math.max(650, item.length * 200 / Math.max(S.rate, 0.5)));
+      try { window.speechSynthesis.speak(u); } catch (e) { adv(); }
+    }
+    next();
+  }
+  // 连读本册字母音（a-l）
+  function playLetterSounds() {
+    if (!('speechSynthesis' in window)) { toast('这台设备不支持朗读'); return; }
+    var lines = D.letters.filter(function (l) { return l.unit; }).map(function (l) {
+      return { en: (PHONICS_SOUND[l.lower] || {}).say || l.lower, el: null };
+    });
+    speakLines(lines);
+  }
+
   /* ===== Web Audio 音效：iOS / 微信内置浏览器兼容 ===== */
   var actx = null;
   var audioReady = false;
@@ -1012,10 +1073,17 @@
       }).join('') + '</div>');
     blocks.push('<div class="chant-card letters-card">' +
       '<div class="chant-head"><span>🔤 字母表（本册 a-l / 附 26 字母）</span>' +
-      '<button class="chant-play" data-kind="abc">▶ 字母歌</button></div>' +
+      '<button class="chant-play" data-kind="abc">▶ 字母歌</button>' +
+      '<button class="chant-play" data-kind="sound">▶ 字母音</button></div>' +
+      '<div class="letter-tip">点字母读名字 · 点红色音标读自然拼读 · 点单词听逐字母拼读</div>' +
       '<div class="letter-grid">' + D.letters.map(function (l) {
-        return '<button class="letter-item' + (l.common ? ' common' : '') + '" data-speak="' + l.lower + '">' +
-          '<b>' + l.upper + l.lower + '</b><small>' + l.examples[0] + '</small></button>';
+        var ph = PHONICS_SOUND[l.lower] || { ipa: '' };
+        return '<div class="letter-item' + (l.common ? ' common' : '') + '">' +
+          '<button class="li-name" data-speak="' + l.upper + '"><b>' + l.upper + l.lower + '</b></button>' +
+          '<button class="li-sound" data-lsound="' + l.lower + '" title="自然拼读音">' + ph.ipa + '</button>' +
+          '<div class="li-words">' + l.examples.map(function (w) {
+            return '<button class="li-word" data-lspell="' + escHtml(w) + '">' + escHtml(w) + '</button>';
+          }).join('') + '</div></div>';
       }).join('') + '</div></div>');
     $('chant-box').innerHTML = blocks.join('');
   }
@@ -1468,9 +1536,14 @@
         return { en: en ? en.textContent : '', el: el };
       }).filter(function (x) { return x.en; });
       if (!lines.length && kind === 'abc') lines = D.alphabetSong.map(function (t) { return { en: t, el: null }; });
+      if (kind === 'sound') { playLetterSounds(); return; }
       speakLines(lines);
       return;
     }
+    var snd = e.target.closest('[data-lsound]');
+    if (snd) { letterSound(snd.getAttribute('data-lsound'), snd); return; }
+    var spl = e.target.closest('[data-lspell]');
+    if (spl) { spellWord(spl.getAttribute('data-lspell'), spl); return; }
     var sp = e.target.closest('[data-speak]');
     if (sp) { speak(sp.getAttribute('data-speak')); return; }
     var line = e.target.closest('.chant-line');

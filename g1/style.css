@@ -340,15 +340,29 @@ body {
 /* ---------- 歌谣 / 故事 / 字母表 ---------- */
 .story-card { background: #F0F6FF; box-shadow: 0 3px 0 #CFE0F5; }
 .letters-card { background: #F7F2FF; box-shadow: 0 3px 0 #DCCBF2; }
-.letter-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.letter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .letter-item {
-  border: none; background: #fff; border-radius: 10px; padding: 6px 2px; cursor: pointer;
-  font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: #fff; border-radius: 12px; padding: 8px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
   box-shadow: 0 2px 0 #E0D5F2;
 }
-.letter-item b { font-size: 16px; color: var(--purple); }
-.letter-item small { font-size: 9px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.letter-item.common { opacity: .62; }
+.letter-item.common { opacity: .78; }
+.li-name, .li-sound, .li-word {
+  border: none; background: none; font-family: inherit; cursor: pointer; color: inherit;
+}
+.li-name { padding: 0; }
+.letter-item b { font-size: 18px; color: var(--purple); }
+.li-sound {
+  font-size: 12px; color: #C0392B; background: #FFF0EE; border-radius: 8px;
+  padding: 1px 8px; font-weight: 700;
+}
+.li-word {
+  font-size: 11px; color: #4A4A6A; background: #F1EEFA; border-radius: 8px;
+  padding: 2px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.li-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 100%; }
+.li-sound.speaking, .li-word.speaking { background: #FFD54F; color: #5B3B00; }
+.letter-tip { font-size: 11px; color: var(--muted); margin: 2px 0 8px; line-height: 1.5; }
 
 /* ---------- 结算页 ---------- */
 .btn-next-btn { margin-top: 14px; width: 100%; background: var(--purple); box-shadow: 0 6px 0 #7359B5; font-size: 18px; }
