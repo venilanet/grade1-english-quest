@@ -570,7 +570,7 @@ window.GAME_DATA = {
         { text: "How old are you? I'm ___.", answer: "six", options: ["six", "nine", "seven"], zh: "你几岁？我六岁。" },
         { text: "How old are you? I'm ___.", answer: "nine", options: ["nine", "eight", "six"], zh: "你几岁？我九岁。" },
         { text: "I'm ___ today.", answer: "eight", options: ["eight", "seven", "ten"], zh: "我今天八岁。" },
-        { text: "We are ___!", answer: "Seven", options: ["Seven", "Six", "Ten"], zh: "我们七岁了！" },
+        { text: "We are ___!", answer: "seven", options: ["seven", "six", "ten"], zh: "我们七岁了！" },
         { text: "Happy ___!", answer: "birthday", options: ["birthday", "school", "team"], zh: "生日快乐！" },
         { text: "Buy some lollipops for you and ___.", answer: "me", options: ["me", "six", "key"], zh: "给你和我买些棒棒糖。" },
         { text: "Let's go to the ___.", answer: "zoo", options: ["zoo", "key", "nine"], zh: "我们去动物园吧。" },
@@ -582,7 +582,7 @@ window.GAME_DATA = {
       dialogue: [
         { speaker: "Ken", en: "How old are you?", zh: "你几岁？" },
         { speaker: "Ann", en: "I'm seven.", zh: "我七岁。" },
-        { speaker: "大家", en: "We are Seven!", zh: "我们七岁了！" },
+        { speaker: "大家", en: "We are seven!", zh: "我们七岁了！" },
         { speaker: "大家", en: "Happy birthday!", zh: "生日快乐！" },
         { speaker: "Li Wei", en: "I'm nine.", zh: "我九岁。" },
         { speaker: "Mike", en: "I'm six.", zh: "我六岁。" },

@@ -6,7 +6,28 @@
   function init() { app = document.getElementById('app'); }
   var CATS = Core.cats;
 
-  /* 写作练习：按课本句型写英文，本地检查关键词与格式，不联网评分 */
+  /* 写作练习：按课本句型写英文，本地检查关键词、语序与格式，不联网评分 */
+  // 语序检查：① 疑问句疑问词后必须紧跟 be/助动词/情态动词（抓 What the can you do?）
+  //           ② 参考句实词须按相同相对顺序出现在作答中（子序列），覆盖率过半才算语序正确
+  function wordOrderOK(mine, sample) {
+    var norm = function (s) {
+      return String(s || '').toLowerCase().replace(/[.!?]+$/, '')
+        .replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+    };
+    var mw = norm(mine), sw = norm(sample);
+    if (!mw.length || !sw.length) return true;
+    var qw = /^(what|where|when|how|why|who|which)$/;
+    var aux = /^(am|is|are|was|were|do|does|did|can|could|will|would|should|may|might|must|have|has|had)$/;
+    if (qw.test(mw[0]) && qw.test(sw[0]) && !aux.test(mw[1])) return false;
+    var stop = /^(a|an|the|for|of|in|on|at|to)$/;
+    var key = sw.filter(function (w) { return !stop.test(w); });
+    if (key.length < 2) return true;
+    var pos = 0, matched = 0;
+    for (var i = 0; i < mw.length && pos < key.length; i++) {
+      if (mw[i] === key[pos]) { matched++; pos++; }
+    }
+    return matched >= 2 && matched / key.length >= 0.5;
+  }
   var writingState = null;
   function writingPage(data, unit) {
     if (!writingState || writingState.unit !== unit) {
@@ -40,7 +61,8 @@
       var cap = /^[A-Z]/.test(mine), punct = /[.!?]$/.test(mine);
       var words = mine.split(/\s+/).filter(Boolean).length;
       var need = Math.min(2, it.keywords.length);
-      var ok = hit >= need && cap && punct && words >= 3;
+      var order = wordOrderOK(mine, it.sample);
+      var ok = hit >= need && cap && punct && words >= 3 && order;
       if (ok) writingState.score++;
       else Core.addWrong({
         cat: '写作', unit: unit, q: it.cn, answer: it.sample, mine: mine,
@@ -50,8 +72,8 @@
       var fb = document.getElementById('write-fb'); fb.hidden = false;
       fb.className = 'q-feedback ' + (ok ? 'ok' : 'no');
       fb.innerHTML = (ok ? '<b>✅ 写得很不错！</b>' : '<b>再对照课本原句看一下</b>') +
-        '<br>关键词：' + hit + '/' + it.keywords.length + ' · 首字母大写 ' + (cap ? '✓' : '✗') +
-        ' · 句末标点 ' + (punct ? '✓' : '✗') +
+        '<br>关键词：' + hit + '/' + it.keywords.length + ' · 语序 ' + (order ? '✓' : '✗') +
+        ' · 首字母大写 ' + (cap ? '✓' : '✗') + ' · 句末标点 ' + (punct ? '✓' : '✗') +
         '<br>课本参考句：<b>' + esc(it.sample) + '</b>';
       if (ok) Speech.correct(); else Speech.wrong();
       var btn = document.createElement('button');

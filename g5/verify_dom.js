@@ -128,6 +128,16 @@ for (var w = 0; w < 3; w++) {
 ok(/写作结果|逐句对照/.test(appHtml()) || /逐句对照/.test(appHtml()), '写作完成进入对照页');
 ok(!!Core.state().best['u1:writing'], '写作成绩写入 u1:writing');
 
+// 4b. 写作语序检查：错序句不得满分
+Pages.writingPage(data, 1);
+var wm = appHtml().match(/可用关键词：([^<]+)<\/div>/);
+var wk = wm ? wm[1].split(' · ') : ['can', 'you', 'do'];
+var sample = (Questions.writingSet(data, 1, 3)[0] || {}).sample || '';
+var badOrder = /^(what|where|when|how|why|who|which)\b/i.test(sample) ? 'What the can you do?' : wk.slice().reverse().join(' ');
+get('write-input').value = badOrder;
+get('write-check').onclick();
+ok(/语序 ✗/.test(get('write-fb')._html), '写作语序错误被识别（不再只查关键词）', get('write-fb')._html.slice(0, 160));
+
 // 5. 家长页：数据管理按钮渲染
 Pages.parentPage();
 ok(appHtml().indexOf('export-data') > 0 && appHtml().indexOf('import-data') > 0, '家长页含导出/导入入口');

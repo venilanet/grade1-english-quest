@@ -396,7 +396,7 @@
     i: { ipa: '/ɪ/', say: 'ih' }, j: { ipa: '/dʒ/', say: 'juh' },
     k: { ipa: '/k/', say: 'kuh' }, l: { ipa: '/l/', say: 'luh' },
     m: { ipa: '/m/', say: 'mm' }, n: { ipa: '/n/', say: 'nn' },
-    o: { ipa: '/ɑː/', say: 'ah' }, p: { ipa: '/p/', say: 'puh' },
+    o: { ipa: '/ɒ/', say: 'ah' }, p: { ipa: '/p/', say: 'puh' },
     q: { ipa: '/kw/', say: 'kwuh' }, r: { ipa: '/r/', say: 'ruh' },
     s: { ipa: '/s/', say: 'sss' }, t: { ipa: '/t/', say: 'tuh' },
     u: { ipa: '/ʌ/', say: 'uh' }, v: { ipa: '/v/', say: 'vuh' },
@@ -894,12 +894,12 @@
   }
   /* 课本原图映射（北师大版《小学英语活动课程》一上 U1-U6，全部取自教材逐页原图） */
   var BOOK_PICS = {
-    /* U1 My friends */
-    'hello': 'hello_scene.png', 'hi': 'beibei_scene.png', "I'm": 'im_lily_v3.png',
-    'stand up': 'standup.png', 'sit down': 'sitdown.png', 'please': 'please_v4.png',
-    'my': 'my_card_v3.png', 'friends': 'friends_v7.png',
-    'Ken': 'ken.png', 'Ann': 'ann.png', 'Li Ran': 'liran.png', 'Beibei': 'beibei.png',
-    'Li Wei': 'liwei.png', 'Lily': 'lily.png', 'Mum': 'mum2.png', 'Dad': 'dad2.png',
+    /* U1 My friends —— 题目用图一律无英文印字，避免读字泄题 */
+    'hello': 'clean_ann.png', 'hi': 'clean_ken.png', "I'm": 'im_lily_v3.png',
+    'stand up': 'clean_class4.png', 'sit down': 'clean_class3.png', 'please': 'clean_class4.png',
+    'my': 'clean_mum_wave.png', 'friends': 'friends_v7.png',
+    'Ken': 'clean_ken.png', 'Ann': 'clean_ann.png', 'Li Ran': 'clean_liran.png', 'Beibei': 'clean_beibei.png',
+    'Li Wei': 'clean_liwei.png', 'Lily': 'im_lily_v3.png', 'Mum': 'mum2.png', 'Dad': 'dad2.png',
     'apple': 'apple.png', 'boy': 'boy.png', 'banana': 'banana.png',
     /* U2 About me */
     'a': 'u2_boy.png',
@@ -922,15 +922,16 @@
     'sun': 'sun_cartoon.png', 'sea': 'sea_cartoon.png', 'tree': 'tree_final.png',
     /* U5 Teams */
     'team': 'team_cartoon.png', 'how many': 'team_photo.png', 'child': 'team_cartoon.png',
-    'one': 'one_card.png', 'two': 'two_card.png', 'three': 'three_card.png',
-    'four': 'four_card.png', 'five': 'five_card.png', 'number': 'number_cards.png',
+    /* 数字题用图只留点阵，不印数字/英文，避免看图直接读出答案 */
+    'one': 'dot3_one.png', 'two': 'dot3_two.png', 'three': 'dot3_three.png',
+    'four': 'dot3_four.png', 'five': 'dot3_five.png', 'number': 'number_cards.png',
     'jeep': 'jeep_final.png', 'insect': 'insect.png', 'ice cream': 'ice_cream.png',
     'jacket': 'jacket.png', 'jump': 'jump.png',
     /* U6 Happy Birthday */
     'happy birthday': 'birthday_song.png', 'how old': 'birthday_scene.png',
     'you': 'birthday_scene.png',
-    'six': 'six_card.png', 'seven': 'seven_card.png', 'eight': 'eight_card.png',
-    'nine': 'nine_card.png', 'ten': 'ten_card.png', 'December': 'december.png',
+    'six': 'dot2_six.png', 'seven': 'dot2_seven.png', 'eight': 'dot2_eight.png',
+    'nine': 'dot2_nine.png', 'ten': 'dot2_ten.png', 'December': 'december.png',
     'key': 'key.png', 'kite': 'kite.png', 'lock': 'lock.png', 'lollipop': 'lollipop.png',
     'zoo': 'zoo_final.png', 'door': 'door_final.png',
     'family': 'family_final.png', 'friend': 'friend_final.png'

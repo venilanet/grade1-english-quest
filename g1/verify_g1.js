@@ -217,7 +217,7 @@ ok(/词 0\/15/.test(get('parent-progress')._html), '家长页未玩过的 U4 词
 gotoUnit('u1');
 ok(get('word-cards')._html.indexOf('wc-check') < 0, '没玩过的词卡没有 ✓');
 ok(/book-pic/.test(get('word-cards')._html) && /pics\//.test(get('word-cards')._html), '词卡使用课本原图而不是孤立 emoji');
-ok(/pics\/hello_scene\.png|pics\/sing_scene\.png|scene-word/.test(get('word-cards')._html), '虚词卡用课本场景图/文字卡，不用 emoji 猜图');
+ok(/book-pic[\s\S]{0,120}pics\/|scene-word/.test(get('word-cards')._html), '虚词卡用课本场景图/文字卡，不用 emoji 猜图');
 
 // 打卡
 fire('btn-checkin', mk({}, []));
@@ -378,6 +378,16 @@ D.units.forEach(function (u) {
   ok(/book-pic/.test(h) && /pics\//.test(h), u.id + ' 词卡页显示课本原图');
 });
 ok(/var bp = bookPic\(w, size\);[\s\S]{0,80}if \(bp\) return bp;/.test(appSrc), '配图查找优先课本原图，emoji 只是兜底');
+/* 题目图不得印字泄题 */
+var leaking = ['hello_scene.png', 'beibei_scene.png', 'my_card_v3.png', 'please_v4.png',
+  'one_card.png', 'two_card.png', 'three_card.png', 'four_card.png', 'five_card.png',
+  'six_card.png', 'seven_card.png', 'eight_card.png', 'nine_card.png', 'ten_card.png'];
+var usedFiles = Object.keys(bookMap).map(function (k) { return bookMap[k]; });
+ok(leaking.every(function (f) { return usedFiles.indexOf(f) < 0; }), '题目用图已剔除印字泄题图（对话气泡/数字卡）');
+ok(bookMap['Beibei'] === 'clean_beibei.png', 'Beibei 用课本橘发女孩图，不是机器人');
+ok(/dot3_one\.png/.test(bookMap['one'] || '') && /dot2_ten\.png/.test(bookMap['ten'] || ''), '数字题用无字点阵图');
+ok(/\/ɒ\//.test(appSrc), '字母 Oo 音标为短音 /ɒ/，不是长音 /ɑː/');
+ok(D.units[5].sentences.every(function (s) { return !/\b(Seven|Six|Ten|Eight|Nine)\b/.test(s.text); }), '句型题中数字小写');
 
 /* ---- 字母表自然拼读 ---- */
 ok(/var PHONICS_SOUND = \{/.test(appSrc) && /a: \{ ipa: '\/æ\/', say: 'ah' \}/.test(appSrc), '字母表含自然拼读音映射');
